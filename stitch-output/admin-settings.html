@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AtlasDrive - Paramètres</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e3e4",
+                    "secondary-container": "#adedd3",
+                    "primary": "#006948",
+                    "primary-fixed": "#85f8c4",
+                    "tertiary": "#825100",
+                    "outline-variant": "#bccac0",
+                    "on-primary-container": "#f5fff7",
+                    "inverse-primary": "#68dba9",
+                    "on-secondary-fixed-variant": "#0b513d",
+                    "secondary-fixed": "#b0f0d6",
+                    "surface-bright": "#f8f9fa",
+                    "secondary-fixed-dim": "#95d3ba",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "surface-dim": "#d9dadb",
+                    "secondary": "#2b6954",
+                    "surface-tint": "#006c4a",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#3d4a42",
+                    "inverse-surface": "#2e3132",
+                    "outline": "#6d7a72",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#306d58",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container-highest": "#e1e3e4",
+                    "primary-fixed-dim": "#68dba9",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed": "#ffddb8",
+                    "background": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "on-primary-fixed-variant": "#005137",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-container": "#a36700",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#191c1d",
+                    "on-secondary-fixed": "#002117",
+                    "on-primary-fixed": "#002114",
+                    "surface-container": "#edeeef",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#00855d",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "surface-container-low": "#f3f4f5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "0.5rem",
+                    "container-padding": "2rem",
+                    "sidebar-width": "260px",
+                    "stack-md": "1rem",
+                    "gutter": "1.5rem",
+                    "header-height": "64px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            border-left-width: 4px;
+            background-color: rgba(173, 237, 211, 0.2);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Side Navigation Bar -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-surface border-r border-outline-variant flex flex-col py-6 z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">AtlasDrive</h1>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-70">Gestion Locative</p>
+</div>
+<nav class="flex-1 overflow-y-auto no-scrollbar space-y-1">
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-4">dashboard</span>
+<span class="font-body-md">Tableau de bord</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-4">calendar_month</span>
+<span class="font-body-md">Planning</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-4">event_note</span>
+<span class="font-body-md">Réservations</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-4">directions_car</span>
+<span class="font-body-md">Flotte</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-4">payments</span>
+<span class="font-body-md">Tarifs</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-4">group</span>
+<span class="font-body-md">Clients</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-4">account_balance_wallet</span>
+<span class="font-body-md">Caisse</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined mr-4">assessment</span>
+<span class="font-body-md">Rapports</span>
+</a>
+<a class="flex items-center px-6 py-3 sidebar-active text-primary font-bold border-l-4 border-primary bg-secondary-container/20 group" href="#">
+<span class="material-symbols-outlined mr-4">settings</span>
+<span class="font-body-md">Paramètres</span>
+</a>
+</nav>
+<div class="px-6 pt-6 border-t border-outline-variant">
+<div class="flex items-center space-x-3 p-2 rounded-lg bg-surface-container-low">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</div>
+<div>
+<p class="text-label-sm font-bold">Support 24/7</p>
+<p class="text-[10px] text-on-surface-variant">Aide &amp; Assistance</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="h-header-height fixed top-0 right-0 ml-sidebar-width w-[calc(100%-260px)] bg-surface border-b border-outline-variant shadow-sm flex items-center justify-between px-gutter z-40">
+<div class="flex items-center bg-surface-container-low rounded-full px-4 py-1.5 w-96">
+<span class="material-symbols-outlined text-outline text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full ml-2" placeholder="Rechercher une réservation, un véhicule..." type="text"/>
+</div>
+<div class="flex items-center space-x-4">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">help</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center space-x-3 pl-2">
+<div class="text-right">
+<p class="text-label-md font-bold leading-tight">Ahmed</p>
+<p class="text-label-sm text-on-surface-variant font-normal">Gérant</p>
+</div>
+<img alt="Ahmed - Gérant" class="w-10 h-10 rounded-full border-2 border-primary-fixed shadow-sm" data-alt="A professional headshot of a mature businessman with a warm smile, wearing a modern dark suit. The photo is set against a clean, soft-lit professional studio background with neutral tones. The lighting is sophisticated and directional, creating a sharp but trustworthy executive presence suitable for a high-end corporate dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK7sYrG8UqX0YpZdFAgtGzf4_ax4oATsURn_Np4Cbpw8q0w7AOqJArtOFOaZDsQPCz7T7Ss0Zk-qAicL_MzWZk568xVxo7OSEOTVW9DIhIxNuUjrtnhtFBCXjsH4wZl45apV0uXU9oM0Q81U1nqlKx3gnvCZgvmZTxpJlGSMmNvNXEHQZtI5Pt9H9vLlIA_hsDYsF1l3E1g6wFD-EMwhXPMiNVR3PW79AxRNxemwb81qx-n5_x7JLaAQAbd8YWzpByQR8H80Jo0OM"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width pt-header-height min-h-screen">
+<div class="p-8 max-w-[1400px] mx-auto">
+<div class="flex items-baseline justify-between mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Paramètres</h2>
+<p class="text-on-surface-variant mt-1">Configurez votre agence, gérez votre équipe et vos préférences.</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-bold flex items-center shadow-md hover:bg-primary/90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined mr-2">save</span>
+                    Enregistrer les modifications
+                </button>
+</div>
+<!-- Settings Layout: Sidebar + Canvas -->
+<div class="flex gap-8">
+<!-- Sub-navigation Sidebar -->
+<nav class="w-64 shrink-0 space-y-1">
+<a class="flex items-center px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined mr-3">storefront</span>
+                        Agence
+                    </a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 group-hover:text-primary transition-colors">location_on</span>
+                        Lieux de prise en charge
+                    </a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 group-hover:text-primary transition-colors">group</span>
+                        Utilisateurs &amp; rôles
+                    </a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 group-hover:text-primary transition-colors">notifications_active</span>
+                        Notifications
+                    </a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined mr-3 group-hover:text-primary transition-colors">receipt_long</span>
+                        Réservation
+                    </a>
+</nav>
+<!-- Canvas -->
+<div class="flex-1 space-y-8 pb-12">
+<!-- Section: Agence -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-primary">Informations de l'Agence</h3>
+<div class="flex items-center space-x-2 bg-surface-container px-3 py-1 rounded-full">
+<span class="text-label-sm font-bold text-on-surface-variant">RTL</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<div class="p-8 space-y-8">
+<div class="flex items-start gap-10">
+<!-- Logo Upload -->
+<div class="w-40 h-40 border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center bg-surface-container-low hover:border-primary cursor-pointer transition-colors group">
+<div class="w-24 h-24 bg-white rounded-lg flex items-center justify-center shadow-inner mb-2 group-hover:scale-105 transition-transform overflow-hidden">
+<img alt="AtlasDrive Logo" class="w-full h-full object-cover" data-alt="A minimalist and high-end automotive company logo design. The logo features a sleek, abstract mountain peak combined with a modern steering wheel silhouette. The color palette is composed of emerald green and brushed silver, presented on a pristine white background. The aesthetic is clean, professional, and evocative of premium mobility services." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4pXt-_4s6jIsqg_znjBfe4nGMPMztVF4tnXgd0V4lfBdhGUOBxBFbyYp2QxHkm4TmF38dsgaT5pSgrgKDdIBrJdWjRRxPocXttRsmvTQVfiA3LnJ5rCrmSwAMf8_UlDLFJdCJRsb7wVjHLBgTKlv03xWz0OMnxstLSdYphGy35MEOVU-sej8PDmHR6GSLcQqmWYFNR3kJFzz3_x0zy3sDmFErkUYije20IToRCFrGlt43pfpCmah9eBgDAxHeirSod18rOfM8d-s"/>
+</div>
+<span class="text-label-sm text-primary font-bold">Changer logo</span>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-label-md font-bold text-on-surface-variant">Nom de l'agence</label>
+<input class="w-full border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg py-2.5 px-4 font-body-lg" type="text" value="AtlasDrive"/>
+</div>
+<div class="space-y-2">
+<label class="text-label-md font-bold text-on-surface-variant">Numéro WhatsApp</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant font-bold">+212</span>
+<input class="w-full border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg py-2.5 pl-14 pr-4 font-body-lg" type="text" value="6 61 22 33 44"/>
+</div>
+</div>
+<div class="col-span-2 space-y-2">
+<label class="text-label-md font-bold text-on-surface-variant">Adresse du siège</label>
+<textarea class="w-full border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg py-2.5 px-4 font-body-lg" rows="2">145 Boulevard Mohamed V, Guéliz, Marrakech, 40000</textarea>
+</div>
+<div class="space-y-2">
+<label class="text-label-md font-bold text-on-surface-variant">Téléphone fixe</label>
+<input class="w-full border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg py-2.5 px-4 font-body-lg" type="text" value="05 24 44 55 66"/>
+</div>
+<div class="space-y-2">
+<label class="text-label-md font-bold text-on-surface-variant">Langue de l'interface</label>
+<div class="flex border border-outline-variant rounded-lg overflow-hidden h-[45px]">
+<button class="flex-1 bg-surface-container-high text-on-surface-variant font-bold text-label-md">Français (FR)</button>
+<button class="flex-1 bg-primary text-on-primary font-bold text-label-md">العربية (AR)</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Opening Hours -->
+<div class="space-y-4 pt-6 border-t border-outline-variant">
+<h4 class="font-label-md text-on-surface-variant uppercase tracking-wider">Horaires d'ouverture hebdomadaires</h4>
+<div class="grid grid-cols-7 gap-4">
+<!-- Simple Day Column Component -->
+<div class="space-y-2 text-center">
+<p class="text-label-sm font-bold text-outline">LUN</p>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="08:00"/>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="20:00"/>
+</div>
+<div class="space-y-2 text-center">
+<p class="text-label-sm font-bold text-outline">MAR</p>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="08:00"/>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="20:00"/>
+</div>
+<div class="space-y-2 text-center">
+<p class="text-label-sm font-bold text-outline">MER</p>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="08:00"/>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="20:00"/>
+</div>
+<div class="space-y-2 text-center">
+<p class="text-label-sm font-bold text-outline">JEU</p>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="08:00"/>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="20:00"/>
+</div>
+<div class="space-y-2 text-center">
+<p class="text-label-sm font-bold text-outline">VEN</p>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="08:00"/>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="20:00"/>
+</div>
+<div class="space-y-2 text-center">
+<p class="text-label-sm font-bold text-outline">SAM</p>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="09:00"/>
+<input class="w-full text-center border-outline-variant rounded-lg p-2 text-body-md" type="text" value="18:00"/>
+</div>
+<div class="space-y-2 text-center opacity-50">
+<p class="text-label-sm font-bold text-outline">DIM</p>
+<div class="w-full bg-surface-container rounded-lg p-2 text-body-md font-bold italic">Fermé</div>
+<button class="text-primary text-[10px] font-bold uppercase">Ouvrir</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Lieux de prise en charge -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-primary">Lieux de prise en charge</h3>
+<button class="text-primary font-bold flex items-center hover:bg-secondary-container/30 px-4 py-2 rounded-lg transition-all">
+<span class="material-symbols-outlined mr-2">add_circle</span>
+                                Ajouter un lieu
+                            </button>
+</div>
+<div class="p-0">
+<div class="divide-y divide-outline-variant">
+<div class="flex items-center justify-between p-6 hover:bg-surface-bright transition-colors">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary bg-secondary-container/20 p-3 rounded-full mr-4">apartment</span>
+<div>
+<p class="font-body-lg font-bold">Agence Guéliz</p>
+<p class="text-label-sm text-on-surface-variant">Point de retrait principal</p>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<span class="bg-surface-container px-3 py-1 rounded-full text-label-sm font-bold text-on-surface-variant">Gratuit</span>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">edit</button>
+<button class="material-symbols-outlined text-outline hover:text-error transition-colors">delete</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-6 hover:bg-surface-bright transition-colors">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary bg-secondary-container/20 p-3 rounded-full mr-4">flight</span>
+<div>
+<p class="font-body-lg font-bold">Aéroport Marrakech Menara</p>
+<p class="text-label-sm text-on-surface-variant">Service de accueil personnalisé</p>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<span class="bg-surface-container px-3 py-1 rounded-full text-label-sm font-bold text-on-surface-variant">Gratuit</span>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">edit</button>
+<button class="material-symbols-outlined text-outline hover:text-error transition-colors">delete</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-6 hover:bg-surface-bright transition-colors">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary bg-secondary-container/20 p-3 rounded-full mr-4">hotel</span>
+<div>
+<p class="font-body-lg font-bold">Livraison hôtel</p>
+<p class="text-label-sm text-on-surface-variant">Partout dans le périmètre urbain</p>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-bold">+ 150 MAD</span>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">edit</button>
+<button class="material-symbols-outlined text-outline hover:text-error transition-colors">delete</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Utilisateurs & rôles -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-primary">Utilisateurs &amp; rôles</h3>
+<button class="bg-surface text-primary border-2 border-primary px-6 py-2 rounded-lg font-bold flex items-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined mr-2">person_add</span>
+                                Inviter un utilisateur
+                            </button>
+</div>
+<div class="p-0 overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 font-label-md text-on-surface-variant">Nom</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant">Rôle</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant">Accès</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">A</div>
+<div>
+<p class="font-bold">Ahmed</p>
+<p class="text-label-sm text-on-surface-variant">ahmed@atlasdrive.ma</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-label-sm font-bold">Gérant</span>
+</td>
+<td class="px-6 py-5">
+<p class="text-body-md text-on-surface-variant">Tous les droits</p>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary p-2">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold">K</div>
+<div>
+<p class="font-bold">Karim</p>
+<p class="text-label-sm text-on-surface-variant">karim.agent@gmail.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<select class="bg-surface border-outline-variant rounded-md text-label-sm py-1 px-3">
+<option>Agent</option>
+<option>Comptable</option>
+</select>
+</td>
+<td class="px-6 py-5">
+<p class="text-body-md text-on-surface-variant">Réservations &amp; check-in/out</p>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-outline hover:text-primary p-2">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section: Notifications -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-outline-variant bg-surface-bright">
+<h3 class="font-headline-sm text-headline-sm text-primary">Templates de Notifications</h3>
+</div>
+<div class="p-8">
+<div class="grid grid-cols-2 gap-6">
+<!-- Notification Card -->
+<div class="border border-outline-variant rounded-xl p-5 hover:shadow-md transition-all">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center">
+<div class="bg-green-100 text-green-600 p-2 rounded-lg mr-3">
+<span class="material-symbols-outlined">add_task</span>
+</div>
+<div>
+<p class="font-bold">Nouvelle demande</p>
+<p class="text-label-sm text-on-surface-variant">Lorsqu'un client réserve en ligne</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex space-x-2 pt-4 border-t border-outline-variant/30">
+<button class="flex-1 flex items-center justify-center py-2 px-3 bg-surface-container text-on-surface-variant rounded-lg text-label-sm font-bold hover:bg-secondary-container/20 transition-colors">
+<span class="material-symbols-outlined text-[16px] mr-2">edit_note</span>
+                                            Modifier le modèle
+                                        </button>
+<button class="p-2 border border-outline-variant rounded-lg hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+<div class="border border-outline-variant rounded-xl p-5 hover:shadow-md transition-all">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center">
+<div class="bg-blue-100 text-blue-600 p-2 rounded-lg mr-3">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div>
+<p class="font-bold">Confirmation</p>
+<p class="text-label-sm text-on-surface-variant">Email &amp; WhatsApp de succès</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex space-x-2 pt-4 border-t border-outline-variant/30">
+<button class="flex-1 flex items-center justify-center py-2 px-3 bg-surface-container text-on-surface-variant rounded-lg text-label-sm font-bold hover:bg-secondary-container/20 transition-colors">
+<span class="material-symbols-outlined text-[16px] mr-2">edit_note</span>
+                                            Modifier le modèle
+                                        </button>
+<button class="p-2 border border-outline-variant rounded-lg hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+<div class="border border-outline-variant rounded-xl p-5 hover:shadow-md transition-all">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center">
+<div class="bg-amber-100 text-amber-600 p-2 rounded-lg mr-3">
+<span class="material-symbols-outlined">history</span>
+</div>
+<div>
+<p class="font-bold">Rappel J-1</p>
+<p class="text-label-sm text-on-surface-variant">Automatisé avant la prise en charge</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex space-x-2 pt-4 border-t border-outline-variant/30">
+<button class="flex-1 flex items-center justify-center py-2 px-3 bg-surface-container text-on-surface-variant rounded-lg text-label-sm font-bold hover:bg-secondary-container/20 transition-colors">
+<span class="material-symbols-outlined text-[16px] mr-2">edit_note</span>
+                                            Modifier le modèle
+                                        </button>
+<button class="p-2 border border-outline-variant rounded-lg hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+<div class="border border-outline-variant rounded-xl p-5 hover:shadow-md transition-all">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center">
+<div class="bg-purple-100 text-purple-600 p-2 rounded-lg mr-3">
+<span class="material-symbols-outlined">assignment_return</span>
+</div>
+<div>
+<p class="font-bold">Rappel retour</p>
+<p class="text-label-sm text-on-surface-variant">Envoyé 4h avant la fin du contrat</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex space-x-2 pt-4 border-t border-outline-variant/30">
+<button class="flex-1 flex items-center justify-center py-2 px-3 bg-surface-container text-on-surface-variant rounded-lg text-label-sm font-bold hover:bg-secondary-container/20 transition-colors">
+<span class="material-symbols-outlined text-[16px] mr-2">edit_note</span>
+                                            Modifier le modèle
+                                        </button>
+<button class="p-2 border border-outline-variant rounded-lg hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Smooth transitions for interaction
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.98)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+        });
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput?.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/30', 'bg-white');
+        });
+        searchInput?.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/30', 'bg-white');
+        });
+    </script>
+</body></html>

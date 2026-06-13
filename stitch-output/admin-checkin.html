@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AtlasDrive - État des lieux retour</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffddb8",
+                        "primary-container": "#00855d",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary-container": "#306d58",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#68dba9",
+                        "secondary-fixed-dim": "#95d3ba",
+                        "secondary": "#2b6954",
+                        "background": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-primary-fixed-variant": "#005137",
+                        "tertiary-container": "#a36700",
+                        "tertiary": "#825100",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#002117",
+                        "surface": "#f8f9fa",
+                        "outline-variant": "#bccac0",
+                        "secondary-container": "#adedd3",
+                        "primary": "#006948",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary-fixed-variant": "#0b513d",
+                        "primary-fixed": "#85f8c4",
+                        "surface-dim": "#d9dadb",
+                        "surface-tint": "#006c4a",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-container": "#f5fff7",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#68dba9",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#b0f0d6",
+                        "surface-container": "#edeeef",
+                        "on-primary-fixed": "#002114",
+                        "on-surface-variant": "#3d4a42",
+                        "outline": "#6d7a72",
+                        "surface-container-high": "#e7e8e9",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.5rem",
+                        "stack-md": "1rem",
+                        "sidebar-width": "260px",
+                        "container-padding": "2rem",
+                        "header-height": "64px",
+                        "gutter": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .damage-point { animation: ping-custom 2s infinite; }
+        @keyframes ping-custom {
+            0% { transform: scale(1); opacity: 1; }
+            70% { transform: scale(2); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width border-r border-outline-variant bg-surface flex flex-col h-full py-6 z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">AtlasDrive</h1>
+<p class="text-on-surface-variant font-label-sm">Gestion de Flotte</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Tableau de bord
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span> Planning
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-primary border-l-4 border-primary font-bold bg-secondary-container/20 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span> Réservations
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span> Flotte
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span> Tarifs
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span> Clients
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span> Caisse
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span> Rapports
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span> Paramètres
+            </a>
+</nav>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-header-height z-40 flex justify-between items-center px-gutter w-[calc(100%-260px)] ml-sidebar-width bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-sm">
+<div class="flex items-center bg-surface-container p-2 rounded-lg w-96">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md" placeholder="Rechercher une réservation, un client..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-transform active:scale-95">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">Ahmed - Gérant</p>
+<p class="text-[10px] text-on-surface-variant">Administrateur</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold">
+                    A
+                </div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-sidebar-width pt-20 p-8 min-h-screen">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">État des lieux — Retour</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Réservation AD-2026-0457 - Jean Dupont</p>
+</div>
+<div class="bg-error-container text-on-error-container px-6 py-3 rounded-xl flex items-center gap-3 border border-error/20">
+<span class="material-symbols-outlined animate-pulse" data-icon="warning">warning</span>
+<span class="font-bold">Retour: +1h30 de retard</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: État au Départ -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="outbound">outbound</span>
+                        État au Départ
+                    </h3>
+<div class="space-y-6">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-2">Photos contractuelles</p>
+<img alt="Dacia Logan Départ" class="w-full h-48 object-cover rounded-lg mb-2 shadow-inner" src="https://lh3.googleusercontent.com/aida/AP1WRLtCDgRN6rxbmdvHIo0q9mBlA9X0-q0BtreoOJgPZyoDk8svsWKdqoAKQJcFVUp43Lrr4TixenGb3An67jR_ujeH3LU8iHT7jo3ko2QKsqc41dXd-an_T8g59cOWopPKcszRxq7vD5y5FfZRITB0s_2lRKj2C7Tp3seqPf3KWBHh_zn0Rk_LTfhDmzdA2tUz7S4PGmiTVBkknEQY2kcmrpyWuRnEOHSoHknb4gsmV7hNcmwejUMwf0jCo7s"/>
+<div class="grid grid-cols-4 gap-2">
+<div class="h-12 bg-surface-container rounded border border-outline-variant"></div>
+<div class="h-12 bg-surface-container rounded border border-outline-variant"></div>
+<div class="h-12 bg-surface-container rounded border border-outline-variant"></div>
+<div class="h-12 bg-surface-container rounded border border-outline-variant"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-label-sm text-on-surface-variant">Carburant</p>
+<p class="text-headline-sm text-primary">8/8 (Full)</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<p class="text-label-sm text-on-surface-variant">Kilométrage</p>
+<p class="text-headline-sm text-primary">45 230 km</p>
+</div>
+</div>
+<div class="bg-secondary-container/10 p-4 rounded-lg border border-secondary-container">
+<p class="text-label-sm font-bold text-secondary mb-1">Dommages signalés</p>
+<p class="text-body-md text-on-surface italic">"Aucun dommage signalé"</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: État au Retour (Form) -->
+<div class="lg:col-span-8 space-y-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="assignment_return">assignment_return</span>
+                        État au Retour
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Left Sub-column: Photos and Fuel -->
+<div class="space-y-6">
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-3 block">Photos du retour (4 requises)</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="aspect-video bg-surface-container rounded-lg border-2 border-dashed border-outline-variant flex flex-col items-center justify-center hover:bg-surface-container-highest transition-colors group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-[10px] mt-1 text-on-surface-variant">Face avant</span>
+</button>
+<div class="aspect-video bg-surface-container rounded-lg border-2 border-dashed border-outline-variant flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-[10px] mt-1 text-on-surface-variant">Face arrière</span>
+</div>
+<div class="aspect-video bg-surface-container rounded-lg border-2 border-dashed border-outline-variant flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-[10px] mt-1 text-on-surface-variant">Côté gauche</span>
+</div>
+<div class="aspect-video bg-surface-container rounded-lg border-2 border-dashed border-outline-variant flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-[10px] mt-1 text-on-surface-variant">Côté droit</span>
+</div>
+</div>
+</div>
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-3 block">Niveau de Carburant</label>
+<div class="flex gap-2 mb-2">
+<template id="fuel-bars">
+<div class="h-8 flex-1 rounded cursor-pointer transition-colors border border-outline-variant"></div>
+</template>
+<div class="flex w-full gap-1">
+<div class="h-8 flex-1 rounded bg-primary border border-primary"></div>
+<div class="h-8 flex-1 rounded bg-primary border border-primary"></div>
+<div class="h-8 flex-1 rounded bg-primary border border-primary"></div>
+<div class="h-8 flex-1 rounded bg-primary border border-primary"></div>
+<div class="h-8 flex-1 rounded bg-primary border border-primary"></div>
+<div class="h-8 flex-1 rounded bg-primary border border-primary"></div>
+<div class="h-8 flex-1 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant font-bold text-[10px]">6/8</div>
+<div class="h-8 flex-1 rounded bg-surface-container border border-outline-variant"></div>
+</div>
+</div>
+<p class="text-error font-bold text-[12px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="error">error</span>
+                                    2/8 manquant = 180 MAD
+                                </p>
+</div>
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-2 block">Kilométrage au retour</label>
+<div class="relative">
+<input class="w-full p-3 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-headline-sm font-bold text-primary" type="text" value="46 110"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">KM</span>
+</div>
+<p class="text-on-surface-variant text-[12px] mt-2">880 km parcourus durant la location</p>
+</div>
+</div>
+<!-- Right Sub-column: Damage Diagram -->
+<div class="space-y-6">
+<div class="bg-surface-container-low rounded-xl p-4 relative overflow-hidden flex flex-col items-center">
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-4 self-start">Diagramme des dommages</label>
+<div class="relative w-full max-w-[280px] aspect-[1.8] bg-no-repeat bg-contain bg-center opacity-80" data-alt="Blueprint of a car profile used for administrative damage marking in a vehicle rental application. High contrast black line drawing on a neutral grey background for clear annotation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAN1hsRy_NlU1aTJZllyUItPs8xBVqJ_T-EbUjoqS0LwD9IGkOaKiieARMFUzv03k0mtHgmG3UkBoiaHt5xiLVyfWIVDrX9OQ2zykU7SwsqCx4AbFvjeDDIfeuTQCr0xO7mIibtEoYlqrQOyPVsbRlf4pmKJhCd6lJfRy4-ZBstZjvh2r97ZpdbM71VjTODpqXMEQqFB0vm9k4AACt91-OE-xB4im4NJ4v3PYRiwKTFi4qnTvRrQtWKebbqhKlPBYCTjru1xErNs-U');">
+<!-- Red Marker on Rear Door -->
+<div class="absolute top-[55%] left-[65%] w-4 h-4 bg-error rounded-full shadow-lg shadow-error/40 border-2 border-white z-10">
+<div class="absolute inset-0 bg-error rounded-full damage-point"></div>
+</div>
+</div>
+<p class="mt-4 text-center text-label-sm text-on-surface-variant">Cliquez sur le diagramme pour ajouter un point</p>
+</div>
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-2 block">Notes sur les dommages</label>
+<textarea class="w-full p-3 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-body-md" placeholder="Détaillez les nouveaux dommages..." rows="2">Rayure profonde sur la portière arrière droite, environ 15cm. Nécessite peinture.</textarea>
+</div>
+<div>
+<label class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-2 block">Coût estimé réparation</label>
+<div class="relative">
+<input class="w-full p-3 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-headline-sm font-bold text-error" type="text" value="400"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">MAD</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary Table & Settlement -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-4">Frais supplémentaires</h4>
+<div class="space-y-3">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<div>
+<p class="font-label-md">Retard 1h30</p>
+<p class="text-[10px] text-on-surface-variant">Note: gratuit ≤ 1h</p>
+</div>
+<span class="font-bold text-error">+100 MAD</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<p class="font-label-md">Carburant manquant (2/8)</p>
+<span class="font-bold text-error">+180 MAD</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<p class="font-label-md">Dommage portière arrière</p>
+<span class="font-bold text-error">+400 MAD</span>
+</div>
+<div class="flex justify-between items-center pt-4 bg-surface-container-high/30 p-4 rounded-lg">
+<p class="font-headline-sm text-on-surface">Total retenu</p>
+<span class="font-headline-sm text-error">680 MAD</span>
+</div>
+</div>
+</div>
+<div class="bg-primary-container/5 p-6 rounded-xl border border-primary-container/20 shadow-sm flex flex-col justify-between">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">Règlement de la caution</h4>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between items-center bg-white p-3 rounded-lg border border-outline-variant">
+<span class="text-on-surface-variant">Caution reçue</span>
+<span class="font-bold">5 000 MAD</span>
+</div>
+<div class="flex justify-between items-center bg-primary-container text-on-primary p-4 rounded-lg shadow-md transform scale-105">
+<span class="text-sm">À rembourser</span>
+<span class="font-headline-md">4 320 MAD</span>
+</div>
+<div>
+<label class="text-label-sm text-on-surface-variant mb-1 block">Méthode de remboursement</label>
+<select class="w-full rounded-lg border-outline-variant focus:ring-primary focus:border-primary">
+<option>Espèces</option>
+<option>Virement Bancaire</option>
+<option>Annulation TPE</option>
+</select>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold hover:bg-primary-container transition-all active:scale-[0.98] shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+                            Clôturer la location &amp; rembourser caution
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if(!this.classList.contains('active:scale-95')) {
+                    this.classList.add('active:scale-[0.97]');
+                    setTimeout(() => this.classList.remove('active:scale-[0.97]'), 150);
+                }
+            });
+        });
+    </script>
+</body></html>

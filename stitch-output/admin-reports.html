@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AtlasDrive - Rapports &amp; Analyses</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for better UI */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #bccac0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #006948; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#fffbff",
+                      "on-error": "#ffffff",
+                      "outline": "#6d7a72",
+                      "surface-tint": "#006c4a",
+                      "surface-dim": "#d9dadb",
+                      "surface-container-high": "#e7e8e9",
+                      "primary": "#006948",
+                      "surface-container-highest": "#e1e3e4",
+                      "tertiary": "#825100",
+                      "surface-variant": "#e1e3e4",
+                      "primary-container": "#00855d",
+                      "on-primary-fixed-variant": "#005137",
+                      "secondary-container": "#adedd3",
+                      "on-surface": "#191c1d",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#2a1700",
+                      "inverse-primary": "#68dba9",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "surface": "#f8f9fa",
+                      "on-background": "#191c1d",
+                      "secondary-fixed-dim": "#95d3ba",
+                      "secondary-fixed": "#b0f0d6",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-bright": "#f8f9fa",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed": "#002117",
+                      "surface-container": "#edeeef",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#a36700",
+                      "on-tertiary": "#ffffff",
+                      "inverse-on-surface": "#f0f1f2",
+                      "outline-variant": "#bccac0",
+                      "primary-fixed-dim": "#68dba9",
+                      "on-primary-fixed": "#002114",
+                      "inverse-surface": "#2e3132",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#306d58",
+                      "tertiary-fixed": "#ffddb8",
+                      "primary-fixed": "#85f8c4",
+                      "on-surface-variant": "#3d4a42",
+                      "on-primary-container": "#f5fff7",
+                      "background": "#f8f9fa",
+                      "secondary": "#2b6954",
+                      "on-secondary-fixed-variant": "#0b513d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding": "2rem",
+                      "header-height": "64px",
+                      "sidebar-width": "260px",
+                      "stack-md": "1rem",
+                      "gutter": "1.5rem",
+                      "stack-sm": "0.5rem"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-surface border-r border-outline-variant flex flex-col py-6 z-50">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">AtlasDrive</h1>
+<p class="text-[10px] uppercase tracking-widest text-outline">Gestion Locative</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md group" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span>Tableau de bord</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md group" href="#">
+<span class="material-symbols-outlined mr-3">calendar_month</span>
+<span>Planning</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md group" href="#">
+<span class="material-symbols-outlined mr-3">event_note</span>
+<span>Réservations</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md group" href="#">
+<span class="material-symbols-outlined mr-3">directions_car</span>
+<span>Flotte</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md group" href="#">
+<span class="material-symbols-outlined mr-3">payments</span>
+<span>Tarifs</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md group" href="#">
+<span class="material-symbols-outlined mr-3">group</span>
+<span>Clients</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md group" href="#">
+<span class="material-symbols-outlined mr-3">account_balance_wallet</span>
+<span>Caisse</span>
+</a>
+<a class="flex items-center px-6 py-3 text-primary font-bold border-l-4 border-primary bg-secondary-container/20 font-body-md text-body-md group" href="#">
+<span class="material-symbols-outlined mr-3 sidebar-active">assessment</span>
+<span>Rapports</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md group" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span>Paramètres</span>
+</a>
+</nav>
+<div class="px-6 pt-6 mt-auto border-t border-outline-variant">
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low">
+<img alt="Ahmed - Gérant" class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="A professional close-up portrait avatar of a middle-aged male executive named Ahmed. He has a warm, confident expression and is wearing a crisp white business shirt and a dark green tie. The background is a soft-focus office environment with emerald green accents, reflecting a modern corporate atmosphere. The lighting is soft and even, highlighting professional trust and competence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-QSZZ4MqWZm3iL17NydtmEsqJb7VHLcsZOLhdtwvBsUtpQKCk6huvHc9uLu9eKj6RMam8D-_NH0hE4ogpIFt2bEv8EJzA6f3ODJn-S2edSqi_aFeIimYn7DfWBUdg9HWcqKGiAOhs5T6951skVBr9Yd_awEznzm40TR8b9BR8eaQJdJmjahgQy3O9anKI5A0YY4oko_LszztZJSsrI9Y7X2AAkNX9tKsQm-2Q3jSzLNh2rt8qA_SjKd-XFKrFu3RMOK8s2kWlTDA"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Ahmed</p>
+<p class="text-[10px] text-outline">Gérant AtlasDrive</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width min-h-screen">
+<!-- Top Bar -->
+<header class="h-header-height sticky top-0 right-0 bg-surface/80 backdrop-blur-md border-b border-outline-variant flex items-center justify-between px-gutter z-40 shadow-sm">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Rechercher un rapport, un client..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<span class="font-label-md text-label-md text-on-surface hidden md:block">Ahmed - Gérant</span>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-gutter space-y-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Rapports &amp; Analyses</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Suivez la performance de votre activité en temps réel.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-surface border border-outline-variant rounded-lg px-3 py-2 shadow-sm">
+<span class="material-symbols-outlined text-outline text-lg mr-2">calendar_today</span>
+<span class="font-label-md text-label-md">1 Jan 2024 - 31 Mai 2024</span>
+</div>
+<div class="relative inline-block text-left" id="export-dropdown">
+<button class="flex items-center bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md shadow-sm hover:opacity-90 active:scale-[0.98] transition-all" onclick="document.getElementById('export-menu').classList.toggle('hidden')">
+<span class="material-symbols-outlined mr-2">download</span>
+                            Exporter
+                            <span class="material-symbols-outlined ml-1 text-sm">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-48 rounded-lg bg-surface shadow-lg border border-outline-variant py-1 z-20" id="export-menu">
+<a class="block px-4 py-2 text-body-md text-on-surface hover:bg-surface-container-high" href="#">Format PDF (.pdf)</a>
+<a class="block px-4 py-2 text-body-md text-on-surface hover:bg-surface-container-high" href="#">Format Excel (.xlsx)</a>
+<a class="block px-4 py-2 text-body-md text-on-surface hover:bg-surface-container-high" href="#">Format CSV (.csv)</a>
+</div>
+</div>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Taux de No-Show -->
+<div class="bg-surface border border-outline-variant p-6 rounded-xl shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-error/10 rounded-lg text-error">
+<span class="material-symbols-outlined">person_off</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline bg-surface-container-low px-2 py-1 rounded">Stable</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md mb-1">Taux de No-Show</p>
+<div class="flex items-baseline gap-2">
+<h3 class="font-headline-lg text-headline-lg">4.2%</h3>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-container-high rounded-full">
+<div class="h-1 bg-error rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<!-- Taux d'annulation -->
+<div class="bg-surface border border-outline-variant p-6 rounded-xl shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary/10 rounded-lg text-tertiary">
+<span class="material-symbols-outlined">cancel</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">trending_down</span>
+                            -1.2%
+                        </span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md mb-1">Taux d'annulation</p>
+<div class="flex items-baseline gap-2">
+<h3 class="font-headline-lg text-headline-lg">8.5%</h3>
+</div>
+<p class="text-[10px] text-outline mt-1 italic">vs mois dernier</p>
+</div>
+<!-- Revenu Moyen / Jour -->
+<div class="bg-surface border border-outline-variant p-6 rounded-xl shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span>
+                            +4%
+                        </span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md mb-1">Revenu Moyen / Jour</p>
+<div class="flex items-baseline gap-2">
+<h3 class="font-headline-lg text-headline-lg">450 <span class="text-headline-sm font-medium">MAD</span></h3>
+</div>
+<p class="text-[10px] text-outline mt-1 italic">Calculé sur les 30 derniers jours</p>
+</div>
+</div>
+<!-- Main Charts Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Bar Chart: Évolution des Revenus -->
+<div class="lg:col-span-8 bg-surface border border-outline-variant p-6 rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-sm text-headline-sm">Évolution des Revenus</h4>
+<div class="flex gap-2">
+<span class="flex items-center text-label-sm text-outline"><span class="w-3 h-3 bg-primary rounded-full mr-1"></span> Revenus</span>
+</div>
+</div>
+<div class="h-64 w-full flex items-end justify-between gap-2 pt-4">
+<!-- Simulated Bar Chart -->
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-colors cursor-pointer" style="height: 40%"></div>
+<span class="text-[10px] text-outline">Jan</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-colors cursor-pointer" style="height: 55%"></div>
+<span class="text-[10px] text-outline">Fév</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/40 rounded-t-sm hover:bg-primary transition-colors cursor-pointer" style="height: 65%"></div>
+<span class="text-[10px] text-outline">Mar</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/60 rounded-t-sm hover:bg-primary transition-colors cursor-pointer" style="height: 85%"></div>
+<span class="text-[10px] text-outline">Avr</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-sm hover:bg-primary transition-colors cursor-pointer" style="height: 100%"></div>
+<span class="text-[10px] text-outline font-bold">Mai</span>
+</div>
+</div>
+</div>
+<!-- Donut Chart: Revenus par catégorie -->
+<div class="lg:col-span-4 bg-surface border border-outline-variant p-6 rounded-xl shadow-sm">
+<h4 class="font-headline-sm text-headline-sm mb-6">Revenus par catégorie</h4>
+<div class="relative h-48 w-48 mx-auto flex items-center justify-center">
+<!-- Custom SVG Donut -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#f3f4f5" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#006948" stroke-dasharray="45 100" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#00855d" stroke-dasharray="30 100" stroke-dashoffset="-45" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#68dba9" stroke-dasharray="20 100" stroke-dashoffset="-75" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#ffb95f" stroke-dasharray="5 100" stroke-dashoffset="-95" stroke-width="4"></circle>
+</svg>
+<div class="absolute text-center">
+<p class="text-[10px] text-outline uppercase">Total</p>
+<p class="font-bold text-lg">100%</p>
+</div>
+</div>
+<div class="mt-6 grid grid-cols-2 gap-3">
+<div class="flex items-center text-label-sm">
+<span class="w-2 h-2 bg-[#006948] rounded-full mr-2"></span>
+<span>SUV (45%)</span>
+</div>
+<div class="flex items-center text-label-sm">
+<span class="w-2 h-2 bg-[#00855d] rounded-full mr-2"></span>
+<span>Citadine (30%)</span>
+</div>
+<div class="flex items-center text-label-sm">
+<span class="w-2 h-2 bg-[#68dba9] rounded-full mr-2"></span>
+<span>Berline (20%)</span>
+</div>
+<div class="flex items-center text-label-sm">
+<span class="w-2 h-2 bg-[#ffb95f] rounded-full mr-2"></span>
+<span>Luxe (5%)</span>
+</div>
+</div>
+</div>
+<!-- Line Chart: Taux d'utilisation -->
+<div class="lg:col-span-8 bg-surface border border-outline-variant p-6 rounded-xl shadow-sm relative">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-sm text-headline-sm">Taux d'utilisation de la flotte</h4>
+<span class="text-label-sm bg-primary-container/20 text-primary px-2 py-1 rounded">Moyenne: 72%</span>
+</div>
+<div class="h-64 w-full relative pt-10">
+<!-- Horizontal Target Line -->
+<div class="absolute top-1/4 left-0 w-full border-t border-dashed border-error/50 flex items-center justify-end z-10">
+<span class="text-[10px] text-error bg-surface px-2 -mt-2">Objectif: 75%</span>
+</div>
+<!-- Line Graph Simulation -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 40">
+<path d="M0,35 L10,32 L20,38 L30,28 L40,25 L50,29 L60,20 L70,22 L80,15 L90,18 L100,12" fill="none" stroke="#006948" stroke-width="0.5" vector-effect="non-scaling-stroke"></path>
+<path d="M0,35 L10,32 L20,38 L30,28 L40,25 L50,29 L60,20 L70,22 L80,15 L90,18 L100,12 V40 H0 Z" fill="url(#gradient)" opacity="0.1"></path>
+<defs>
+<lineargradient id="gradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#006948"></stop>
+<stop offset="100%" stop-color="#ffffff"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<div class="flex justify-between mt-2 px-1">
+<span class="text-[10px] text-outline">Semaine 1</span>
+<span class="text-[10px] text-outline">Semaine 2</span>
+<span class="text-[10px] text-outline">Semaine 3</span>
+<span class="text-[10px] text-outline">Semaine 4</span>
+<span class="text-[10px] text-outline">Semaine 5</span>
+</div>
+</div>
+<!-- Horizontal Bar Chart: Réservations par canal -->
+<div class="lg:col-span-4 bg-surface border border-outline-variant p-6 rounded-xl shadow-sm">
+<h4 class="font-headline-sm text-headline-sm mb-6">Réservations par canal</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-body-md font-medium">Site web</span>
+<span class="text-label-md font-bold text-primary">60%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full">
+<div class="h-2 bg-primary rounded-full" style="width: 60%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-body-md font-medium">WhatsApp</span>
+<span class="text-label-md font-bold text-primary">25%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full">
+<div class="h-2 bg-primary/60 rounded-full" style="width: 25%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-body-md font-medium">Téléphone</span>
+<span class="text-label-md font-bold text-primary">15%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full">
+<div class="h-2 bg-primary/30 rounded-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+<div class="mt-10 p-4 bg-primary/5 rounded-lg border border-primary/10">
+<p class="text-body-md text-primary font-medium">Insights</p>
+<p class="text-[12px] text-on-surface-variant mt-1 leading-relaxed">Le canal digital (Site + WhatsApp) représente 85% de vos revenus ce mois-ci.</p>
+</div>
+</div>
+</div>
+<!-- Detailed Tables -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Top 5 Véhicules -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-sm text-headline-sm">Top 5 Véhicules</h4>
+<button class="text-primary font-label-md text-label-md hover:underline">Voir tout</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Véhicule</th>
+<th class="px-6 py-4">Jours loués</th>
+<th class="px-6 py-4">Revenus MAD</th>
+<th class="px-6 py-4">Taux Occ.</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container">
+<img alt="Range Rover" data-alt="A professional side profile photo of a sleek, black Range Rover SUV parked on a modern urban street at sunset. The vehicle is clean and polished, with headlights subtly glowing. The lighting is warm and cinematic, highlighting the vehicle's premium design and luxurious details in a high-end corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5lgJ1jhzXTaVVdm3Qe37wcNeTC8xFdrH5W0D_bUAo2SvGpcuC4HIUhug2v3D197H2ADIAAMvHit4QyHNE2mY6BSeg8QbtPBtBV-sAeS-pm4T8yDt6WInGhA-Zxo8v0V_JlFb-QjHdcSXRqM4emW9XAsV6q5S24ZC4crS9MI1bKw7WTChZPtuUEUL1RsNQbINhUImR2L1bD8Wl6u1ZcB2b6PBAD4LKnAJjM_609Ixez_zZMHcMjR67sCg68rKU2Z1ksbfd6DLoa7A"/>
+</div>
+<span>Range Rover Velar</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">28</td>
+<td class="px-6 py-4 font-label-md text-label-md text-primary">32,400</td>
+<td class="px-6 py-4">
+<span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-[11px] font-bold">93%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container">
+<img alt="BMW 5" data-alt="A close-up shot of the front grill and LED headlight of a modern metallic silver BMW 5 series sedan. The car is positioned in a bright, minimalist studio environment with soft, diffused white lighting. The image emphasizes precision engineering and luxury aesthetics, consistent with a high-end car rental platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjASn6GYIxnmY0XCjfR4bP4GLFnbFhRB5TdQm6nh7gBKvLXqGYzLctlj5detAAxPpbyojg_-pFWgIYfUNJQu1KR28shlFPutuRARA-5Suy0xE9QBRGGkkkFLuCqIbN0OFrciPp6_rs3-Pl4CQZhmfCn9mHpHs4c8umjlVsBSX5lif9xSYJWNMJeZNRCYdYchMoNUoy4yZ5L7IAfmJVGuao7pLN5UKLKLTnm3A42rh8yY_zR067GQFIIP8UPZdjSnTXJCDKlbl5CK8"/>
+</div>
+<span>BMW Série 5</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">25</td>
+<td class="px-6 py-4 font-label-md text-label-md text-primary">22,500</td>
+<td class="px-6 py-4">
+<span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-[11px] font-bold">83%</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-container">
+<img alt="Porsche" data-alt="A dynamic three-quarter view of a dark blue Porsche 911 parked in front of a contemporary glass architecture building. The car's metallic finish catches the clean morning light. The overall mood is sophisticated and energetic, signifying peak performance and status in a professional automotive context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOxiavDm0nsdm88rdbiFVUBGahtKbSuJZFDCtFK3gGEc3EVVykHc5Lx0skGCV8Caz9YVdtJpFkXFqQCnm8maIbxF1rw4942D2onVN_TmdCEhtx4QVakNAw6sHHQaLNTvqLk06XR1tiRTd_jVkSHq3ZdAlWq3sQ5yLk1Lx3odPS99JEv2_PCCRNn9q7dZzLzDgs59_5YGQiRKsEn75SKeQCf4kBhUBzBbohIttotIZr7-b699bVXYEkDO7_TcrMyqzjGrQhZft6kd8"/>
+</div>
+<span>Porsche Macan</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">22</td>
+<td class="px-6 py-4 font-label-md text-label-md text-primary">48,400</td>
+<td class="px-6 py-4">
+<span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-[11px] font-bold">73%</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Top Clients -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-sm text-headline-sm">Top Clients</h4>
+<button class="text-primary font-label-md text-label-md hover:underline">Voir tout</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Nom</th>
+<th class="px-6 py-4">Réservations</th>
+<th class="px-6 py-4">CA Total MAD</th>
+<th class="px-6 py-4">Statut</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">YB</div>
+<span>Yassine B.</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">12</td>
+<td class="px-6 py-4 font-label-md text-label-md text-primary">85,200</td>
+<td class="px-6 py-4">
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-[10px] font-bold">PREMIUM</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary/10 text-secondary flex items-center justify-center font-bold text-xs">SM</div>
+<span>Sara M.</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">8</td>
+<td class="px-6 py-4 font-label-md text-label-md text-primary">42,300</td>
+<td class="px-6 py-4">
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-[10px] font-bold">PREMIUM</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-outline-variant text-outline flex items-center justify-center font-bold text-xs">KF</div>
+<span>Karim F.</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">5</td>
+<td class="px-6 py-4 font-label-md text-label-md text-primary">18,900</td>
+<td class="px-6 py-4">
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-1 rounded text-[10px] font-bold">FIDÈLE</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions
+        document.addEventListener('click', function(event) {
+            const exportDropdown = document.getElementById('export-dropdown');
+            const exportMenu = document.getElementById('export-menu');
+            if (exportDropdown && !exportDropdown.contains(event.target)) {
+                exportMenu.classList.add('hidden');
+            }
+        });
+
+        // Add small hover effects to charts
+        const bars = document.querySelectorAll('.bg-primary\\/20, .bg-primary\\/40, .bg-primary\\/60');
+        bars.forEach(bar => {
+            bar.addEventListener('mouseenter', () => bar.style.opacity = '1');
+            bar.addEventListener('mouseleave', () => bar.style.opacity = '');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AtlasDrive - État des lieux Départ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active {
+            color: #006948;
+            font-weight: 700;
+        }
+        .car-marker {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.6; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        /* Custom scrollbar for data intensive tasks */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00694833;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00694866;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-container": "#fffbff",
+                        "tertiary": "#825100",
+                        "surface-dim": "#d9dadb",
+                        "primary-fixed-dim": "#68dba9",
+                        "on-background": "#191c1d",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e1e3e4",
+                        "surface-tint": "#006c4a",
+                        "surface-container-low": "#f3f4f5",
+                        "surface": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#191c1d",
+                        "on-surface-variant": "#3d4a42",
+                        "primary": "#006948",
+                        "outline-variant": "#bccac0",
+                        "secondary-fixed": "#b0f0d6",
+                        "secondary-container": "#adedd3",
+                        "inverse-primary": "#68dba9",
+                        "on-primary-container": "#f5fff7",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed-dim": "#95d3ba",
+                        "secondary": "#2b6954",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "primary-container": "#00855d",
+                        "surface-container-highest": "#e1e3e4",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-fixed": "#85f8c4",
+                        "on-secondary-fixed-variant": "#0b513d",
+                        "tertiary-container": "#a36700",
+                        "surface-container": "#edeeef",
+                        "outline": "#6d7a72",
+                        "on-secondary-container": "#306d58",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fa",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#005137",
+                        "on-primary-fixed": "#002114",
+                        "on-tertiary-fixed": "#2a1700",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-secondary-fixed": "#002117"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "stack-md": "1rem",
+                        "stack-sm": "0.5rem",
+                        "sidebar-width": "260px",
+                        "header-height": "64px",
+                        "container-padding": "2rem"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface-bright text-on-surface">
+<!-- Side Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width border-r border-outline-variant bg-surface dark:bg-inverse-surface flex flex-col py-6 z-50">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">AtlasDrive</h1>
+<p class="text-label-sm text-on-surface-variant opacity-70">Gestion de Flotte</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Planning</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-primary bg-secondary-container/20 border-l-4 border-primary font-bold" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-md text-label-md">Réservations</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-label-md text-label-md">Flotte</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Tarifs</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Clients</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Caisse</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Rapports</span>
+</a>
+<div class="pt-4 mt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Paramètres</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Top Bar -->
+<header class="fixed top-0 right-0 h-header-height w-[calc(100%-260px)] ml-sidebar-width bg-surface/80 backdrop-blur-md border-b border-outline-variant flex justify-between items-center px-gutter z-40 shadow-sm">
+<div class="flex items-center bg-surface-container rounded-full px-4 py-1.5 w-96">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full ml-2" placeholder="Rechercher une réservation, client..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 rounded-full hover:bg-surface-container-highest transition-transform active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 border-l border-outline-variant pl-6">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">Ahmed - Gérant</p>
+<p class="text-[11px] text-outline">Admin Principal</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold overflow-hidden">
+<img alt="Ahmed - Gérant" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Mp5qcfAfBPznhHDABgnGF9spY0W0D6x9PK930v2f7A-BKjeZiZcBupLb1rBUktzkuHtyza6pn87EpgBiz0NajvW9HTz2cr__tF5zCm4-qh5hC4bSz0KMjdfOPA5NnANWEWGbg7WEJHjo5Ayn6c9Dgvph8R-VZSLNRvOhQIRttfzjEt5fJDsxagQO2AZkoarN9TNzH8P_YXNnF-Vh2UUvpP9mwubrZgjs4e-ksp9AcWOaPZlNv7aB3BFGijdMgjfDDLzg6NWFKj0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-sidebar-width pt-[calc(64px+2rem)] pb-12 px-gutter min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex items-center gap-2 text-label-sm text-outline mb-2">
+<span>Réservations</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Détails</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Check-out</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">État des lieux — Départ</h2>
+<p class="text-body-md text-on-surface-variant">Réservation <span class="font-bold text-on-surface">AD-2026-0457</span> • Renault Clio V - 4455-A-7</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 border border-outline text-on-surface-variant rounded-lg font-label-md hover:bg-surface-container-low transition-colors">
+                        Annuler
+                    </button>
+<button class="px-6 py-2.5 bg-primary text-on-primary rounded-lg font-label-md shadow-sm hover:shadow-md transition-all">
+                        Enregistrer le brouillon
+                    </button>
+</div>
+</div>
+<!-- Multi-step Process Bento Grid -->
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- Left Column: Steps 1 & 2 -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- Step 1: Documents -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</span>
+<h3 class="font-headline-sm text-headline-sm">Documents</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+<div class="p-4 rounded-lg bg-surface-bright border border-dashed border-outline-variant flex flex-col items-center">
+<div class="w-full aspect-[16/10] bg-surface-container-high rounded overflow-hidden mb-3 relative group">
+<img class="w-full h-full object-cover grayscale opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A clean, professional scanned document representation showing a Moroccan ID card on a white background with subtle digital overlay patterns. The lighting is bright and industrial, emphasizing a high-security administrative environment. The aesthetic is modern and corporate with emerald green accents in the UI markers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaOHKSEKw94sKcgEJ5MlHCh7eteCxqP71dImu77blf5qI95eSfB_-5Dk1zh8-Lct0-rJm4065DWGoH-uhvv7onpryUyCTAFZvVgxDuNhglMdxTM1Jyrkq23GY7lAVP7zOFVxanucfQoB9gnQeNDwFsONs-6WCQWcI0EDtPDJcLu3ECEQal28W5gQV5WbBvqouDIwe2XDVquuCO1sf6tb2tsxm1rSLtSSTT3ZsEHQ8KegDwz0A14ydTKSTslXZHdPQeu5Kh_PuteKU"/>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/20">
+<button class="p-2 bg-white rounded-full text-primary shadow-lg"><span class="material-symbols-outlined">visibility</span></button>
+</div>
+</div>
+<span class="font-label-md text-label-md">Carte d'Identité Nationale (CIN)</span>
+</div>
+<div class="p-4 rounded-lg bg-surface-bright border border-dashed border-outline-variant flex flex-col items-center">
+<div class="w-full aspect-[16/10] bg-surface-container-high rounded overflow-hidden mb-3 relative group">
+<img class="w-full h-full object-cover grayscale opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A high-resolution scan of a driving license presented on a sleek administrative software interface. The surrounding elements are minimalist with soft ambient shadows and an organized professional layout. The color palette consists of neutral grays and professional emerald green highlights, creating a sense of reliability and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAscfVQNkIZETWCviH8SYJ9V7ApaWUMsowkiK2ECZxxRwdw3GhNvd6TOreFan7OZEUFZmnlVWH_EveCH1Ozj13IyZ4ksisPqrGvMBXqbXlq_TdKkZvccCDuzJZ-0zP4A2q6DOmI3w4qUfasMy1dwoej7Wal1n16SZU3q6BA-76yZQpCptADGL5ivnofKqcL57h-T4893at7mn-oNWsmUslREZuh2trxG29rk4QSN5mENz7THJHOWTpdlBDbMuRgSrO903YwAK2UP0E"/>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/20">
+<button class="p-2 bg-white rounded-full text-primary shadow-lg"><span class="material-symbols-outlined">visibility</span></button>
+</div>
+</div>
+<span class="font-label-md text-label-md">Permis de conduire</span>
+</div>
+</div>
+<div class="space-y-3">
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant cursor-pointer hover:bg-primary/5 transition-colors">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md">Documents originaux vérifiés</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant cursor-pointer hover:bg-primary/5 transition-colors">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md">Copies scannées sauvegardées</span>
+</label>
+</div>
+</section>
+<!-- Step 2: État du véhicule -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">2</span>
+<h3 class="font-headline-sm text-headline-sm">État du véhicule</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+<!-- Visual Inspection Diagram -->
+<div class="flex flex-col items-center">
+<p class="text-label-md mb-4 text-outline self-start uppercase tracking-wider">Diagramme des dommages</p>
+<div class="relative w-full max-w-[280px] aspect-[1/2] bg-surface-container p-6 rounded-2xl">
+<!-- Car Diagram Placeholder (SVG simple representation) -->
+<svg class="w-full h-full fill-none stroke-outline-variant stroke-2" viewbox="0 0 100 200">
+<path d="M30 10 Q50 5 70 10 L80 40 L85 80 L85 140 L80 180 Q50 195 20 180 L15 140 L15 80 L20 40 Z"></path>
+<rect height="40" rx="5" width="50" x="25" y="45"></rect>
+<rect height="50" rx="5" width="50" x="25" y="100"></rect>
+<circle cx="20" cy="50" fill="#e5e7eb" r="8"></circle>
+<circle cx="80" cy="50" fill="#e5e7eb" r="8"></circle>
+<circle cx="20" cy="150" fill="#e5e7eb" r="8"></circle>
+<circle cx="80" cy="150" fill="#e5e7eb" r="8"></circle>
+<!-- Active Marker on Front Bumper -->
+<g class="car-marker cursor-pointer" transform="translate(50, 20)">
+<circle cx="0" cy="0" fill="#ba1a1a" r="6"></circle>
+<text fill="white" font-size="12" font-weight="bold" x="-4" y="4">X</text>
+</g>
+</svg>
+<div class="mt-4 text-center">
+<span class="text-error font-bold flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm">warning</span>
+                                            Pare-choc avant (endommagé)
+                                        </span>
+</div>
+</div>
+</div>
+<!-- Dashboard Info -->
+<div class="space-y-6">
+<div>
+<p class="text-label-md mb-3 text-outline uppercase tracking-wider">Carburant</p>
+<div class="flex items-center gap-2">
+<div class="flex-1 grid grid-cols-8 gap-1">
+<div class="h-10 bg-primary rounded-l-md border-r border-white/20"></div>
+<div class="h-10 bg-primary border-r border-white/20"></div>
+<div class="h-10 bg-primary border-r border-white/20"></div>
+<div class="h-10 bg-primary border-r border-white/20"></div>
+<div class="h-10 bg-primary border-r border-white/20"></div>
+<div class="h-10 bg-primary border-r border-white/20"></div>
+<div class="h-10 bg-primary border-r border-white/20"></div>
+<div class="h-10 bg-primary rounded-r-md"></div>
+</div>
+<span class="font-bold text-primary ml-2">8/8 (Plein)</span>
+</div>
+</div>
+<div>
+<p class="text-label-md mb-2 text-outline uppercase tracking-wider">Kilométrage</p>
+<div class="relative">
+<input class="w-full pl-4 pr-12 py-3 rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary/20 focus:border-primary font-headline-sm text-headline-sm" type="text" value="45 230"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-outline">KM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Photo Grid -->
+<p class="text-label-md mb-4 text-outline uppercase tracking-wider">Photos obligatoires</p>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<div class="relative aspect-square bg-surface-container rounded-lg border border-dashed border-outline-variant overflow-hidden group">
+<img class="w-full h-full object-cover" data-alt="A professional close-up photograph of the front face of a modern white Renault Clio. The lighting is soft and even, highlighting the sleek design of the headlights and grille. The overall style is clean and administrative, suited for a high-quality car rental digital fleet management system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgdRQuZwPLXjZGyGX7KgMSxlP1B4qwMvlcwzPtYkWbur9xsmGK4BzipBzN8qe0QuSMGDbQazGX04btONe3PnPQJvSTncUudRyW-_MY7dsl1hNfg8wD74VNIZE8GuGqqONhYHpo4vf5uXY_i9UFrHjWLHMkuXiGN8knRarrtjAi-A3crH8_mFKQ4Pn1X6m8afMaHBtLHWskWV9rEKUe0kmeN6XOwHGjdcJe0VocIesFgZIVET425sR7Bg48P9NwiHvA7ZXfw48xml8"/>
+<div class="absolute bottom-0 inset-x-0 bg-black/50 text-white text-[10px] py-1 text-center uppercase tracking-tighter">Face avant</div>
+</div>
+<div class="relative aspect-square bg-surface-container rounded-lg border border-dashed border-outline-variant overflow-hidden flex items-center justify-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-outline text-3xl">add_a_photo</span>
+<div class="absolute bottom-0 inset-x-0 bg-black/50 text-white text-[10px] py-1 text-center uppercase tracking-tighter">Arrière</div>
+</div>
+<div class="relative aspect-square bg-surface-container rounded-lg border border-dashed border-outline-variant overflow-hidden flex items-center justify-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-outline text-3xl">add_a_photo</span>
+<div class="absolute bottom-0 inset-x-0 bg-black/50 text-white text-[10px] py-1 text-center uppercase tracking-tighter">Côté gauche</div>
+</div>
+<div class="relative aspect-square bg-surface-container rounded-lg border border-dashed border-outline-variant overflow-hidden flex items-center justify-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-outline text-3xl">add_a_photo</span>
+<div class="absolute bottom-0 inset-x-0 bg-black/50 text-white text-[10px] py-1 text-center uppercase tracking-tighter">Côté droit</div>
+</div>
+<div class="relative aspect-square bg-surface-container rounded-lg border border-dashed border-outline-variant overflow-hidden flex items-center justify-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-outline text-3xl">add_a_photo</span>
+<div class="absolute bottom-0 inset-x-0 bg-black/50 text-white text-[10px] py-1 text-center uppercase tracking-tighter">Intérieur</div>
+</div>
+<div class="relative aspect-square bg-surface-container rounded-lg border border-dashed border-outline-variant overflow-hidden flex items-center justify-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-outline text-3xl">add_a_photo</span>
+<div class="absolute bottom-0 inset-x-0 bg-black/50 text-white text-[10px] py-1 text-center uppercase tracking-tighter">Compteur</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Steps 3 & 4 + Action -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Step 3: Caution -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">3</span>
+<h3 class="font-headline-sm text-headline-sm">Caution</h3>
+</div>
+<div class="mb-6 p-4 bg-surface-bright rounded-lg border border-outline-variant text-center">
+<p class="text-label-sm text-outline mb-1 uppercase tracking-wider">Montant de la caution</p>
+<p class="text-headline-lg font-bold text-on-surface">5 000 <span class="text-body-lg">MAD</span></p>
+</div>
+<div class="space-y-2 mb-6">
+<p class="text-label-md text-outline mb-3">Méthode de garantie :</p>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant cursor-pointer hover:border-primary transition-colors bg-surface">
+<input class="w-4 h-4 text-primary focus:ring-primary" name="caution_method" type="radio"/>
+<span class="text-body-md">Espèces</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant cursor-pointer hover:border-primary transition-colors bg-surface">
+<input class="w-4 h-4 text-primary focus:ring-primary" name="caution_method" type="radio"/>
+<span class="text-body-md">Chèque</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-primary bg-primary/5 cursor-pointer transition-colors">
+<input checked="" class="w-4 h-4 text-primary focus:ring-primary" name="caution_method" type="radio"/>
+<span class="text-body-md font-semibold text-primary">Empreinte CB</span>
+</label>
+</div>
+<label class="flex items-center gap-3 mt-4">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md font-medium">Caution reçue et bloquée</span>
+</label>
+</section>
+<!-- Step 4: Paiement Location -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">4</span>
+<h3 class="font-headline-sm text-headline-sm">Paiement</h3>
+</div>
+<div class="flex justify-between items-center mb-4">
+<span class="text-body-md text-on-surface-variant">Total à payer :</span>
+<span class="text-headline-md font-bold text-on-surface">3 010 MAD</span>
+</div>
+<div class="flex justify-between items-center mb-6">
+<span class="text-body-md text-on-surface-variant">Mode de règlement :</span>
+<span class="flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-sm">payments</span>
+                                Espèces
+                            </span>
+</div>
+<label class="flex items-center gap-3 p-3 bg-secondary-container/20 rounded-lg border border-primary/20 mb-4">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md font-bold text-primary">Montant encaissé</span>
+</label>
+</section>
+<!-- Signature & Final Action -->
+<section class="bg-white rounded-xl border-2 border-primary/30 p-6 shadow-lg space-y-6">
+<div>
+<p class="text-label-md text-on-surface-variant mb-2">Signature du client</p>
+<div class="w-full h-32 bg-surface border border-outline-variant rounded-lg relative overflow-hidden flex flex-col items-center justify-center text-outline-variant group cursor-crosshair">
+<canvas class="absolute inset-0 w-full h-full" id="signatureCanvas"></canvas>
+<span class="material-symbols-outlined text-4xl opacity-20">edit_note</span>
+<span class="text-label-sm uppercase tracking-widest mt-1 opacity-50">Signer ici</span>
+<button class="absolute bottom-2 right-2 p-1.5 bg-surface-container rounded hover:text-error transition-colors" title="Effacer">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold flex flex-col items-center justify-center gap-1 shadow-lg hover:shadow-primary/30 hover:bg-primary-container transition-all active:scale-[0.98]">
+<span class="font-headline-sm text-headline-sm">Générer le contrat PDF</span>
+<span class="text-[11px] uppercase tracking-widest opacity-80">Démarrer la location</span>
+</button>
+</section>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for the signature pad
+        const canvas = document.getElementById('signatureCanvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let painting = false;
+
+            function startPosition(e) {
+                painting = true;
+                draw(e);
+            }
+
+            function finishedPosition() {
+                painting = false;
+                ctx.beginPath();
+            }
+
+            function draw(e) {
+                if (!painting) return;
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = '#191c1d';
+
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            }
+
+            canvas.addEventListener('mousedown', startPosition);
+            canvas.addEventListener('mouseup', finishedPosition);
+            canvas.addEventListener('mousemove', draw);
+            
+            // Adjust canvas size to parent
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+
+        // Logic for highlighting active elements based on checkboxes
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                const parent = e.target.closest('label');
+                if (e.target.checked) {
+                    parent?.classList.add('bg-primary/5', 'border-primary/50');
+                } else {
+                    parent?.classList.remove('bg-primary/5', 'border-primary/50');
+                }
+            });
+        });
+    </script>
+</body></html>

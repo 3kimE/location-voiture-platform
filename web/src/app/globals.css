@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Playfair Display", serif;
+  --font-body: "Montserrat", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* PUBLIC SITE = full dark theme. Admin sets its own light surface on its wrapper. */
+body {
+  @apply bg-slate-950 text-slate-300 antialiased;
+  font-family: var(--font-body);
+}
+
+/* Render native controls (date pickers, select arrows, calendar icon) in dark. */
+.theme-dark {
+  color-scheme: dark;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Buttons */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-slate-950;
+}
+
+.btn-whatsapp {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-semibold text-white transition hover:brightness-95;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-6 py-3 font-semibold text-white transition hover:bg-white/10;
+}
+
+/* Dark surfaces (public) */
+.card {
+  @apply rounded-2xl border border-white/10 bg-white/[0.04] shadow-lg shadow-black/20;
+}
+
+.input {
+  @apply h-[46px] w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 text-sm text-white placeholder:text-slate-500 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+}
+
+/* Light input — used inside the (light) admin back-office only. */
+.input-light {
+  @apply h-[46px] w-full rounded-xl border border-gray-200 bg-white px-3 text-sm text-gray-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100;
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10;
+}
+
+/* ── Motion: subtle, purposeful, 200–600ms ease-out (per UX best practice) ── */
+
+/* Scroll-reveal (paired with the <Reveal/> IntersectionObserver component) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero: slow Ken Burns zoom on the background image */
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.animate-kenburns { animation: kenburns 20s ease-out forwards; }
+
+/* On-load fade-up (hero headline / search) */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up { animation: fadeUp 0.7s ease-out both; }
+
+/* Tactile press feedback on primary buttons */
+.btn-primary:active,
+.btn-whatsapp:active,
+.btn-outline:active { transform: scale(0.97); }
+
+/* Hide scrollbar on the car carousel track */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* 3D tilt card (cursor-tracking perspective) + moving glare */
+.tilt {
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform 0.25s ease-out;
+  transform-style: preserve-3d;
+}
+.tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+  z-index: 5;
+}
+.tilt:hover .tilt-glare { opacity: 1; }
+
+/* Infinite marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Lenis smooth-scroll base */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Cursor-following spotlight on a section */
+.spotlight { position: relative; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgba(59, 130, 246, 0.12), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* Animated aurora glow blobs (hero/section ambiance) */
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.15); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+.aurora { animation: drift 16s ease-in-out infinite; }
+
+/* Accessibility: honor reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-kenburns, .animate-fade-up, .aurora { animation: none; }
+  .marquee-track { animation: none; }
+  .tilt { transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}

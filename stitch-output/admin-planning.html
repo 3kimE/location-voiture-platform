@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AtlasDrive - Planning de la flotte</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#f5fff7",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed": "#b0f0d6",
+                        "primary-fixed-dim": "#68dba9",
+                        "surface-dim": "#d9dadb",
+                        "tertiary": "#825100",
+                        "secondary": "#2b6954",
+                        "inverse-primary": "#68dba9",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-container": "#adedd3",
+                        "primary-container": "#00855d",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#005137",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface": "#f8f9fa",
+                        "secondary-fixed-dim": "#95d3ba",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-bright": "#f8f9fa",
+                        "outline": "#6d7a72",
+                        "on-primary-fixed": "#002114",
+                        "surface-container": "#edeeef",
+                        "background": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "on-tertiary-fixed": "#2a1700",
+                        "primary": "#006948",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-error": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#3d4a42",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary-fixed": "#002117",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#85f8c4",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#006c4a",
+                        "on-secondary-container": "#306d58",
+                        "on-background": "#191c1d",
+                        "on-secondary-fixed-variant": "#0b513d",
+                        "inverse-surface": "#2e3132",
+                        "outline-variant": "#bccac0",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#a36700"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "container-padding": "2rem",
+                        "header-height": "64px",
+                        "stack-md": "1rem",
+                        "sidebar-width": "260px",
+                        "stack-sm": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-tab-indicator { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background-color: #006948; }
+        .gantt-grid { display: grid; grid-template-columns: 200px repeat(30, 48px); }
+        .booking-block { border-radius: 4px; height: 32px; display: flex; align-items: center; padding: 0 8px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; position: relative; }
+        .slide-over { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-surface overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface-container-lowest border-r border-outline-variant flex flex-col h-full py-4 z-50">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">AtlasDrive</h1>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Admin Console</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-secondary-container border-l-4 border-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Planning</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-label-md text-label-md">Réservations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span class="font-label-md text-label-md">Flotte</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Tarifs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Clients</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Caisse</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Rapports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Paramètres</span>
+</a>
+</nav>
+</aside>
+<!-- Top Bar & Content Wrapper -->
+<div class="flex-1 ml-sidebar-width flex flex-col">
+<!-- Top Navigation -->
+<header class="fixed top-0 right-0 h-header-height z-40 bg-surface border-b border-outline-variant flex items-center justify-between px-gutter w-[calc(100%-260px)] ml-auto">
+<div class="flex items-center bg-surface-container-low rounded-full px-4 py-1.5 w-96">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full" placeholder="Rechercher une réservation..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative cursor-pointer hover:bg-surface-container-high rounded-full p-2">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-md text-body-md text-on-surface-variant">Ahmed - Gérant</span>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Ahmed User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzh8z4rjeYuTciMi03iFaVH_s7e_oSY62ipx9bc4628JSgm44ANoGQNlJPvUDeps5H7SzHUKNlQy0Ofgvh918jE59r4kBKujx_sBf0cVDVumropZiiAENlIFgKX2ODuzRRZYBeBP-vH5NAnNYcCrc8f-koFA7i9H8hMv3mz_ywhsShRSZx-z3lgpZyocYjYxup7kYcTPa6dQfuIh8SqC8BflyP0VHqTkHqFAO3AF0vqk9xYakJXO7LKL0dDEhWKswO29F0PKsZxm0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Content -->
+<main class="mt-header-height p-gutter overflow-y-auto">
+<!-- Header Section -->
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Planning de la flotte - Juin 2026</h2>
+<p class="text-on-surface-variant text-body-md">Gérez vos véhicules et réservations en temps réel.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-2.5 rounded-lg hover:opacity-90 transition-opacity font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    + Nouvelle réservation
+                </button>
+</div>
+<!-- Toolbar/Filters Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-4 mb-6">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<!-- Date & View Toggle -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-low rounded-lg p-1">
+<button class="p-1 hover:bg-surface rounded"><span class="material-symbols-outlined text-body-md" data-icon="chevron_left">chevron_left</span></button>
+<span class="font-label-md text-label-md px-2">Juin 2026</span>
+<button class="p-1 hover:bg-surface rounded"><span class="material-symbols-outlined text-body-md" data-icon="chevron_right">chevron_right</span></button>
+</div>
+<div class="flex bg-surface-container-low rounded-lg p-1">
+<button class="px-4 py-1 rounded text-label-md font-medium">Semaine</button>
+<button class="px-4 py-1 rounded bg-surface-container-lowest text-primary shadow-sm text-label-md font-bold">Mois</button>
+</div>
+</div>
+<!-- Filters -->
+<div class="flex items-center gap-3">
+<select class="bg-surface-container-low border-none rounded-lg text-label-md px-4 py-2 focus:ring-primary ring-1 ring-outline-variant">
+<option>Toutes les catégories</option>
+<option>Économique</option>
+<option>SUV</option>
+<option>Berline</option>
+</select>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-body-md text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-label-md focus:ring-primary ring-1 ring-outline-variant" placeholder="Rechercher client..." type="text"/>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex items-center gap-4 border-l border-outline-variant pl-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="text-label-sm font-medium">Confirmée</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
+<span class="text-label-sm font-medium">En attente</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="text-label-sm font-medium">En cours</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-outline-variant"></span>
+<span class="text-label-sm font-medium">Maintenance</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Gantt Chart View -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-x-auto relative">
+<div class="gantt-grid min-w-[1640px]">
+<!-- Header -->
+<div class="sticky left-0 z-20 bg-surface-container-low p-4 border-b border-outline-variant font-label-md text-label-md">Véhicules</div>
+<!-- Days -->
+<div class="contents">
+<!-- Generate 30 days -->
+<script>
+                            for(let i=1; i<=30; i++) {
+                                let isToday = i === 15;
+                                document.write(`
+                                    <div class="p-3 border-b border-r border-outline-variant bg-surface-container-low flex flex-col items-center justify-center min-w-[48px] ${isToday ? 'bg-primary-fixed text-on-primary-fixed' : ''}">
+                                        <span class="text-[10px] uppercase font-bold text-outline">${['L', 'M', 'M', 'J', 'V', 'S', 'D'][(i+4)%7]}</span>
+                                        <span class="font-bold">${i}</span>
+                                    </div>
+                                `);
+                            }
+                        </script>
+</div>
+<!-- Row 1: Dacia Logan -->
+<div class="sticky left-0 z-20 bg-surface-container-lowest p-3 border-b border-r border-outline-variant flex items-center gap-3">
+<div class="w-12 h-8 rounded bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLtCDgRN6rxbmdvHIo0q9mBlA9X0-q0BtreoOJgPZyoDk8svsWKdqoAKQJcFVUp43Lrr4TixenGb3An67jR_ujeH3LU8iHT7jo3ko2QKsqc41dXd-an_T8g59cOWopPKcszRxq7vD5y5FfZRITB0s_2lRKj2C7Tp3seqPf3KWBHh_zn0Rk_LTfhDmzdA2tUz7S4PGmiTVBkknEQY2kcmrpyWuRnEOHSoHknb4gsmV7hNcmwejUMwf0jCo7s"/>
+</div>
+<div>
+<p class="text-label-sm font-bold truncate w-24">Dacia Logan</p>
+<p class="text-[10px] text-outline">12345-A-40</p>
+</div>
+</div>
+<div class="relative h-16 border-b border-outline-variant col-span-30">
+<div class="absolute left-[calc(14*48px)] top-4 w-[calc(6*48px)] booking-block bg-primary-container text-on-primary-container hover:brightness-110" onclick="toggleDetails()">
+<span class="material-symbols-outlined text-sm mr-2" data-icon="drag_indicator">drag_indicator</span>
+                            M. Amrani
+                        </div>
+<!-- Grid Lines Background -->
+<div class="absolute inset-0 grid grid-cols-30 pointer-events-none opacity-5">
+<script>for(let i=0; i<30; i++) document.write(`<div class="border-r border-on-surface w-[48px] h-full"></div>`)</script>
+</div>
+<!-- Today Highlight Column Overlay -->
+<div class="absolute left-[calc(14*48px)] top-0 w-[48px] h-full bg-primary/5 pointer-events-none"></div>
+</div>
+<!-- Row 2: Dacia Duster -->
+<div class="sticky left-0 z-20 bg-surface-container-lowest p-3 border-b border-r border-outline-variant flex items-center gap-3">
+<div class="w-12 h-8 rounded bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLvP9qqcgnuWx7p3RfHw32mY_DEyoK4LHjhi2TG6ZvM-Kb7rU_zzm_2_ntDMSjnUZ3LZXB3vAZoRKQrZaLpqqr6GOjIQ3psdi-y8mD4n1YuVsq7UuxnafCxqRKgYaOrjw5mo75U9a9PpMI8NczL3RFez1kW8mXi9qZcSiEDCrbkAqtkkNr8D6mNfKeXox2AGmVjZePVx1dnQBL2SuuQDHrq2denRyS-7F-FSuNT6ZejHxmCEk5I_-ttr-a4"/>
+</div>
+<div>
+<p class="text-label-sm font-bold truncate w-24">Dacia Duster</p>
+<p class="text-[10px] text-outline">9901-D-12</p>
+</div>
+</div>
+<div class="relative h-16 border-b border-outline-variant col-span-30">
+<div class="absolute left-[calc(15*48px)] top-4 w-[48px] flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="absolute inset-0 grid grid-cols-30 pointer-events-none opacity-5">
+<script>for(let i=0; i<30; i++) document.write(`<div class="border-r border-on-surface w-[48px] h-full"></div>`)</script>
+</div>
+<div class="absolute left-[calc(14*48px)] top-0 w-[48px] h-full bg-primary/5 pointer-events-none"></div>
+</div>
+<!-- Row 3: Renault Clio -->
+<div class="sticky left-0 z-20 bg-surface-container-lowest p-3 border-b border-r border-outline-variant flex items-center gap-3">
+<div class="w-12 h-8 rounded bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLuA3QwxaSO32sBUfgRrlyMB-J3_pboebq6mS62Td1owrv35WUNh9hElwMtHHq5g0LnPLwzdGZZmGJOAppC3V1vEWJnvJiWD2lTt17RwjDo7pvfGBRzLQuPzd8y8kYKyqFkTlQ2K1GRXONxvh02uVR87bY4TPBUIXDwIWAEPSz0avpc9ufQ8qloy09qMKgrjnajZjScDNVcdb-WCmh4IhXvUpKMZHhThE7kAYqAxcVZUvmcYJOJ_bjpYIg"/>
+</div>
+<div>
+<p class="text-label-sm font-bold truncate w-24">Renault Clio 5</p>
+<p class="text-[10px] text-outline">8831-B-33</p>
+</div>
+</div>
+<div class="relative h-16 border-b border-outline-variant col-span-30">
+<div class="absolute left-[calc(11*48px)] top-4 w-[calc(3*48px)] booking-block bg-tertiary-container text-on-tertiary-fixed">
+                            Karin S.
+                        </div>
+<div class="absolute inset-0 grid grid-cols-30 pointer-events-none opacity-5">
+<script>for(let i=0; i<30; i++) document.write(`<div class="border-r border-on-surface w-[48px] h-full"></div>`)</script>
+</div>
+<div class="absolute left-[calc(14*48px)] top-0 w-[48px] h-full bg-primary/5 pointer-events-none"></div>
+</div>
+<!-- Row 4: Hyundai i10 -->
+<div class="sticky left-0 z-20 bg-surface-container-lowest p-3 border-b border-r border-outline-variant flex items-center gap-3">
+<div class="w-12 h-8 rounded bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLvBDhRVwMU3cElGvN-W5LgReT76_p6aqZNXKWbdUqVjYEd4R7htK3gtS76WUaAMITYkmWr8cBMpdg8WI1PaW6FJIC1-rqWdNLCaXIhSNYiW4jvB4Fq5bV4iX1uR0AgFMK7aQRgPEgPKV1TKlOZRaOxPnNhy1D_ZTX7gh4T2HYEZJybtqgmxGkyuTKY9QV9hPIDuNQx1n7EBuEOdhVF1XCtO2W5ZyFMVhP9jHRkOK13TQXW0bgRermiUb64"/>
+</div>
+<div>
+<p class="text-label-sm font-bold truncate w-24">Hyundai i10</p>
+<p class="text-[10px] text-outline">4432-B-40</p>
+</div>
+</div>
+<div class="relative h-16 border-b border-outline-variant col-span-30">
+<div class="absolute left-[calc(18*48px)] top-4 w-[calc(3*48px)] booking-block bg-outline-variant text-on-surface-variant">
+                            Entretien
+                        </div>
+<div class="absolute inset-0 grid grid-cols-30 pointer-events-none opacity-5">
+<script>for(let i=0; i<30; i++) document.write(`<div class="border-r border-on-surface w-[48px] h-full"></div>`)</script>
+</div>
+<div class="absolute left-[calc(14*48px)] top-0 w-[48px] h-full bg-primary/5 pointer-events-none"></div>
+</div>
+<!-- Row 5: Hyundai Tucson -->
+<div class="sticky left-0 z-20 bg-surface-container-lowest p-3 border-b border-r border-outline-variant flex items-center gap-3">
+<div class="w-12 h-8 rounded bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLsUtiYp7uQ4dQ_qEXZ8AUgiXKg8hVsoqC2jEi4MA7K6y6fstDOGMS0L3WNcVq-YRVnEwkjeRcSYJrd0okbXLnd2Puv8meK1BobZ8Eb6K8E2FlJ0UB_8FsgdZpMJGSuOmLXyW_xtOw9lgn0GT2MklHPnoxTykWQ8BB7SD-Wuft_0Zj3U8_B7pURWOLHWiA9s00k7UMRjSkhaoGPOLSPrCYz32WAH2FQELnS4vEK-qBaXGMI1jcjAPV1q3Rk"/>
+</div>
+<div>
+<p class="text-label-sm font-bold truncate w-24">Hyundai Tucson</p>
+<p class="text-[10px] text-outline">2210-C-10</p>
+</div>
+</div>
+<div class="relative h-16 border-b border-outline-variant col-span-30">
+<div class="absolute left-[calc(14*48px)] top-4 w-[calc(4*48px)] booking-block bg-secondary-container text-on-secondary-container">
+                            M. El Fassi
+                        </div>
+<div class="absolute inset-0 grid grid-cols-30 pointer-events-none opacity-5">
+<script>for(let i=0; i<30; i++) document.write(`<div class="border-r border-on-surface w-[48px] h-full"></div>`)</script>
+</div>
+<div class="absolute left-[calc(14*48px)] top-0 w-[48px] h-full bg-primary/5 pointer-events-none"></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Right Slide-over Panel -->
+<div class="slide-over fixed inset-y-0 right-0 w-[360px] bg-surface shadow-2xl border-l border-outline-variant z-[60] transform translate-x-full" id="detailsPanel">
+<div class="flex items-center justify-between p-gutter border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm">Détails de la réservation</h3>
+<button class="p-2 hover:bg-surface-container-high rounded-full" onclick="toggleDetails()"><span class="material-symbols-outlined" data-icon="close">close</span></button>
+</div>
+<div class="p-gutter space-y-8">
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-primary-fixed flex items-center justify-center">
+<span class="text-on-primary-fixed font-bold text-xl">MA</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm">M. Amrani</p>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="phone">phone</span>
+<span class="text-body-md font-medium">+212 600 00 00 00</span>
+<span class="material-symbols-outlined text-green-600 cursor-pointer ml-1" data-icon="chat">chat</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6">
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-outline text-[11px] font-bold uppercase mb-1">Période</p>
+<p class="font-label-md text-label-md">15 - 22 Juin</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-outline text-[11px] font-bold uppercase mb-1">Prix Total</p>
+<p class="font-label-md text-label-md text-primary">3 200 MAD</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-outline text-[11px] font-bold uppercase mb-2">Véhicule</p>
+<div class="flex items-center gap-3">
+<div class="w-16 h-10 rounded overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLtCDgRN6rxbmdvHIo0q9mBlA9X0-q0BtreoOJgPZyoDk8svsWKdqoAKQJcFVUp43Lrr4TixenGb3An67jR_ujeH3LU8iHT7jo3ko2QKsqc41dXd-an_T8g59cOWopPKcszRxq7vD5y5FfZRITB0s_2lRKj2C7Tp3seqPf3KWBHh_zn0Rk_LTfhDmzdA2tUz7S4PGmiTVBkknEQY2kcmrpyWuRnEOHSoHknb4gsmV7hNcmwejUMwf0jCo7s"/>
+</div>
+<div>
+<p class="font-label-md text-label-md">Dacia Logan (Auto)</p>
+<p class="text-[12px] text-outline">Silver Met - 2024</p>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-3 pt-6 border-t border-outline-variant">
+<button class="w-full py-3 bg-primary text-on-primary font-bold rounded-xl shadow-md hover:brightness-110 active:scale-[0.98] transition-all">Confirmer</button>
+<button class="w-full py-3 bg-white border border-primary text-primary font-bold rounded-xl hover:bg-primary/5 active:scale-[0.98] transition-all">Modifier</button>
+<button class="w-full py-3 text-error font-bold rounded-xl hover:bg-error/5 transition-all">Annuler la réservation</button>
+</div>
+</div>
+</div>
+<script>
+        function toggleDetails() {
+            const panel = document.getElementById('detailsPanel');
+            panel.classList.toggle('translate-x-full');
+        }
+
+        // Auto-open for demo
+        setTimeout(() => {
+            document.getElementById('detailsPanel').classList.remove('translate-x-full');
+        }, 800);
+    </script>
+</body></html>

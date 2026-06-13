@@ -1,0 +1,310 @@
+{
+  "Nav": {
+    "home": "Accueil",
+    "fleet": "Nos Voitures",
+    "services": "Services",
+    "contact": "Contact",
+    "book": "Réserver",
+    "account": "Mon Compte"
+  },
+  "Home": {
+    "heroTitle": "Location de voiture à {city}",
+    "heroSubtitle": "Kilométrage illimité · Annulation gratuite · Livraison aéroport",
+    "searchTitle": "Trouvez votre voiture",
+    "pickupLocation": "Lieu de prise en charge",
+    "pickupDate": "Date de prise",
+    "returnDate": "Date de retour",
+    "searchButton": "Rechercher",
+    "popularTitle": "Nos véhicules populaires",
+    "fromPerDay": "à partir de {price} MAD/jour",
+    "whyTitle": "Pourquoi nous choisir",
+    "whyUnlimitedKm": "Kilométrage illimité",
+    "whySupport": "Assistance 24/7",
+    "whyDelivery": "Livraison aéroport gratuite",
+    "whyNoFees": "Sans frais cachés",
+    "howTitle": "Comment ça marche",
+    "step1": "Choisissez votre voiture",
+    "step1Desc": "Parcourez notre flotte, filtrez par catégorie et trouvez le véhicule idéal pour vos dates.",
+    "step2": "Réservez en ligne",
+    "step2Desc": "Renseignez vos dates et vos informations en quelques clics — confirmation par WhatsApp en moins de 30 minutes.",
+    "step3": "Conduisez en toute liberté",
+    "step3Desc": "Récupérez votre voiture à l'agence, à l'aéroport ou à votre hôtel, payez sur place et partez l'esprit tranquille.",
+    "ctaTitle": "Réservez votre voiture aujourd'hui",
+    "ctaButton": "Réserver maintenant"
+  },
+  "Common": {
+    "bookNow": "Réserver",
+    "perDay": "MAD/jour",
+    "currency": "MAD",
+    "whatsapp": "Réserver via WhatsApp",
+    "unlimitedKm": "Kilométrage illimité",
+    "freeCancellation": "Annulation gratuite",
+    "payOnPickup": "Paiement à la prise du véhicule"
+  },
+  "Footer": {
+    "tagline": "Votre agence de location de voitures de confiance à Marrakech.",
+    "contact": "Contact",
+    "address": "Av. Mohammed V, Guéliz, Marrakech",
+    "hours": "Lun-Dim : 8h - 22h",
+    "rights": "Tous droits réservés."
+  },
+  "Status": {
+    "PENDING": "En attente", "CONFIRMED": "Confirmée", "IN_PROGRESS": "En cours",
+    "COMPLETED": "Terminée", "CANCELLED": "Annulée", "NO_SHOW": "No-show"
+  },
+  "Fleet": {
+    "subtitle": "Kilométrage illimité · Paiement à la prise · Annulation gratuite",
+    "filters": "Filtres", "category": "Catégorie", "gearbox": "Boîte",
+    "manual": "Manuelle", "automatic": "Automatique", "fuel": "Carburant",
+    "diesel": "Diesel", "petrol": "Essence", "priceMax": "Prix max : {price} MAD/jour",
+    "vehicles": "{count} véhicule(s)", "sortAsc": "Prix croissant", "sortDesc": "Prix décroissant",
+    "noResults": "Aucun véhicule ne correspond à vos filtres.", "modify": "Modifier"
+  },
+  "CarDetail": {
+    "home": "Accueil", "fleet": "Nos Voitures",
+    "conditionsTitle": "Conditions de location",
+    "cond1": "Âge minimum et ancienneté du permis selon la catégorie.",
+    "cond2": "Caution : {amount} MAD (espèces ou empreinte carte), restituée au retour.",
+    "cond3": "Carburant : plein / plein.",
+    "cond4": "Annulation gratuite jusqu'à 24h avant la prise.",
+    "category": "Catégorie",
+    "seats": "Places", "gearbox": "Boîte", "fuel": "Carburant", "ac": "Climatisation",
+    "from": "À partir de", "manual": "Manuelle", "automatic": "Automatique",
+    "mileage": "Kilométrage", "unlimited": "Illimité", "yes": "Oui", "no": "Non",
+    "similar": "Véhicules similaires", "perDay": "/ jour",
+    "pickupLocation": "Lieu de prise", "pickupDate": "Date de prise", "returnDate": "Date de retour",
+    "bookNow": "Réserver maintenant", "bookWhatsapp": "Réserver via WhatsApp",
+    "rFree": "Annulation gratuite", "rPay": "Paiement à la livraison", "rKm": "Kilométrage illimité", "rCaution": "Caution {amount} MAD"
+  },
+  "Booking": {
+    "steps": { "dates": "Dates & lieux", "protection": "Protection", "options": "Options", "driver": "Conducteur", "confirm": "Confirmation" },
+    "back": "Retour", "continue": "Continuer",
+    "protectionTitle": "Choisissez votre protection",
+    "protectionSubtitle": "Roulez l'esprit tranquille — sélectionnez le niveau de couverture.",
+    "recommended": "Recommandé", "included": "Inclus", "perDay": "/jour",
+    "optionsTitle": "Options & Extras", "optionsSubtitle": "Personnalisez votre location.",
+    "perDayShort": "MAD/jour", "flat": "MAD",
+    "driverTitle": "Informations du conducteur",
+    "firstName": "Prénom", "lastName": "Nom", "phone": "Téléphone", "email": "Email",
+    "idNumber": "N° CIN ou Passeport", "license": "N° de permis", "flight": "N° de vol",
+    "comment": "Commentaire", "required": "*",
+    "whatsappCheck": "Ce numéro a WhatsApp (recommandé pour la confirmation)",
+    "driverInfo": "Le conducteur doit respecter l'âge minimum et l'ancienneté de permis exigés pour cette catégorie.",
+    "toConfirmation": "Continuer vers la confirmation",
+    "confirmTitle": "Confirmation", "secVehicle": "Véhicule", "secDates": "Dates & lieux",
+    "secDriver": "Conducteur", "secProtection": "Protection", "secOptions": "Options",
+    "pickup": "Prise", "optionsCount": "{count} option(s) sélectionnée(s)",
+    "confirmInfo": "Paiement à la prise du véhicule (espèces ou carte) · Caution selon catégorie · Annulation gratuite jusqu'à 24h avant.",
+    "acceptCgv": "J'accepte les conditions générales de location.",
+    "confirmBtn": "Confirmer ma réservation", "sending": "Envoi…",
+    "expired": "Votre sélection a expiré. Recommencez depuis nos voitures.", "seeCars": "Voir les voitures",
+    "summarySelect": "Sélectionnez une voiture et vos dates pour voir le récapitulatif.",
+    "total": "Total", "payNote": "Paiement à la prise du véhicule — espèces ou carte.", "caution": "Caution",
+    "merciTitle": "Demande de réservation envoyée !", "merciRef": "Référence",
+    "merciText": "Notre équipe vous confirmera par WhatsApp dans moins de 30 minutes.",
+    "merciBring": "À apporter le jour J", "bring1": "Permis de conduire (ancienneté requise)",
+    "bring2": "CIN ou passeport", "bring3": "La caution (espèces ou empreinte carte)",
+    "merciChat": "Discuter avec nous", "merciHome": "Retour à l'accueil"
+  },
+  "Account": {
+    "title": "Mes réservations", "subtitle": "Suivez l'état de vos réservations.",
+    "empty": "Vous n'avez pas encore de réservation.", "details": "Détails",
+    "paid": "Payé", "toPay": "À payer sur place", "ref": "Réf", "back": "Mes réservations",
+    "notFound": "Réservation introuvable.", "datesPlace": "Dates & lieu", "payment": "Paiement",
+    "payOnSite": "À payer sur place :", "caution": "Caution :",
+    "extend": "Demander une prolongation", "cancel": "Annuler (gratuit)",
+    "cancelNote": "Annulation gratuite jusqu'à 24h avant la prise du véhicule."
+  },
+  "Login": {
+    "title": "Connexion", "subtitle": "Recevez un code par WhatsApp ou SMS.",
+    "phone": "Téléphone", "getCode": "Recevoir le code", "codeSent": "Code envoyé au +212 {phone}",
+    "login": "Se connecter", "editNumber": "Modifier le numéro", "continueWithout": "Continuer sans compte"
+  },
+  "Services": {
+    "title": "Nos Services",
+    "s1t": "Livraison à l'aéroport", "s1d": "Récupérez votre voiture directement à l'aéroport — gratuitement.",
+    "s2t": "Livraison à l'hôtel", "s2d": "Nous livrons le véhicule directement à votre hôtel ou riad.",
+    "s3t": "Location longue durée", "s3d": "Tarifs dégressifs pour les locations à la semaine et au mois.",
+    "s4t": "Location avec chauffeur", "s4d": "Un chauffeur professionnel pour vos trajets en toute sérénité.",
+    "s5t": "Assistance 24/7", "s5d": "Une équipe disponible jour et nuit en cas de besoin.",
+    "s6t": "Kilométrage illimité", "s6d": "Roulez sans compter, sur tous nos véhicules."
+  },
+  "Faq": {
+    "title": "Questions fréquentes",
+    "q1": "Quels documents pour louer une voiture au Maroc ?",
+    "a1": "Un permis de conduire valide (ancienneté selon la catégorie), une CIN ou un passeport, et l'âge minimum requis pour la catégorie choisie.",
+    "q2": "Comment se passe le paiement ?",
+    "a2": "Le paiement se fait à la prise du véhicule, en espèces ou par carte. Aucun prépaiement en ligne n'est exigé.",
+    "q3": "Qu'est-ce que la caution ?",
+    "a3": "Une caution (selon la catégorie) est demandée à la prise du véhicule, en espèces ou par empreinte de carte, et restituée au retour si le véhicule est rendu en bon état.",
+    "q4": "Le kilométrage est-il limité ?",
+    "a4": "Non, tous nos véhicules sont en kilométrage illimité.",
+    "q5": "Quelle est la politique carburant ?",
+    "a5": "Plein / plein : vous recevez le véhicule avec le plein et le rendez avec le plein.",
+    "q6": "Puis-je annuler ma réservation ?",
+    "a6": "Oui, l'annulation est gratuite jusqu'à 24h avant la prise du véhicule.",
+    "q7": "Livrez-vous à l'aéroport ?",
+    "a7": "Oui, la livraison à l'aéroport est gratuite. La livraison à l'hôtel est également possible."
+  },
+  "Contact": {
+    "title": "Contactez-nous", "name": "Nom complet", "email": "Email", "phone": "Téléphone",
+    "message": "Votre message", "send": "Envoyer", "address": "Adresse", "hours": "Horaires", "findUs": "Nous trouver"
+  },
+  "Legal": {
+    "conditionsTitle": "Conditions générales de location",
+    "condIntro": "Les présentes conditions régissent la location de véhicules auprès de l'agence {name}.",
+    "cond1Title": "1. Conducteur", "cond1": "Le conducteur doit présenter un permis de conduire valide, une pièce d'identité et respecter l'âge minimum exigé pour la catégorie du véhicule.",
+    "cond2Title": "2. Paiement & caution", "cond2": "Le paiement s'effectue à la prise du véhicule. Une caution est demandée et restituée au retour du véhicule en bon état.",
+    "cond3Title": "3. Carburant & kilométrage", "cond3": "Politique plein / plein. Kilométrage illimité sauf mention contraire.",
+    "cond4Title": "4. Annulation", "cond4": "Annulation gratuite jusqu'à 24h avant la prise du véhicule.",
+    "privacyTitle": "Politique de confidentialité",
+    "privacyIntro": "{name} accorde une grande importance à la protection de vos données personnelles, conformément à la loi 09-08.",
+    "privacy1Title": "Données collectées", "privacy1": "Nous collectons les informations nécessaires à la réservation : nom, téléphone, email, pièce d'identité et permis de conduire.",
+    "privacy2Title": "Utilisation", "privacy2": "Ces données servent uniquement à la gestion de votre location et à la communication avec vous. Elles ne sont jamais revendues.",
+    "privacy3Title": "Vos droits", "privacy3": "Vous disposez d'un droit d'accès, de rectification et de suppression de vos données.",
+    "mentionsTitle": "Mentions légales", "company": "Raison sociale", "address": "Adresse",
+    "phone": "Téléphone", "email": "Email", "rcIce": "RC / ICE", "toComplete": "à compléter"
+  },
+  "Landing": {
+    "vehiclesIn": "Nos véhicules à {place}",
+    "whyTitle": "Pourquoi louer avec {brand} à {place} ?",
+    "whyBody": "{brand} propose une location de voiture simple et transparente à {place} : des tarifs tout compris en dirhams, le kilométrage illimité sur toute la flotte, et un paiement à la prise du véhicule (espèces ou carte) — sans prépaiement en ligne.",
+    "airportQ": "Comment récupérer la voiture à l'aéroport ?",
+    "airportA": "Un agent vous accueille dans le hall d'arrivée avec une pancarte à votre nom. Indiquez votre numéro de vol lors de la réservation : en cas de retard, nous ajustons l'heure de prise en charge sans frais.",
+    "docsQ": "Quels documents faut-il ?",
+    "docsA": "Un permis de conduire valide (ancienneté selon la catégorie), une CIN ou un passeport, et la caution restituée au retour.",
+    "ourAgency": "Notre agence",
+    "ctaTitle": "Réservez votre voiture à {place}",
+    "ctaText": "Confirmation par WhatsApp en moins de 30 minutes.",
+    "uspAirportDelivery": "Livraison gratuite à l'aéroport",
+    "uspMeet": "Accueil avec pancarte"
+  },
+  "Admin": {
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "planning": "Planning",
+      "bookings": "Réservations",
+      "fleet": "Flotte",
+      "pricing": "Tarifs",
+      "clients": "Clients",
+      "cash": "Caisse",
+      "reports": "Rapports",
+      "settings": "Paramètres"
+    },
+    "topbar": { "search": "Rechercher une réservation, un client…", "role": "Gérant" },
+    "status": {
+      "PENDING": "En attente",
+      "CONFIRMED": "Confirmée",
+      "IN_PROGRESS": "En cours",
+      "COMPLETED": "Terminée",
+      "CANCELLED": "Annulée",
+      "NO_SHOW": "No-show"
+    },
+    "common": {
+      "back": "Retour", "save": "Enregistrer", "cancel": "Annuler", "add": "Ajouter",
+      "edit": "Modifier", "confirm": "Confirmer", "all": "Toutes", "actions": "Actions",
+      "client": "Client", "vehicle": "Véhicule", "amount": "Montant", "ref": "Réf",
+      "payment": "Paiement", "paid": "Payé", "toPay": "À payer", "none": "—"
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "departuresToday": "Départs aujourd'hui",
+      "returnsToday": "Retours aujourd'hui",
+      "pendingRequests": "Demandes en attente",
+      "toConfirm": "à confirmer",
+      "revenue": "Revenus encaissés",
+      "utilization": "Taux d'utilisation",
+      "rented": "loué",
+      "pendingTitle": "Demandes à confirmer",
+      "noPending": "Aucune demande en attente 🎉",
+      "pickup": "Prise",
+      "viewPlanning": "Voir le planning →",
+      "departuresOfDay": "Départs du jour",
+      "returnsOfDay": "Retours du jour",
+      "noDepartures": "Aucun départ aujourd'hui",
+      "noReturns": "Aucun retour aujourd'hui"
+    },
+    "planning": {
+      "title": "Planning", "today": "Aujourd'hui", "vehicle": "Véhicule"
+    },
+    "bookings": {
+      "title": "Réservations",
+      "searchPlaceholder": "Rechercher par réf, client ou téléphone…",
+      "pickupReturn": "Prise → Retour",
+      "status": "Statut",
+      "none": "Aucune réservation.",
+      "checkout": "Check-out", "checkin": "Check-in"
+    },
+    "bookingDetail": {
+      "checkoutVehicle": "Check-out véhicule",
+      "checkinVehicle": "Check-in véhicule",
+      "noShow": "No-show",
+      "notFound": "Réservation introuvable.",
+      "client": "Client", "vehicle": "Véhicule", "datesPlace": "Dates & lieu",
+      "pricing": "Tarification", "rentalTotal": "Total location", "caution": "Caution",
+      "payment": "Paiement", "cashed": "Encaissé", "toCashOnSite": "À encaisser sur place",
+      "cashIn": "Encaisser"
+    },
+    "checkout": {
+      "title": "État des lieux — Départ", "docs": "Documents",
+      "docsVerified": "Permis et CIN/passeport vérifiés et conformes",
+      "vehicleState": "État du véhicule", "fuel": "Niveau carburant", "mileage": "Kilométrage",
+      "cautionReceived": "Caution reçue", "rentalPayment": "Paiement location",
+      "cashed": "Encaissé", "signature": "Signature du client",
+      "generate": "Générer le contrat & démarrer la location"
+    },
+    "checkin": {
+      "title": "État des lieux — Retour", "late": "Retour: +{h}h de retard",
+      "reading": "Relevé au retour", "fuel": "Carburant", "mileage": "Kilométrage",
+      "lateHours": "Heures de retard", "damageCost": "Coût dommages estimé (MAD)",
+      "extraFees": "Frais supplémentaires", "fuelMissing": "Carburant manquant",
+      "lateFee": "Retard", "damages": "Dommages", "totalHeld": "Total retenu sur caution",
+      "cautionReceived": "Caution reçue", "feesHeld": "Frais retenus", "toRefund": "À rembourser",
+      "close": "Clôturer la location & rembourser la caution"
+    },
+    "fleet": {
+      "title": "Flotte", "addVehicle": "+ Ajouter un véhicule",
+      "vehicles": "véhicules", "available": "disponibles", "rented": "loués", "maintenance": "maintenance",
+      "plate": "Immatriculation", "category": "Catégorie", "status": "Statut", "km": "Km",
+      "oilChange": "Vidange", "insurance": "Assurance", "dailyRate": "Tarif/j",
+      "toDo": "À faire", "expiresIn": "expire dans {d}j",
+      "statusAvailable": "Disponible", "statusRented": "Loué", "statusMaintenance": "Maintenance", "statusOff": "Hors service"
+    },
+    "carForm": {
+      "addTitle": "Ajouter un véhicule", "editTitle": "Modifier",
+      "tabInfo": "Informations", "tabPricing": "Tarifs", "tabMaintenance": "Maintenance", "tabDocs": "Documents",
+      "make": "Marque", "model": "Modèle", "year": "Année", "plate": "Immatriculation",
+      "category": "Catégorie", "status": "Statut", "gearbox": "Boîte", "fuel": "Carburant",
+      "seats": "Places", "mileage": "Kilométrage actuel", "features": "Équipements", "photos": "Photos"
+    },
+    "pricing": {
+      "title": "Tarifs & Saisons", "seasons": "Saisons", "season": "Saison", "period": "Période",
+      "multiplier": "Multiplicateur", "ratesByCategory": "Tarifs par catégorie (MAD/jour)",
+      "category": "Catégorie", "extras": "Extras"
+    },
+    "clients": {
+      "title": "Clients", "phone": "Téléphone", "rentals": "Locations", "totalSpent": "Total dépensé",
+      "badge": "Badge", "loyal": "Fidèle", "new": "Nouveau", "none": "Aucun client."
+    },
+    "cash": {
+      "title": "Caisse", "cashedRentals": "Encaissé (locations)", "cautionsHeld": "Cautions détenues",
+      "toCash": "À encaisser", "booking": "Réservation", "type": "Type", "amount": "Montant",
+      "paymentRental": "Paiement location", "cautionIn": "Caution reçue", "cautionOut": "Caution remboursée",
+      "none": "Aucune opération."
+    },
+    "reports": {
+      "title": "Rapports", "revenue": "Revenus encaissés", "bookings": "Réservations",
+      "noShowRate": "Taux no-show", "cancelRate": "Taux annulation",
+      "topVehicles": "Top véhicules par revenus", "noRevenue": "Pas encore de revenus encaissés."
+    },
+    "settings": {
+      "title": "Paramètres", "agency": "Agence", "agencyName": "Nom de l'agence",
+      "phone": "Téléphone", "whatsapp": "WhatsApp", "address": "Adresse",
+      "languages": "Langues", "frDefault": "FR (défaut)", "arEnabled": "AR (RTL) activé",
+      "locations": "Lieux de prise en charge", "free": "Gratuit",
+      "users": "Utilisateurs", "name": "Nom", "role": "Rôle", "rights": "Droits",
+      "manager": "Gérant", "agent": "Agent", "allRights": "Tous droits",
+      "agentRights": "Réservations & check-in/out"
+    }
+  }
+}

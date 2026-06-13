@@ -1,0 +1,134 @@
+[
+  {
+    "id": "fleet",
+    "skipped": true
+  },
+  {
+    "id": "car-detail",
+    "skipped": true
+  },
+  {
+    "id": "booking-extras",
+    "skipped": true
+  },
+  {
+    "id": "booking-driver",
+    "skipped": true
+  },
+  {
+    "id": "booking-confirm",
+    "skipped": true
+  },
+  {
+    "id": "booking-success",
+    "skipped": true
+  },
+  {
+    "id": "city-landing",
+    "skipped": true
+  },
+  {
+    "id": "faq",
+    "ok": true,
+    "secs": "90",
+    "files": [
+      "faq.html",
+      "faq.png"
+    ],
+    "stitchScreenIds": [
+      "630e14a593714598aef7feff8bb77532"
+    ]
+  },
+  {
+    "id": "contact",
+    "skipped": true
+  },
+  {
+    "id": "about-services",
+    "skipped": true
+  },
+  {
+    "id": "login-otp",
+    "skipped": true
+  },
+  {
+    "id": "home",
+    "ok": true,
+    "secs": "166",
+    "files": [
+      "home.html",
+      "home.png"
+    ],
+    "stitchScreenIds": [
+      "5d0869558a284942925dde68865407a6"
+    ]
+  },
+  {
+    "id": "account-booking-detail",
+    "skipped": true
+  },
+  {
+    "id": "admin-dashboard",
+    "skipped": true
+  },
+  {
+    "id": "admin-planning",
+    "skipped": true
+  },
+  {
+    "id": "admin-bookings",
+    "skipped": true
+  },
+  {
+    "id": "admin-booking-detail",
+    "skipped": true
+  },
+  {
+    "id": "admin-checkout",
+    "skipped": true
+  },
+  {
+    "id": "admin-checkin",
+    "skipped": true
+  },
+  {
+    "id": "admin-fleet",
+    "skipped": true
+  },
+  {
+    "id": "admin-car-form",
+    "skipped": true
+  },
+  {
+    "id": "admin-pricing",
+    "skipped": true
+  },
+  {
+    "id": "admin-customers",
+    "skipped": true
+  },
+  {
+    "id": "admin-caisse",
+    "skipped": true
+  },
+  {
+    "id": "admin-reports",
+    "skipped": true
+  },
+  {
+    "id": "admin-settings",
+    "skipped": true
+  },
+  {
+    "id": "account-bookings",
+    "ok": true,
+    "secs": "88",
+    "files": [
+      "account-bookings.html",
+      "account-bookings.png"
+    ],
+    "stitchScreenIds": [
+      "97685bfce5674ca0820d9277f3575bd8"
+    ]
+  }
+]

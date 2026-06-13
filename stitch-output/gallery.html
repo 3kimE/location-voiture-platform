@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AtlasDrive — Galerie des écrans (Stitch)</title>
+<style>
+  :root { --brand:#064e3b; --sand:#d97706; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", sans-serif; background:#f5f5f4; color:#1c1917; }
+  header { background:var(--brand); color:#fff; padding:28px 32px; }
+  header h1 { margin:0; font-size:24px; }
+  header p { margin:6px 0 0; color:#a7f3d0; font-size:14px; }
+  .tabs { display:flex; gap:8px; padding:16px 32px 0; flex-wrap:wrap; }
+  .tab { border:none; background:#e7e5e4; padding:8px 16px; border-radius:999px; cursor:pointer; font-weight:600; font-size:13px; }
+  .tab.active { background:var(--brand); color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(360px,1fr)); gap:24px; padding:24px 32px 60px; }
+  .card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.08); display:flex; flex-direction:column; }
+  .card .imgwrap { background:#fafaf9; max-height:420px; overflow:auto; border-bottom:1px solid #eee; }
+  .card img { width:100%; display:block; }
+  .card .meta { padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .card .name { font-weight:700; font-size:14px; }
+  .card .links a { font-size:12px; color:var(--brand); text-decoration:none; margin-inline-start:10px; font-weight:600; }
+  .hidden { display:none; }
+  .badge { font-size:10px; padding:2px 8px; border-radius:999px; background:#d1fae5; color:#065f46; font-weight:700; text-transform:uppercase; }
+  .badge.admin { background:#fef3c7; color:#92400e; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AtlasDrive — Galerie des écrans générés</h1>
+  <p>Maquettes générées avec Google Stitch · cliquez sur une image pour l'agrandir, ou ouvrez le HTML</p>
+</header>
+<div class="tabs">
+  <button class="tab active" data-filter="all">Tous</button>
+  <button class="tab" data-filter="public">Site public</button>
+  <button class="tab" data-filter="account">Espace client</button>
+  <button class="tab" data-filter="admin">Admin</button>
+</div>
+<div class="grid" id="grid"></div>
+
+<script>
+const SCREENS = [
+  // [id, label, group]
+  ["home","Accueil","public"],
+  ["fleet","Nos Voitures","public"],
+  ["car-detail","Détail véhicule","public"],
+  ["booking-extras","Réservation — Options","public"],
+  ["booking-driver","Réservation — Conducteur","public"],
+  ["booking-confirm","Réservation — Confirmation","public"],
+  ["booking-success","Réservation — Succès","public"],
+  ["city-landing","Landing SEO (Aéroport)","public"],
+  ["faq","FAQ","public"],
+  ["contact","Contact","public"],
+  ["about-services","Nos Services","public"],
+  ["login-otp","Connexion (OTP)","account"],
+  ["account-bookings","Mes réservations","account"],
+  ["account-booking-detail","Détail réservation client","account"],
+  ["admin-dashboard","Admin — Tableau de bord","admin"],
+  ["admin-planning","Admin — Planning","admin"],
+  ["admin-bookings","Admin — Réservations","admin"],
+  ["admin-booking-detail","Admin — Détail réservation","admin"],
+  ["admin-checkout","Admin — Check-out (départ)","admin"],
+  ["admin-checkin","Admin — Check-in (retour)","admin"],
+  ["admin-fleet","Admin — Flotte","admin"],
+  ["admin-car-form","Admin — Fiche véhicule","admin"],
+  ["admin-pricing","Admin — Tarifs & saisons","admin"],
+  ["admin-customers","Admin — Clients","admin"],
+  ["admin-caisse","Admin — Caisse","admin"],
+  ["admin-reports","Admin — Rapports","admin"],
+  ["admin-settings","Admin — Paramètres","admin"],
+];
+
+const grid = document.getElementById("grid");
+
+// Build a card for each screen; tries <id>.png then <id>-N.png variants.
+function card([id,label,group]) {
+  const wrap = document.createElement("div");
+  wrap.className = "card";
+  wrap.dataset.group = group;
+  const badge = group === "admin" ? '<span class="badge admin">admin</span>'
+              : group === "account" ? '<span class="badge">client</span>'
+              : '<span class="badge">public</span>';
+  wrap.innerHTML = `
+    <div class="imgwrap"><img loading="lazy" src="${id}.png" alt="${label}"
+        onerror="this.closest('.card').style.opacity=.35;this.replaceWith(Object.assign(document.createElement('div'),{style:'padding:40px;text-align:center;color:#999;font-size:13px',textContent:'⏳ en cours de génération…'}))"></div>
+    <div class="meta">
+      <span class="name">${label} ${badge}</span>
+      <span class="links"><a href="${id}.png" target="_blank">PNG</a><a href="${id}.html" target="_blank">HTML</a></span>
+    </div>`;
+  return wrap;
+}
+SCREENS.forEach(s => grid.appendChild(card(s)));
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    const f = tab.dataset.filter;
+    document.querySelectorAll(".card").forEach(c => {
+      c.classList.toggle("hidden", f !== "all" && c.dataset.group !== f);
+    });
+  };
+});
+</script>
+</body>
+</html>

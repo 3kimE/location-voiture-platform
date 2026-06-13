@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Location de voiture à l'Aéroport Marrakech Menara - AtlasDrive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#064e3b",
+                        "secondary-fixed": "#ffdcc3",
+                        "on-tertiary-fixed-variant": "#464746",
+                        "outline": "#707974",
+                        "surface-dim": "#d0dbed",
+                        "surface-tint": "#2b6954",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "primary": "#003527",
+                        "surface": "#f8f9ff",
+                        "primary-fixed": "#b0f0d6",
+                        "secondary": "#904d00",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#d9e3f6",
+                        "tertiary-fixed-dim": "#c7c6c5",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "on-secondary-container": "#663500",
+                        "surface-container": "#e6eeff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#fe932c",
+                        "tertiary": "#2d2e2e",
+                        "inverse-surface": "#27313f",
+                        "surface-bright": "#f8f9ff",
+                        "outline-variant": "#bfc9c3",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d9e3f6",
+                        "on-surface-variant": "#404944",
+                        "on-error": "#ffffff",
+                        "on-surface": "#121c2a",
+                        "on-secondary-fixed": "#2f1500",
+                        "inverse-primary": "#95d3ba",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed": "#002117",
+                        "tertiary-container": "#434444",
+                        "on-background": "#121c2a",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "background": "#f8f9ff",
+                        "on-primary-container": "#80bea6",
+                        "tertiary-fixed": "#e3e2e1",
+                        "primary-fixed-dim": "#95d3ba",
+                        "on-tertiary-container": "#b1b1b0",
+                        "surface-container-high": "#dee9fc",
+                        "on-primary-fixed-variant": "#0b513d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "16px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "stack-md": "32px",
+                        "stack-lg": "80px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Montserrat"],
+                        "label-sm": ["Montserrat"],
+                        "headline-sm": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0, 53, 39, 0.4), rgba(0, 53, 39, 0.8));
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_4px_20px_rgba(0,53,39,0.04)]">
+<nav class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center py-4">
+<div class="font-headline-md text-headline-md font-bold text-primary tracking-tight">AtlasDrive</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1" href="#">Accueil</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Nos Voitures</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden md:inline font-body-md text-body-md text-on-surface-variant">FR/AR</span>
+<button class="bg-primary text-on-primary px-8 py-2 rounded-lg font-label-md hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</nav>
+</header>
+<!-- Hero Section -->
+<section class="relative min-h-[870px] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A breathtaking golden hour shot of the Marrakech Menara Airport terminal with its iconic honeycomb facade. The lighting is warm and cinematic, reflecting the premium Emerald and Amber color palette of AtlasDrive. The foreground features a sleek, luxury vehicle parked gracefully, symbolizing a high-end travel experience in Morocco's most vibrant city." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRx6uwqFQXna921WlpdC0mq5n6B9RLPowNl-aOHpU0v9xRy0npqv9PVbuN4QLUTV26K4bNzP3J0ovwxFgIUbp5A1n4iicuQZZEJUKTVHIAy6_RxbEhLN6f6YWxr35W2xz-1xdwX4R5KCOu7dvCnfnKH09mW8xf2mup9NuATPaTCwAgz0WSZRKWnUJP4jBxyYgS8ivchuS_3xPEC3WmmD-rsK0D814iv2JbER-EeYDHD1rH-c3m6ySUqSdoy5dNbWrE8hFCj6X-Orc"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto space-y-stack-md">
+<h1 class="font-display-lg text-display-lg text-white leading-tight">
+                Location de voiture à l'Aéroport Marrakech Menara - Excellence &amp; Confort
+            </h1>
+<p class="font-body-lg text-body-lg text-white/90 max-w-2xl mx-auto">
+                Commencez votre voyage sous le signe de l'élégance. Service VIP dès votre sortie de l'avion.
+            </p>
+<!-- Booking Widget -->
+<div class="glass-card p-gutter rounded-xl shadow-xl w-full text-left mt-stack-lg">
+<form class="grid grid-cols-1 md:grid-cols-5 gap-4">
+<div class="md:col-span-2 space-y-1">
+<label class="font-label-md text-primary">Lieu de prise en charge</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">location_on</span>
+<input class="w-full pl-10 border-none bg-surface-container-low rounded-lg focus:ring-2 focus:ring-primary h-12 text-on-surface" readonly="" type="text" value="Aéroport Marrakech Menara (RAK)"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-primary">Dates</label>
+<input class="w-full border-none bg-surface-container-low rounded-lg focus:ring-2 focus:ring-primary h-12 text-on-surface" type="date"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-primary">Heure</label>
+<input class="w-full border-none bg-surface-container-low rounded-lg focus:ring-2 focus:ring-primary h-12 text-on-surface" type="time"/>
+</div>
+<div class="flex items-end">
+<button class="w-full h-12 bg-primary text-on-primary font-label-md rounded-lg hover:opacity-95 transition-all flex items-center justify-center gap-2" type="submit">
+                            Chercher <span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- USP Bar -->
+<section class="bg-surface-container-lowest py-8 shadow-sm">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-gutter text-center">
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1">delivery_dining</span>
+<p class="font-label-md text-primary">Livraison gratuite à l'aéroport</p>
+</div>
+<div class="flex flex-col items-center gap-2 border-y md:border-y-0 md:border-x border-outline-variant py-4 md:py-0">
+<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1">badge</span>
+<p class="font-label-md text-primary">Accueil personnalisé avec pancarte</p>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1">distance</span>
+<p class="font-label-md text-primary">Kilométrage illimité</p>
+</div>
+</div>
+</section>
+<!-- SEO Content Section -->
+<section class="py-stack-lg max-w-container-max mx-auto px-margin-desktop">
+<div class="grid md:grid-cols-2 gap-stack-lg items-center">
+<div class="space-y-6 text-left">
+<h2 class="font-headline-lg text-headline-lg text-primary">Pourquoi choisir AtlasDrive à Marrakech ?</h2>
+<div class="space-y-4">
+<h3 class="font-headline-sm text-headline-sm text-secondary">Vitesse et Simplicité</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                        Plus besoin de files d'attente interminables aux comptoirs des agences classiques. À l'Aéroport Marrakech Menara, notre agent vous attend dès votre sortie de la zone douane. Les formalités sont simplifiées et numérisées pour que vous puissiez prendre la route en moins de 10 minutes.
+                    </p>
+<h3 class="font-headline-sm text-headline-sm text-secondary">Qualité Sans Compromis</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                        Chaque véhicule de notre flotte passe par un contrôle de sécurité et de propreté rigoureux. Qu'il s'agisse d'un SUV de luxe pour traverser l'Atlas ou d'une citadine agile pour la Médina, vous bénéficiez du meilleur tarif garanti.
+                    </p>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden shadow-2xl h-[400px]">
+<img class="w-full h-full object-cover" data-alt="Close-up of a professional car rental agent in a sharp suit handing over high-end car keys to a satisfied traveler. The background shows the vibrant atmosphere of Marrakech's high-end arrivals lounge with soft bokeh lighting. The overall mood is trust, premium service, and the start of a luxurious adventure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmNylEY_CVTybUKTpXRGQmUMDPiXcHhAE-AJSr6AZIkMCG4eN82XP8PKLC0GB81xHhf0y-HOzGPImqmQ-5qOX0owNeR1i0GTp67VVOqJvnfGihsMJYgw8_Y3dx8TGOu7NmpYBm6KDi4yvtrY0Ec7WPPTGX8WBYARvouveC8TbsWenFdo-pnLiw-bgC_OsBJjdF3hHhDqEzZnu27SwOP4vdWGQUDSrw8tBwJ4Pz5fsCfs4emUWntOk9xXfh5-NG6oR_MkESGnHxZM4"/>
+</div>
+</div>
+</section>
+<!-- Popular Cars Grid -->
+<section class="bg-surface-container py-stack-lg">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-stack-md">
+<h2 class="font-headline-lg text-headline-lg text-primary">Notre Sélection Premium</h2>
+<p class="text-on-surface-variant">Des véhicules d'exception pour chaque profil de voyageur.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Car 1: Range Rover -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,53,39,0.04)] group hover:translate-y-[-4px] transition-all duration-300">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A side view of a sophisticated black Range Rover parked in front of a modern architectural villa. The lighting highlights the sleek curves and metallic finish of the car. The aesthetic is ultra-luxurious and matches the AtlasDrive emerald and white branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnpjyNyvU7Q2egfDdfbRoTGCgeQOjzYa6g74AHUL3zGXNP8xBarIrb7UQOyDB8E8NnYuOdr2Kgyzs_EqNAYyVChX9Ho6bx8BpjeHnziVzSpdA7WgRDo07ng0iOHvbp4FFViHZCRMKeXhXspjyfDF64VhEZ4A1DGJWKLiDmuxWwYCveT57fG0Ke-k3qidGoshM5roh_ZTBpFWZaBFc9Vbt4NFfqHUWviIa_zpIelzmFEfMvOdEFEuo52tdeC4yjvH6zhS3yTyBfD58"/>
+</div>
+<div class="p-6 space-y-3">
+<h4 class="font-headline-sm text-headline-sm text-primary">Range Rover Sport</h4>
+<div class="flex justify-between text-label-md text-on-surface-variant">
+<span>SUV Luxe</span>
+<span>Auto</span>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="font-headline-sm text-secondary">1500 DH<span class="text-body-md">/j</span></span>
+<button class="bg-primary text-on-primary px-4 py-2 rounded font-label-md hover:bg-primary-container">Réserver</button>
+</div>
+</div>
+</div>
+<!-- Car 2: BMW X5 -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,53,39,0.04)] group hover:translate-y-[-4px] transition-all duration-300">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A BMW X5 driving through a scenic road with a background of palm trees and sunset colors. The vehicle's headlights are on, casting a warm glow. The image represents speed, elegance, and power, perfectly aligned with a premium Moroccan car rental service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv2N7xTEcjPw8b-cRJfnMtVmItWp3-fVqVAn-uwtQ3gEdGH-5q0D4hkKacSfi2PWW6YelBQbfdc9HrLMnZongACla_HpBVvJxzyTVNeHaYXOunWUCa8jfHMiac1fDR0IE6frfmZXJleicO9f3cHfUZYZH_PfFWyfcRhOYBMKZwuMHAWn4Rd2ypWCvuYgvWF_jnDKoHPe0c38b0uLpsLga_FaPNvyPlwRdk9GIkQqgotioBJbzfB5E25og04GGjwrhV3TFulX6SD28"/>
+</div>
+<div class="p-6 space-y-3">
+<h4 class="font-headline-sm text-headline-sm text-primary">BMW X5 M-Sport</h4>
+<div class="flex justify-between text-label-md text-on-surface-variant">
+<span>SUV</span>
+<span>Auto</span>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="font-headline-sm text-secondary">1200 DH<span class="text-body-md">/j</span></span>
+<button class="bg-primary text-on-primary px-4 py-2 rounded font-label-md hover:bg-primary-container">Réserver</button>
+</div>
+</div>
+</div>
+<!-- Car 3: VW Golf 8 -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,53,39,0.04)] group hover:translate-y-[-4px] transition-all duration-300">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern Volkswagen Golf 8 in a clean white finish, parked in a stylish urban environment at night. Street lights create beautiful reflections on the car's body. The look is modern, efficient, and sophisticated, ideal for city travel in Marrakech." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2qToygVzl-dtOzNjXPKaZwPXw5IKPGZIvDMpz_QCddPl8KENvWM0rrXExRhlHOA-CY16EKXNFqCUzZvB6t7OXOzbFpXHxcQFpbE67Db7YB9gG-9OfBfpOXsIWllkdu5xj7hHpAlvFXEMk5eksLayBRCWUEMANXjI1LH8FdAT35bnB5eNcwLwMMgJdY-53iArkO3Y63DBSdbD9SBItphvrOkK5d2RGB0KtR-0QXwQOYdQkHctg4LNZTMMBr2BL80nysJ4XoUEK7r4"/>
+</div>
+<div class="p-6 space-y-3">
+<h4 class="font-headline-sm text-headline-sm text-primary">VW Golf 8 GTD</h4>
+<div class="flex justify-between text-label-md text-on-surface-variant">
+<span>Compact</span>
+<span>Auto</span>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="font-headline-sm text-secondary">650 DH<span class="text-body-md">/j</span></span>
+<button class="bg-primary text-on-primary px-4 py-2 rounded font-label-md hover:bg-primary-container">Réserver</button>
+</div>
+</div>
+</div>
+<!-- Car 4: Dacia Logan -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,53,39,0.04)] group hover:translate-y-[-4px] transition-all duration-300">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A silver Dacia Logan parked near a traditional Moroccan Riads entrance. The soft morning light makes the silver finish shine beautifully. This represents the reliable and accessible entry-level luxury offered by AtlasDrive for practical travel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmbelgLgw53H7rS3cYXfxsx7diAZisaPEoIVW-yHf8E_w4oy20jEev_tTO7eejN4bzZquGhywrxqmHFXH3D87MpLh91bu8WD2lEOVrnEOfZeIIDgKh17r7gO-j90D9CSW6KiI-i5HF2m3ZFe4Zmz2anKBUuSQwpR-Zk7O8Y1NH10D-sZl57FwzYKiy5GKq3RrxKFd_GPTpVVwuKm69sK13qQLyMOYdJdALSvGr6V1EdET-lAwtG-b-qPSSDT9lszXu5OojeDfjAqI"/>
+</div>
+<div class="p-6 space-y-3">
+<h4 class="font-headline-sm text-headline-sm text-primary">Dacia Logan 2024</h4>
+<div class="flex justify-between text-label-md text-on-surface-variant">
+<span>Économique</span>
+<span>Manuelle</span>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="font-headline-sm text-secondary">300 DH<span class="text-body-md">/j</span></span>
+<button class="bg-primary text-on-primary px-4 py-2 rounded font-label-md hover:bg-primary-container">Réserver</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Steps Section -->
+<section class="py-stack-lg bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-stack-md">Comment ça marche ?</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md relative">
+<!-- Connector Line Desktop -->
+<div class="hidden md:block absolute top-12 left-[20%] right-[20%] h-0.5 bg-outline-variant z-0"></div>
+<div class="relative z-10 space-y-4">
+<div class="w-24 h-24 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto shadow-lg">
+<span class="material-symbols-outlined text-4xl">travel_explore</span>
+</div>
+<h3 class="font-headline-sm text-secondary">1. Choix</h3>
+<p class="text-on-surface-variant">Sélectionnez votre véhicule idéal parmi notre flotte premium.</p>
+</div>
+<div class="relative z-10 space-y-4">
+<div class="w-24 h-24 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto shadow-lg">
+<span class="material-symbols-outlined text-4xl">event_available</span>
+</div>
+<h3 class="font-headline-sm text-secondary">2. Réservation</h3>
+<p class="text-on-surface-variant">Confirmez vos dates en ligne ou via WhatsApp en quelques clics.</p>
+</div>
+<div class="relative z-10 space-y-4">
+<div class="w-24 h-24 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto shadow-lg">
+<span class="material-symbols-outlined text-4xl">key</span>
+</div>
+<h3 class="font-headline-sm text-secondary">3. Conduite</h3>
+<p class="text-on-surface-variant">Récupérez vos clés à l'aéroport et commencez votre exploration.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Accordion -->
+<section class="py-stack-lg max-w-3xl mx-auto px-4">
+<h2 class="font-headline-lg text-headline-lg text-primary text-center mb-stack-md">FAQ Aéroport</h2>
+<div class="space-y-4">
+<details class="group bg-surface-container-lowest p-4 rounded-lg shadow-sm border border-outline-variant">
+<summary class="flex justify-between items-center font-label-md text-primary cursor-pointer list-none">
+                    Où se trouve le point de rencontre à l'aéroport ?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant text-body-md leading-relaxed">
+                    Dès que vous passez la douane et récupérez vos bagages, un agent AtlasDrive vous attendra dans le hall des arrivées avec une pancarte à votre nom.
+                </p>
+</details>
+<details class="group bg-surface-container-lowest p-4 rounded-lg shadow-sm border border-outline-variant">
+<summary class="flex justify-between items-center font-label-md text-primary cursor-pointer list-none">
+                    Que se passe-t-il si mon vol a du retard ?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant text-body-md leading-relaxed">
+                    Pas d'inquiétude. Nous suivons votre vol en temps réel grâce à votre numéro de vol. Votre agent sera présent à l'heure effective de votre atterrissage sans frais supplémentaires.
+                </p>
+</details>
+<details class="group bg-surface-container-lowest p-4 rounded-lg shadow-sm border border-outline-variant">
+<summary class="flex justify-between items-center font-label-md text-primary cursor-pointer list-none">
+                    Quels documents sont nécessaires ?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant text-body-md leading-relaxed">
+                    Vous aurez besoin de votre permis de conduire original (en cours de validité), de votre passeport et d'une carte de crédit pour la caution.
+                </p>
+</details>
+</div>
+</section>
+<!-- Reviews Section -->
+<section class="bg-primary py-12">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row items-center justify-between gap-gutter text-on-primary">
+<div class="flex items-center gap-4">
+<div class="text-4xl font-bold">4.9/5</div>
+<div>
+<div class="flex text-secondary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+<p class="text-label-sm">Basé sur +500 avis Google</p>
+</div>
+</div>
+<div class="flex overflow-x-auto gap-8 pb-4 no-scrollbar items-center">
+<div class="min-w-[300px] italic text-body-md opacity-90">"Service impeccable, voiture propre et accueil chaleureux à l'aéroport. Je recommande AtlasDrive !" - Jean D.</div>
+<div class="min-w-[300px] italic text-body-md opacity-90">"The easiest car rental experience I've had in Morocco. No hidden fees." - Sarah W.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Map & CTA Section -->
+<section class="relative">
+<div class="h-[400px] w-full bg-surface-variant grayscale">
+<img class="w-full h-full object-cover opacity-50" data-location="Marrakech Menara Airport" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPnBGrLHgrHS7k1f67QOQ6gr-YZkahV6dx0voVGEY_AOxA1ds0hevDMYDMDt2owOUFYr8Tg5kzmZ-kC6FjLfB0wMyqqrWiOGk56JXWItpC1NN8-iCYK19CsS31hLw2enAUicSUlgo1_Cr1cCZvOSLCguPao3a3K42CvhbdaslROQIERpRZ-Akbwz7VjjfAeeV9t45F7IJc4v1dWpK_q2J4ePrGXvsyxHIvW207fPyrB5JVMLl1yT4frQgfATqPLO_jnkpQUJAJLyM"/>
+<!-- Simulated Map Overlay -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="bg-primary text-on-primary px-6 py-2 rounded-full shadow-lg animate-bounce flex items-center gap-2">
+<span class="material-symbols-outlined">location_on</span> AtlasDrive Aéroport
+                </div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop -mt-20 relative z-10">
+<div class="bg-secondary p-stack-md rounded-xl text-on-secondary shadow-2xl flex flex-col md:flex-row items-center justify-between gap-stack-md">
+<div class="space-y-2 text-center md:text-left">
+<h2 class="font-headline-md text-headline-md">Prêt à explorer le Maroc ?</h2>
+<p class="font-body-lg">Réservez votre voiture d'exception dès maintenant.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-white text-secondary px-8 py-3 rounded-lg font-label-md hover:bg-surface-dim transition-colors">Voir le catalogue</button>
+<button class="border-2 border-white text-white px-8 py-3 rounded-lg font-label-md hover:bg-white/10 transition-colors">Nous Contacter</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-low mt-stack-lg">
+<div class="max-w-container-max mx-auto px-margin-desktop py-stack-lg flex flex-col md:flex-row justify-between gap-gutter border-b border-outline-variant">
+<div class="space-y-4">
+<div class="font-headline-sm text-headline-sm font-bold text-primary">AtlasDrive</div>
+<p class="max-w-xs text-on-surface-variant">L'excellence du voyage au Maroc. Agence premium spécialisée dans la location de courte et longue durée.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+<div class="space-y-4">
+<h5 class="font-label-md text-primary">Aéroport</h5>
+<ul class="space-y-2 text-on-surface-variant">
+<li><a class="hover:text-secondary transition-colors" href="#">Marrakech (RAK)</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Casablanca (CMN)</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Agadir (AGA)</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-md text-primary">Aide</h5>
+<ul class="space-y-2 text-on-surface-variant">
+<li><a class="hover:text-secondary transition-colors" href="#">FAQ</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Blog</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-on-surface-variant">
+<p class="text-body-md">© 2024 AtlasDrive. L'excellence du voyage au Maroc.</p>
+<div class="flex gap-6 text-label-md">
+<a class="hover:text-primary transition-colors" href="#">Mentions Légales</a>
+<a class="hover:text-primary transition-colors" href="#">Confidentialité</a>
+<a class="hover:text-primary transition-colors" href="#">Conditions Générales</a>
+</div>
+</div>
+</footer>
+<!-- Floating WhatsApp Button -->
+<a aria-label="Discuter avec nous sur WhatsApp" class="fixed bottom-8 right-8 z-50 flex items-center justify-center bg-primary text-on-primary rounded-full h-16 w-16 shadow-[0_8px_30px_rgb(0,53,39,0.12)] hover:scale-110 hover:shadow-xl transition-all duration-300 active:scale-90 group" href="https://wa.me/212600000000">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">chat</span>
+<div class="absolute right-20 bg-primary text-on-primary px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap font-label-md">
+            Discuter avec nous
+        </div>
+</a>
+<script>
+        // Simple Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Apply to some sections for a premium feel
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+        
+        // Immediate show for hero
+        const hero = document.querySelector('section');
+        hero.classList.remove('opacity-0', 'translate-y-10');
+        hero.classList.add('opacity-100', 'translate-y-0');
+    </script>
+</body></html>

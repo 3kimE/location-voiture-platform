@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Confirmation de Réservation | AtlasDrive Marrakech</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#2b6954",
+                    "primary": "#003527",
+                    "on-secondary-fixed": "#2f1500",
+                    "on-primary-fixed": "#002117",
+                    "tertiary": "#2c2f30",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb77d",
+                    "on-tertiary-container": "#b0b2b4",
+                    "surface-container-highest": "#d9e3f6",
+                    "surface-dim": "#d0dbed",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#191c1e",
+                    "outline-variant": "#bfc9c3",
+                    "background": "#f8f9ff",
+                    "primary-container": "#064e3b",
+                    "surface-container-high": "#dee9fc",
+                    "surface-bright": "#f8f9ff",
+                    "inverse-primary": "#95d3ba",
+                    "tertiary-fixed-dim": "#c5c6c8",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#b0f0d6",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#e1e2e4",
+                    "outline": "#707974",
+                    "on-primary-container": "#80bea6",
+                    "surface": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffdcc3",
+                    "tertiary-container": "#424547",
+                    "surface-variant": "#d9e3f6",
+                    "on-background": "#121c2a",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "on-secondary-container": "#663500",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#404944",
+                    "on-secondary-fixed-variant": "#6e3900",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-container": "#fe932c",
+                    "on-surface": "#121c2a",
+                    "surface-container": "#e6eeff",
+                    "on-primary-fixed-variant": "#0b513d",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#27313f",
+                    "secondary": "#904d00",
+                    "primary-fixed-dim": "#95d3ba"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "container-max": "1280px",
+                    "section-gap": "80px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "label-lg": ["Montserrat"],
+                    "headline-sm": ["Playfair Display"],
+                    "label-md": ["Montserrat"],
+                    "body-md": ["Montserrat"],
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Montserrat"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active { @apply text-primary font-bold; }
+        .step-completed { @apply text-primary-container opacity-60; }
+        .glass-header { background: rgba(248, 249, 255, 0.8); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+<!-- Header / TopAppBar -->
+<header class="sticky top-0 w-full z-50 glass-header shadow-[0px_10px_30px_rgba(0,0,0,0.04)]">
+<nav class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">AtlasDrive</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Accueil</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Nos Voitures</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Services</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary">FR/EN</button>
+<button class="bg-primary-container text-white px-6 py-2 rounded-lg font-label-lg text-label-lg hover:opacity-90 transition-all transform active:scale-95">Réserver</button>
+</div>
+</nav>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<!-- Stepper -->
+<div class="mb-section-gap">
+<div class="flex items-center justify-between max-w-3xl mx-auto">
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim text-primary flex items-center justify-center border-2 border-primary">
+<span class="material-symbols-outlined text-base">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary opacity-60">Véhicule</span>
+</div>
+<div class="flex-1 h-[2px] bg-primary-fixed-dim mx-4"></div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim text-primary flex items-center justify-center border-2 border-primary">
+<span class="material-symbols-outlined text-base">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary opacity-60">Options</span>
+</div>
+<div class="flex-1 h-[2px] bg-primary-fixed-dim mx-4"></div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim text-primary flex items-center justify-center border-2 border-primary">
+<span class="material-symbols-outlined text-base">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary opacity-60">Coordonnées</span>
+</div>
+<div class="flex-1 h-[2px] bg-primary-fixed-dim mx-4"></div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg ring-4 ring-primary/10">
+<span class="font-bold">4</span>
+</div>
+<span class="font-label-lg text-label-lg text-primary">Confirmation</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Reservation Recap (Main Content) -->
+<div class="lg:col-span-8 space-y-gutter">
+<section class="bg-white rounded-xl shadow-[0px_10px_30px_rgba(0,0,0,0.04)] overflow-hidden border border-outline-variant/10">
+<div class="p-8 border-b border-outline-variant/10 flex justify-between items-center">
+<h1 class="font-headline-md text-headline-md text-primary">Récapitulatif de votre réservation</h1>
+<span class="bg-secondary-container/10 text-secondary px-4 py-1 rounded-full font-label-md text-label-md uppercase tracking-wider">Étape Finale</span>
+</div>
+<!-- Vehicle Section -->
+<div class="p-8 flex flex-col md:flex-row gap-8">
+<div class="w-full md:w-1/3 rounded-lg overflow-hidden bg-surface-container">
+<img alt="Dacia Duster 2024" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLuQcIeojyBiDTPN8wQYGKJtqsNTrBUNJYLIh_2aEPJUfmQMvf47tGdQVexK-lj39ZKIFGksFbTWBBavo8kxdU387kAq9ZhdvJKhQVi4RLXnLkEYlKJrp2j6vucYL2k_OcskKTRl3HaFQ2RNUwYsDp9HW8V3pwMlrHJ5udRH6qIZ2vuVIj8dtzAJDx8JCcWWmdtZSWbUr3BoLgaEvaGBos__7TrleOxWxhVCNHGwCdlQO847pCtqaTRQT6k"/>
+</div>
+<div class="flex-1">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-4">Dacia Duster 2024</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">local_gas_station</span>
+<span class="font-body-md text-body-md">Diesel</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">settings_input_component</span>
+<span class="font-body-md text-body-md">Manuelle</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">group</span>
+<span class="font-body-md text-body-md">5 places</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">ac_unit</span>
+<span class="font-body-md text-body-md">Climatisation</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dates & Places -->
+<div class="p-8 bg-surface-container-low grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<p class="font-label-lg text-label-lg text-primary uppercase mb-2">Prise en charge</p>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">location_on</span>
+<div>
+<p class="font-body-lg text-body-lg font-semibold">Aéroport Marrakech Menara</p>
+<p class="font-body-md text-body-md text-on-surface-variant">15 juin 2024 à 10:00</p>
+</div>
+</div>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-primary uppercase mb-2">Retour</p>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">event_repeat</span>
+<div>
+<p class="font-body-lg text-body-lg font-semibold">Agence Centre-Ville</p>
+<p class="font-body-md text-body-md text-on-surface-variant">22 juin 2024 à 10:00</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Conducteur & Options -->
+<div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<h3 class="font-label-lg text-label-lg text-primary uppercase mb-4 border-b border-outline-variant/20 pb-2">Informations Conducteur</h3>
+<div class="space-y-2">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Nom complet :</span>
+<span class="font-semibold">Jean Dupont</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Téléphone :</span>
+<span class="font-semibold">+33 6 12 34 56 78</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Permis :</span>
+<span class="font-semibold">N° 123456789</span>
+</div>
+</div>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-primary uppercase mb-4 border-b border-outline-variant/20 pb-2">Options Choisies</h3>
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="text-on-surface-variant">Siège bébé</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="text-on-surface-variant">Assurance tous risques (No Excess)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Information box -->
+<div class="bg-primary-fixed text-on-primary-fixed-variant p-6 rounded-xl border-l-4 border-primary flex gap-4">
+<span class="material-symbols-outlined text-primary">info</span>
+<div>
+<p class="font-body-md text-body-md">
+<strong>Paiement à la prise du véhicule</strong> (espèces ou carte) · <strong>Caution 5 000 MAD</strong> bloquée sur carte · <strong>Annulation gratuite</strong> jusqu'à 24h avant la prise en charge.
+                        </p>
+</div>
+</div>
+<!-- Terms -->
+<div class="flex items-start gap-3 p-4">
+<input class="mt-1 rounded border-outline text-primary focus:ring-primary" id="terms" type="checkbox"/>
+<label class="font-body-md text-body-md text-on-surface-variant" for="terms">
+                        J'accepte les <a class="text-primary underline" href="#">conditions générales de location</a> et j'atteste que les informations fournies sont exactes.
+                    </label>
+</div>
+</div>
+<!-- Price & Action Sidebar -->
+<aside class="lg:col-span-4 sticky top-24">
+<div class="bg-white rounded-xl shadow-[0px_10px_30px_rgba(0,0,0,0.04)] overflow-hidden border border-outline-variant/10">
+<div class="p-6 bg-primary text-white">
+<h3 class="font-headline-sm text-headline-sm">Détail du prix</h3>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex justify-between font-body-md text-body-md">
+<span class="text-on-surface-variant">Location (7 jours)</span>
+<span class="font-medium">2 450 MAD</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md">
+<span class="text-on-surface-variant">Siège bébé</span>
+<span class="font-medium">210 MAD</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md">
+<span class="text-on-surface-variant">Assurance Premium</span>
+<span class="font-medium">350 MAD</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md pt-4 border-t border-outline-variant/20">
+<span class="text-on-surface-variant">TVA (20%)</span>
+<span class="font-medium">Inclus</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t-2 border-primary/20">
+<span class="font-headline-sm text-headline-sm text-primary">Total</span>
+<span class="font-headline-md text-headline-md text-primary">3 010 MAD</span>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-label-lg text-label-lg font-bold hover:bg-primary-container transition-all shadow-lg active:scale-[0.98] mt-6">
+                            Confirmer ma réservation
+                        </button>
+<div class="pt-8 space-y-4">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+<span class="font-label-md text-label-md">Paiement 100% Sécurisé</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary">support_agent</span>
+<span class="font-label-md text-label-md">Assistance 24/7 incluse</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary">new_releases</span>
+<span class="font-label-md text-label-md">Véhicules récents &amp; entretenus</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Floating WhatsApp -->
+<a class="fixed bottom-8 right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform" href="https://wa.me/2120000000" target="_blank">
+<svg fill="currentColor" height="32" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg">
+<path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.888 11.888-11.888 3.176 0 6.161 1.237 8.404 3.48s3.481 5.229 3.481 8.408c0 6.556-5.332 11.888-11.888 11.888-2.003 0-3.963-.505-5.698-1.464l-6.286 1.687zm5.826-3.324c1.536.91 3.433 1.393 5.371 1.393 5.422 0 9.834-4.412 9.834-9.834s-4.412-9.834-9.834-9.834c-2.628 0-5.098 1.023-6.956 2.881s-2.881 4.328-2.881 6.953c0 2.057.569 4.053 1.644 5.762l-.183.666-1.047 3.824 3.918-1.051-.106.04zm12.384-6.425c-.328-.164-1.94-.956-2.241-1.066-.301-.109-.52-.164-.739.164s-.847 1.066-1.039 1.284c-.191.218-.383.246-.71.082-.328-.164-1.385-.511-2.637-1.628-.974-.869-1.631-1.942-1.822-2.27-.191-.328-.02-.505.145-.668.148-.146.328-.383.492-.574.164-.191.219-.328.328-.547.109-.218.055-.41-.027-.574-.082-.164-.739-1.776-1.011-2.432-.266-.641-.537-.553-.739-.564-.191-.01-.41-.012-.628-.012-.218 0-.574.082-.874.41-.3.328-1.148 1.12-1.148 2.732s1.175 3.169 1.339 3.388c.164.219 2.312 3.531 5.599 4.951.782.338 1.393.541 1.87.693.785.249 1.5.214 2.066.129.63-.095 1.94-.792 2.213-1.557.273-.765.273-1.42.191-1.557-.082-.136-.3-.218-.628-.382z"></path></svg>
+</a>
+<!-- Footer -->
+<footer class="bg-tertiary dark:bg-tertiary-container w-full pt-section-gap pb-base border-t border-outline-variant/20 mt-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto text-on-tertiary">
+<div class="space-y-4">
+<div class="font-headline-sm text-headline-sm text-on-tertiary font-bold tracking-tight">AtlasDrive</div>
+<p class="font-body-md text-body-md text-on-tertiary-container">L'excellence de la location automobile à Marrakech pour les voyageurs exigeants.</p>
+<div class="flex gap-4">
+<a class="text-on-tertiary hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">face_nod</span></a>
+<a class="text-on-tertiary hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">photo_camera</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-tertiary font-bold mb-6">Liens Rapides</h4>
+<ul class="space-y-3 font-label-md text-label-md text-on-tertiary-container">
+<li><a class="hover:text-on-tertiary transition-colors" href="#">Accueil</a></li>
+<li><a class="hover:text-on-tertiary transition-colors" href="#">Nos Voitures</a></li>
+<li><a class="hover:text-on-tertiary transition-colors" href="#">Services de Luxe</a></li>
+<li><a class="hover:text-on-tertiary transition-colors" href="#">Aide &amp; FAQ</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-tertiary font-bold mb-6">Informations</h4>
+<ul class="space-y-3 font-label-md text-label-md text-on-tertiary-container">
+<li><a class="hover:text-on-tertiary transition-colors" href="#">Mentions Légales</a></li>
+<li><a class="hover:text-on-tertiary transition-colors" href="#">Politique de Confidentialité</a></li>
+<li><a class="hover:text-on-tertiary transition-colors" href="#">CGV</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-tertiary font-bold mb-6">Contact</h4>
+<ul class="space-y-4 font-body-md text-body-md text-on-tertiary-container">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-container">call</span>
+<span>+212 5 24 00 00 00</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-container">mail</span>
+<span>contact@atlasdrive.ma</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-container">location_on</span>
+<span>Avenue Mohammed VI, Guéliz, Marrakech</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="px-margin-desktop max-w-container-max mx-auto mt-12 pt-8 border-t border-outline-variant/10 text-center font-label-md text-label-md text-on-tertiary-container/60">
+            © 2024 AtlasDrive Marrakech. Excellence in Motion.
+        </div>
+</footer>
+<script>
+        // Simple logic for the checkbox/button state
+        const termsCheckbox = document.getElementById('terms');
+        const confirmBtn = document.querySelector('button.bg-primary.text-white.py-4');
+
+        termsCheckbox.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                confirmBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                confirmBtn.disabled = false;
+            } else {
+                confirmBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                confirmBtn.disabled = true;
+            }
+        });
+
+        // Initialize button state
+        confirmBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        confirmBtn.disabled = true;
+    </script>
+</body></html>

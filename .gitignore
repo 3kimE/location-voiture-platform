@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# next.js build output
+.next/
+out/
+build/
+
+# env / secrets
+.env
+.env*.local
+
+# stitch design-tooling artifacts (design phase, not part of the product)
+gen-*.json
+gen-test2*.json
+test-bare.json
+stitch-tools.json
+stitch-output/*.response.json
+
+# misc
+.DS_Store
+*.tsbuildinfo
+*.log

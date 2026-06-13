@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nos Voitures | AtlasDrive Marrakech</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#444749",
+                        "secondary-fixed": "#ffdcc3",
+                        "outline": "#707974",
+                        "primary-container": "#064e3b",
+                        "surface-variant": "#d9e3f6",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "on-secondary-container": "#663500",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary": "#003527",
+                        "on-tertiary-fixed": "#191c1e",
+                        "surface-tint": "#2b6954",
+                        "surface-dim": "#d0dbed",
+                        "on-primary": "#ffffff",
+                        "secondary": "#904d00",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "primary-fixed": "#b0f0d6",
+                        "inverse-primary": "#95d3ba",
+                        "tertiary-container": "#424547",
+                        "on-background": "#121c2a",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed": "#002117",
+                        "outline-variant": "#bfc9c3",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#2c2f30",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-container": "#fe932c",
+                        "inverse-surface": "#27313f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e6eeff",
+                        "on-surface": "#121c2a",
+                        "on-secondary-fixed": "#2f1500",
+                        "surface-container-highest": "#d9e3f6",
+                        "on-surface-variant": "#404944",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#dee9fc",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "background": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#b0b2b4",
+                        "primary-fixed-dim": "#95d3ba",
+                        "tertiary-fixed": "#e1e2e4",
+                        "on-primary-container": "#80bea6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "section-gap": "80px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Montserrat"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "headline-sm": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "label-lg": ["Montserrat"],
+                        "body-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filter-checkbox:checked {
+            background-color: #064e3b;
+            border-color: #064e3b;
+        }
+        .car-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .car-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0px 20px 40px rgba(0,0,0,0.08);
+        }
+        .sticky-summary {
+            top: 72px;
+            z-index: 40;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-[0px_10px_30px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">
+                AtlasDrive
+            </div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Accueil</a>
+<a class="font-label-lg text-label-lg text-primary border-b-2 border-primary pb-1" href="#">Nos Voitures</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Services</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-6">
+<span class="font-label-lg text-label-lg text-on-surface-variant cursor-pointer hover:text-primary">FR/AR</span>
+<button class="bg-primary-container text-white px-6 py-2.5 rounded-lg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all">
+                    Réserver
+                </button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop pb-section-gap">
+<!-- Selection Summary Bar -->
+<div class="sticky-summary bg-surface-container-lowest py-4 px-6 my-8 rounded-xl shadow-sm flex flex-wrap justify-between items-center border border-outline-variant/30">
+<div class="flex items-center gap-4">
+<div class="bg-primary/5 p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Votre Sélection</p>
+<p class="font-body-md text-body-md font-semibold text-primary">Marrakech · 15 juin 10:00 → 22 juin 10:00</p>
+</div>
+</div>
+<button class="flex items-center gap-2 text-primary font-label-lg text-label-lg hover:underline transition-all">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+                Modifier
+            </button>
+</div>
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="w-full lg:w-72 flex-shrink-0 space-y-8">
+<div class="bg-surface-container-low p-6 rounded-xl space-y-8">
+<div>
+<h3 class="font-label-lg text-label-lg text-primary uppercase mb-4 tracking-widest">Catégories</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="filter-checkbox rounded text-primary focus:ring-primary w-5 h-5 transition-all" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary">Citadine</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="filter-checkbox rounded text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary">Berline</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="filter-checkbox rounded text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary">SUV</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="filter-checkbox rounded text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary">Luxe</span>
+</label>
+</div>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-primary uppercase mb-4 tracking-widest">Transmission</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="filter-checkbox rounded text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary">Manuelle</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="filter-checkbox rounded text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary">Automatique</span>
+</label>
+</div>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-primary uppercase mb-4 tracking-widest">Carburant</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="filter-checkbox rounded text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary">Diesel</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="filter-checkbox rounded text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary">Essence</span>
+</label>
+</div>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-primary uppercase mb-4 tracking-widest">Options</h3>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="filter-checkbox rounded text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary">Climatisation</span>
+</label>
+</div>
+<div>
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-label-lg text-label-lg text-primary uppercase tracking-widest">Prix / Jour</h3>
+<span class="text-label-md font-bold text-secondary">MAX 2000 MAD</span>
+</div>
+<input class="w-full h-2 bg-outline-variant/30 rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+</div>
+</div>
+</aside>
+<!-- Car Grid -->
+<div class="flex-1">
+<div class="flex justify-between items-center mb-8">
+<p class="font-body-md text-body-md text-on-surface-variant"><span class="font-bold text-primary">24</span> véhicules disponibles</p>
+<div class="relative inline-block text-left">
+<select class="appearance-none bg-surface-container-low border-none rounded-lg py-2 pl-4 pr-10 font-label-lg text-label-lg text-primary focus:ring-primary cursor-pointer transition-all">
+<option>Trier par : Nouveautés</option>
+<option>Prix croissant</option>
+<option>Prix décroissant</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-primary">expand_more</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Car Card 1 -->
+<div class="car-card bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="aspect-[1.49] bg-surface-container relative">
+<img alt="Dacia Logan" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4pTJZjhi9YN21apKwzpFXX-wX9j4EHn1-4FjS71pPCN7aWFGF_ssDkNPT79mpS9q006mC8suU9HPGyA6mqZlHHFw5dCFXjcuT2yhQ1atyVI288q3s22yJlgJaKe_GwFSo-Ub3fHF9YSTlwAGALh7fcaiy1zrYTtSgI1BMb9XgB6g3vcAH5zb0zVRben2VZIMZA4IWdfT_nDXe8aThM0l7Prypr6DiQ1P7MMrOnVIYeoxUF0Rmq0HEZppR3H9VspDaXVg_NCuOgIg"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">Dacia Logan</h4>
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Kilométrage illimité</span>
+</div>
+<div class="flex items-center gap-4 py-4 border-b border-outline-variant/20 mb-4 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5 flex-shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">settings</span>
+<span class="text-label-md text-on-surface-variant">Manu.</span>
+</div>
+<div class="flex items-center gap-1.5 flex-shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span>
+<span class="text-label-md text-on-surface-variant">5 Sièges</span>
+</div>
+<div class="flex items-center gap-1.5 flex-shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">ac_unit</span>
+<span class="text-label-md text-on-surface-variant">A/C</span>
+</div>
+<div class="flex items-center gap-1.5 flex-shrink-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">local_gas_station</span>
+<span class="text-label-md text-on-surface-variant">Diesel</span>
+</div>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<p class="text-label-md text-on-surface-variant">7 jours : 1750 MAD</p>
+<p class="font-headline-sm text-headline-sm text-primary font-bold">250 <span class="text-label-lg font-normal">MAD/jour</span></p>
+</div>
+<button class="bg-primary-container text-white px-5 py-2.5 rounded-lg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</div>
+</div>
+<!-- Car Card 2 -->
+<div class="car-card bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="aspect-[1.49] bg-surface-container relative">
+<img alt="Hyundai i10" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvtdQ-w_mF5kIZcGfRsb807o-CQPu9x-Xi5G9mqfjeZwaAhkPdZ96WTNWPI09a7ba9K3AT1uhdng8T7bpSo4PFMfr83PsRZLZFGbUqftZ67DAHyGD6ap0Lapu9anxlzaz6Ve5ieEbCqD1kiHAytkpaVF4DestRZKEwUQdkJXfNAoPp1pyonhfMuj-Facx3zmhtx4OxTl0wNNykAvhnuAOQc5xXUWx7aapFsE7foq92kKqquRc5FojcMZh0g4nUWTFFtlirD5GUusU"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">Hyundai i10</h4>
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Kilométrage illimité</span>
+</div>
+<div class="flex items-center gap-4 py-4 border-b border-outline-variant/20 mb-4 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">settings</span><span class="text-label-md text-on-surface-variant">Manu.</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span><span class="text-label-md text-on-surface-variant">5 Sièges</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">ac_unit</span><span class="text-label-md text-on-surface-variant">A/C</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">local_gas_station</span><span class="text-label-md text-on-surface-variant">Essence</span></div>
+</div>
+<div class="flex justify-between items-end">
+<div><p class="text-label-md text-on-surface-variant">7 jours : 2100 MAD</p><p class="font-headline-sm text-headline-sm text-primary font-bold">300 <span class="text-label-lg font-normal">MAD/jour</span></p></div>
+<button class="bg-primary-container text-white px-5 py-2.5 rounded-lg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</div>
+</div>
+<!-- Car Card 3 -->
+<div class="car-card bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="aspect-[1.49] bg-surface-container relative">
+<img alt="Renault Clio" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnE1Pd4M7JpxAbqjpSIF5tn2jEHbv6S-xwMAzeMYKdrCV37k_oIqyiRFWJAJQmDMssGJ2OpA1lADfTB6UXc0XZiQI5GysWL_IYC0f4d-x_7fN-O3xWRg4hjAOJfwl0AP2Z_fd2ecQZOoyldKD3TznyPV17xE7xQlD0nM1mZ05MHSqEwKW_YyBVjy0QjGa7lAT9IJT7vb-yiRDljHruuu--ocKC2LGXX5YAWbZXxgZwXrApztM5Nhbg1bxog8mjX8DEYo3rLD-BAU4"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">Renault Clio 5</h4>
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Kilométrage illimité</span>
+</div>
+<div class="flex items-center gap-4 py-4 border-b border-outline-variant/20 mb-4 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">settings</span><span class="text-label-md text-on-surface-variant">Manu.</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span><span class="text-label-md text-on-surface-variant">5 Sièges</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">ac_unit</span><span class="text-label-md text-on-surface-variant">A/C</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">local_gas_station</span><span class="text-label-md text-on-surface-variant">Diesel</span></div>
+</div>
+<div class="flex justify-between items-end">
+<div><p class="text-label-md text-on-surface-variant">7 jours : 2450 MAD</p><p class="font-headline-sm text-headline-sm text-primary font-bold">350 <span class="text-label-lg font-normal">MAD/jour</span></p></div>
+<button class="bg-primary-container text-white px-5 py-2.5 rounded-lg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</div>
+</div>
+<!-- Car Card 4 -->
+<div class="car-card bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="aspect-[1.49] bg-surface-container relative">
+<img alt="Dacia Duster" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8SIjd47nksyKMk_RpPUDvH7Cg4pxRU8taJNAAkX7aob_W8MWiSrNBpkJf7AJxIayQLQH3U34UsOjmkUyb_q4JLjPHm0nEdkRUJLt8-Nq0ZFxk6CCd_4o8YuLhfkDMPRMi4_AGm9edSElVC18GBTFmH6po2jCoffm3RWLF9HIvHVRxX4tym5nTs8RqwA0xms-GuG6gI_p6abswy7DrsOWXlvBjlsrXkBdd93KzWFtpCCtQQrT8WLqrWWG0VeimcBzYOA1yhuXmiUw"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">Dacia Duster</h4>
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Kilométrage illimité</span>
+</div>
+<div class="flex items-center gap-4 py-4 border-b border-outline-variant/20 mb-4 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">settings</span><span class="text-label-md text-on-surface-variant">Manu.</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span><span class="text-label-md text-on-surface-variant">5 Sièges</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">ac_unit</span><span class="text-label-md text-on-surface-variant">A/C</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">local_gas_station</span><span class="text-label-md text-on-surface-variant">Diesel</span></div>
+</div>
+<div class="flex justify-between items-end">
+<div><p class="text-label-md text-on-surface-variant">7 jours : 3150 MAD</p><p class="font-headline-sm text-headline-sm text-primary font-bold">450 <span class="text-label-lg font-normal">MAD/jour</span></p></div>
+<button class="bg-primary-container text-white px-5 py-2.5 rounded-lg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</div>
+</div>
+<!-- Car Card 5 -->
+<div class="car-card bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="aspect-[1.49] bg-surface-container relative">
+<img alt="Kia Picanto" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXbp86ch-lrmJjlGvaHlLskMVe5gZXUZTfAmWM4k-Xuw6bvdZx6n3NUyVBndxDp5eRM_16jUg1_LJSNLiJDH-Scc7zoYg0_vnLtC5t8XciiXRtYmme66PrgHBlUx_I-SVXq3iGUSUwzwJ6ChZdIpg1H2O5XvNuJ8mg7nhkL-ldf8VfY2e0UE73t88r18ZOMZmn7-2Tahh0oHcLMmWLY96FHQq8Zgc1g7ZlH7AcVbSLtParTBGDAyrkANKRjhI82XNSLhWJWfWPKYo"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">Kia Picanto</h4>
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Kilométrage illimité</span>
+</div>
+<div class="flex items-center gap-4 py-4 border-b border-outline-variant/20 mb-4 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">settings</span><span class="text-label-md text-on-surface-variant">Auto.</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span><span class="text-label-md text-on-surface-variant">5 Sièges</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">ac_unit</span><span class="text-label-md text-on-surface-variant">A/C</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">local_gas_station</span><span class="text-label-md text-on-surface-variant">Essence</span></div>
+</div>
+<div class="flex justify-between items-end">
+<div><p class="text-label-md text-on-surface-variant">7 jours : 2800 MAD</p><p class="font-headline-sm text-headline-sm text-primary font-bold">400 <span class="text-label-lg font-normal">MAD/jour</span></p></div>
+<button class="bg-primary-container text-white px-5 py-2.5 rounded-lg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</div>
+</div>
+<!-- Car Card 6 -->
+<div class="car-card bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="aspect-[1.49] bg-surface-container relative">
+<img alt="Peugeot 208" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLzcs3FyQgAoZWLW0y2qe-dUiwXdplBOXUsIo1GQ337bo_JlbAnKZ2YfYadKOLI99tYrHAbarHDsOTMtNpkBqhLPuHmTi0X6DLr5_p2zr5ZFrh08_4iAh7bSEqzWvrCvw61rmzWOt1cPHZxw01PBoiWTORy_UAin4USyyhOQiZKN_szIiMMOlQttyiwXhwJL8p34DoD6gCFVlWYvskzyV8wdLuwYu8vdHc5KrtcAqIcxMndzP0zdJFJiF91rDe8lyPE-a0tHDndbY"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">Peugeot 208</h4>
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Kilométrage illimité</span>
+</div>
+<div class="flex items-center gap-4 py-4 border-b border-outline-variant/20 mb-4 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">settings</span><span class="text-label-md text-on-surface-variant">Manu.</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span><span class="text-label-md text-on-surface-variant">5 Sièges</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">ac_unit</span><span class="text-label-md text-on-surface-variant">A/C</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">local_gas_station</span><span class="text-label-md text-on-surface-variant">Diesel</span></div>
+</div>
+<div class="flex justify-between items-end">
+<div><p class="text-label-md text-on-surface-variant">7 jours : 2660 MAD</p><p class="font-headline-sm text-headline-sm text-primary font-bold">380 <span class="text-label-lg font-normal">MAD/jour</span></p></div>
+<button class="bg-primary-container text-white px-5 py-2.5 rounded-lg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</div>
+</div>
+<!-- Car Card 7 -->
+<div class="car-card bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="aspect-[1.49] bg-surface-container relative">
+<img alt="Hyundai Tucson" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe3FH7OIKg9BhDypEqdr2X4NSMIwn3O2qUz7IRd2Yo32r3M4VSxW8_hZo2zVRKDR1W6ueVjRcrsYL2-bafb7FqkhUoO4V5cCVwmzZdbYwepj8k36RRCbip00DSxk4ZddEft_gL3sXrPEIpGS53jvZN4v_2pWhV5OFYPC3cdkLIwDGAfFqIgIxaX7pZ-XLQZDj5gVwAJY_r6NWeJ_RYfFnHhx-jwHJuCo7vbdLwpPkSyFIhEkBnuHN3apCpo0mW0LT14D2Xl2YQDWg"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">Hyundai Tucson</h4>
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Kilométrage illimité</span>
+</div>
+<div class="flex items-center gap-4 py-4 border-b border-outline-variant/20 mb-4 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">settings</span><span class="text-label-md text-on-surface-variant">Auto.</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span><span class="text-label-md text-on-surface-variant">5 Sièges</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">ac_unit</span><span class="text-label-md text-on-surface-variant">A/C</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">local_gas_station</span><span class="text-label-md text-on-surface-variant">Diesel</span></div>
+</div>
+<div class="flex justify-between items-end">
+<div><p class="text-label-md text-on-surface-variant">7 jours : 5600 MAD</p><p class="font-headline-sm text-headline-sm text-primary font-bold">800 <span class="text-label-lg font-normal">MAD/jour</span></p></div>
+<button class="bg-primary-container text-white px-5 py-2.5 rounded-lg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</div>
+</div>
+<!-- Car Card 8 -->
+<div class="car-card bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="aspect-[1.49] bg-surface-container relative">
+<img alt="Mercedes Classe A" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcCH8ET8pLjFXggM0hmU8YeV-EKmqs81PWj7BlqLvqHbH4b6bjmJziKn88l7_QpMlYxMxzX09LAZBnGYfcUZOp9Zjdqrkxr_Yr2PSViGx_Fl1Ckwi4jgmOwYDp6m34XCoomGFr9n4YSaJRZYAvK9weS4qE_zcSmwo5ygmbTp1Ln9DWZ6sJDGFTAfJoQpZAYFXR13QcAN9VVtvCm2qDdlli2eau1nhCmvB8_8Eed1bReEH41ilpz6pN5qHJa68Zxg559OPlC712xag"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">Mercedes Classe A</h4>
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Kilométrage illimité</span>
+</div>
+<div class="flex items-center gap-4 py-4 border-b border-outline-variant/20 mb-4 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">settings</span><span class="text-label-md text-on-surface-variant">Auto.</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span><span class="text-label-md text-on-surface-variant">5 Sièges</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">ac_unit</span><span class="text-label-md text-on-surface-variant">A/C</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">local_gas_station</span><span class="text-label-md text-on-surface-variant">Essence</span></div>
+</div>
+<div class="flex justify-between items-end">
+<div><p class="text-label-md text-on-surface-variant">7 jours : 8400 MAD</p><p class="font-headline-sm text-headline-sm text-primary font-bold">1200 <span class="text-label-lg font-normal">MAD/jour</span></p></div>
+<button class="bg-primary-container text-white px-5 py-2.5 rounded-lg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</div>
+</div>
+<!-- Car Card 9 -->
+<div class="car-card bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="aspect-[1.49] bg-surface-container relative">
+<img alt="Volkswagen Touareg" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpHdgdQcqgRDF6U2bigUGM8nmt2nsmHaETkwuDgA_mY0TYyZg3M9ZG03_dUVB5swyjXlJR4qJ2O91aNqJO5mz9gOC_FQu0ZLttxKTWqBUA4P6doZG57k6yNqU1BXPLB-J_3sFr6EnY8OyKECwFJfuZNv46fz4Y5KVkeN-PoawNQXPur1n5dipBgnMv_s0w5tKrTJEzT7-_wFjDjQGyg5N3KVc_mbYCQuu3fOtb9cjIiPRRx37KFfBEhlX9dmb_xnXnN4yw6zQNDxU"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-sm text-headline-sm text-primary">VW Touareg</h4>
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Kilométrage illimité</span>
+</div>
+<div class="flex items-center gap-4 py-4 border-b border-outline-variant/20 mb-4 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">settings</span><span class="text-label-md text-on-surface-variant">Auto.</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span><span class="text-label-md text-on-surface-variant">5 Sièges</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">ac_unit</span><span class="text-label-md text-on-surface-variant">A/C</span></div>
+<div class="flex items-center gap-1.5 flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">local_gas_station</span><span class="text-label-md text-on-surface-variant">Diesel</span></div>
+</div>
+<div class="flex justify-between items-end">
+<div><p class="text-label-md text-on-surface-variant">7 jours : 10500 MAD</p><p class="font-headline-sm text-headline-sm text-primary font-bold">1500 <span class="text-label-lg font-normal">MAD/jour</span></p></div>
+<button class="bg-primary-container text-white px-5 py-2.5 rounded-lg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-16 flex justify-center items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 text-on-surface-variant hover:border-primary hover:text-primary transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 text-on-surface-variant hover:border-primary hover:text-primary transition-all">3</button>
+<span class="px-2 text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating WhatsApp Button -->
+<a class="fixed bottom-8 right-8 z-[100] bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform active:scale-95 group" href="#">
+<svg fill="white" height="28" viewbox="0 0 24 24" width="28" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+</a>
+<!-- Footer -->
+<footer class="w-full pt-section-gap pb-base bg-tertiary dark:bg-tertiary-container border-t border-outline-variant/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-sm text-headline-sm text-on-tertiary font-bold mb-6">AtlasDrive</div>
+<p class="font-body-md text-body-md text-on-tertiary-container">L'excellence de la location de voitures à Marrakech. Une flotte premium pour une expérience inoubliable.</p>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-tertiary mb-6 uppercase tracking-widest">Liens</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-on-tertiary transition-colors underline-offset-4 hover:underline" href="#">Accueil</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-on-tertiary transition-colors underline-offset-4 hover:underline" href="#">Nos Voitures</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-on-tertiary transition-colors underline-offset-4 hover:underline" href="#">Services</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-on-tertiary transition-colors underline-offset-4 hover:underline" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-tertiary mb-6 uppercase tracking-widest">Support</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-on-tertiary transition-colors" href="#">Aide &amp; FAQ</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-on-tertiary transition-colors" href="#">Politique de Confidentialité</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-on-tertiary transition-colors" href="#">CGV</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-container hover:text-on-tertiary transition-colors" href="#">Mentions Légales</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-tertiary mb-6 uppercase tracking-widest">Newsletter</h4>
+<div class="flex flex-col gap-4">
+<input class="bg-tertiary-container border border-outline-variant/30 rounded-lg px-4 py-2 text-white focus:ring-secondary transition-all" placeholder="Votre email" type="email"/>
+<button class="bg-secondary-container text-on-secondary-container px-6 py-2 rounded-lg font-bold hover:opacity-90">S'abonner</button>
+</div>
+</div>
+</div>
+<div class="mt-16 pt-8 border-t border-outline-variant/10 text-center">
+<p class="font-label-md text-label-md text-on-tertiary-container opacity-60">© 2024 AtlasDrive Marrakech. Excellence in Motion.</p>
+</div>
+</footer>
+<script>
+        // Micro-interactions and Filter Handling
+        document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                // Here we would typically trigger an API filter or hide/show cards
+                console.log('Filter changed:', e.target.nextElementSibling.textContent);
+            });
+        });
+
+        // Language Switcher Logic
+        const langToggle = document.querySelector('.flex.items-center.gap-6 span');
+        langToggle.addEventListener('click', () => {
+            const current = langToggle.textContent;
+            langToggle.textContent = current === 'FR/AR' ? 'AR/FR' : 'FR/AR';
+        });
+    </script>
+</body></html>

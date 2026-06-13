@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AtlasDrive - Options & Extras</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "outline": "#707974",
+                "on-tertiary-fixed-variant": "#444749",
+                "secondary-fixed": "#ffdcc3",
+                "primary-container": "#064e3b",
+                "secondary-fixed-dim": "#ffb77d",
+                "on-secondary-container": "#663500",
+                "tertiary-fixed-dim": "#c5c6c8",
+                "on-secondary": "#ffffff",
+                "on-error-container": "#93000a",
+                "surface-variant": "#d9e3f6",
+                "on-primary": "#ffffff",
+                "secondary": "#904d00",
+                "on-tertiary": "#ffffff",
+                "surface": "#f8f9ff",
+                "primary-fixed": "#b0f0d6",
+                "primary": "#003527",
+                "on-tertiary-fixed": "#191c1e",
+                "surface-tint": "#2b6954",
+                "surface-dim": "#d0dbed",
+                "tertiary-container": "#424547",
+                "on-background": "#121c2a",
+                "surface-container-low": "#eff4ff",
+                "on-primary-fixed": "#002117",
+                "inverse-primary": "#95d3ba",
+                "on-surface": "#121c2a",
+                "on-secondary-fixed": "#2f1500",
+                "surface-container-highest": "#d9e3f6",
+                "on-surface-variant": "#404944",
+                "on-error": "#ffffff",
+                "outline-variant": "#bfc9c3",
+                "error-container": "#ffdad6",
+                "tertiary": "#2c2f30",
+                "surface-bright": "#f8f9ff",
+                "secondary-container": "#fe932c",
+                "inverse-surface": "#27313f",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#e6eeff",
+                "surface-container-high": "#dee9fc",
+                "on-primary-fixed-variant": "#0b513d",
+                "on-tertiary-container": "#b0b2b4",
+                "primary-fixed-dim": "#95d3ba",
+                "tertiary-fixed": "#e1e2e4",
+                "on-primary-container": "#80bea6",
+                "background": "#f8f9ff",
+                "on-secondary-fixed-variant": "#6e3900",
+                "inverse-on-surface": "#eaf1ff",
+                "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-mobile": "16px",
+                "container-max": "1280px",
+                "margin-desktop": "40px",
+                "base": "8px",
+                "section-gap": "80px",
+                "gutter": "24px"
+            },
+            "fontFamily": {
+                "display-lg-mobile": ["Playfair Display"],
+                "headline-sm": ["Playfair Display"],
+                "body-md": ["Montserrat"],
+                "label-lg": ["Montserrat"],
+                "headline-md": ["Playfair Display"],
+                "display-lg": ["Playfair Display"],
+                "label-md": ["Montserrat"],
+                "body-lg": ["Montserrat"]
+            },
+            "fontSize": {
+                "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "label-md": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .option-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+        .custom-checkbox:checked + label .checkmark {
+            background-color: #064e3b;
+            border-color: #064e3b;
+        }
+        .progress-line {
+            background: linear-gradient(to right, #064e3b 33%, #e6eeff 33%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+<!-- TopNavBar Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">
+                AtlasDrive
+            </div>
+<nav class="hidden md:flex items-center space-gap-6 gap-x-8">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Accueil</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Nos Voitures</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Services</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="font-label-lg text-label-lg text-on-surface-variant">FR/AR</span>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-lg text-label-lg hover:opacity-90 hover:scale-[1.02] transition-all active:scale-95 duration-150">
+                    Réserver
+                </button>
+</div>
+</div>
+</header>
+<main class="pt-28 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Progress Stepper -->
+<div class="w-full mb-12">
+<div class="flex justify-between items-center max-w-3xl mx-auto relative px-4">
+<div class="absolute top-1/2 left-0 w-full h-[2px] -translate-y-1/2 bg-surface-container-highest z-0"></div>
+<div class="absolute top-1/2 left-0 w-[40%] h-[2px] -translate-y-1/2 bg-primary z-0 transition-all duration-500"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-base">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary">Dates</span>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary ring-4 ring-primary/20">
+<span class="font-label-lg text-label-lg">2</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-primary">Options</span>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center text-on-surface-variant">
+<span class="font-label-lg text-label-lg">3</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Conducteur</span>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center text-on-surface-variant">
+<span class="font-label-lg text-label-lg">4</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Confirmation</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Options Selection -->
+<div class="lg:col-span-8">
+<h1 class="font-headline-md text-headline-md text-primary mb-8">Personnalisez votre voyage</h1>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Recommended Option -->
+<div class="option-card md:col-span-2 relative bg-surface-container-lowest p-6 rounded-xl border-2 border-primary-container/20 shadow-sm flex items-start gap-4 cursor-pointer overflow-hidden">
+<div class="absolute top-0 right-0 bg-secondary-container text-on-secondary-container px-4 py-1 rounded-bl-xl font-label-md text-label-md font-bold uppercase tracking-wider">Recommandé</div>
+<input checked="" class="custom-checkbox hidden" id="insurance" type="checkbox"/>
+<label class="flex items-start gap-4 w-full cursor-pointer" for="insurance">
+<div class="checkmark w-6 h-6 border-2 border-outline rounded flex items-center justify-center mt-1 transition-all">
+<span class="material-symbols-outlined text-white text-sm">check</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<h3 class="font-headline-sm text-body-lg font-bold text-primary">Assurance tous risques sans franchise</h3>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm mb-2">Roulez sereinement avec une couverture totale. Aucune franchise en cas de dommages ou vol.</p>
+<span class="font-label-lg text-label-lg text-primary-container font-bold">+80 MAD / jour</span>
+</div>
+</label>
+</div>
+<!-- Siège bébé -->
+<div class="option-card bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-sm flex items-start gap-4 cursor-pointer">
+<input class="custom-checkbox hidden" id="baby-seat" type="checkbox"/>
+<label class="flex items-start gap-4 w-full cursor-pointer" for="baby-seat">
+<div class="checkmark w-6 h-6 border-2 border-outline rounded flex items-center justify-center mt-1 transition-all">
+<span class="material-symbols-outlined text-white text-sm">check</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant">child_care</span>
+<h3 class="font-body-lg text-body-lg font-semibold">Siège bébé</h3>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm mb-2">Pour la sécurité et le confort de votre enfant de 0 à 4 ans.</p>
+<span class="font-label-lg text-label-lg text-primary font-bold">+30 MAD / jour</span>
+</div>
+</label>
+</div>
+<!-- Rehausseur -->
+<div class="option-card bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-sm flex items-start gap-4 cursor-pointer">
+<input class="custom-checkbox hidden" id="booster" type="checkbox"/>
+<label class="flex items-start gap-4 w-full cursor-pointer" for="booster">
+<div class="checkmark w-6 h-6 border-2 border-outline rounded flex items-center justify-center mt-1 transition-all">
+<span class="material-symbols-outlined text-white text-sm">check</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant">child_hat</span>
+<h3 class="font-body-lg text-body-lg font-semibold">Rehausseur enfant</h3>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm mb-2">Indispensable pour les enfants de 4 à 12 ans.</p>
+<span class="font-label-lg text-label-lg text-primary font-bold">+20 MAD / jour</span>
+</div>
+</label>
+</div>
+<!-- GPS -->
+<div class="option-card bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-sm flex items-start gap-4 cursor-pointer">
+<input class="custom-checkbox hidden" id="gps" type="checkbox"/>
+<label class="flex items-start gap-4 w-full cursor-pointer" for="gps">
+<div class="checkmark w-6 h-6 border-2 border-outline rounded flex items-center justify-center mt-1 transition-all">
+<span class="material-symbols-outlined text-white text-sm">check</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant">map</span>
+<h3 class="font-body-lg text-body-lg font-semibold">GPS</h3>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm mb-2">Explorez le Maroc sans risquer de vous perdre, même hors ligne.</p>
+<span class="font-label-lg text-label-lg text-primary font-bold">+25 MAD / jour</span>
+</div>
+</label>
+</div>
+<!-- Conducteur Additionnel -->
+<div class="option-card bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-sm flex items-start gap-4 cursor-pointer">
+<input class="custom-checkbox hidden" id="extra-driver" type="checkbox"/>
+<label class="flex items-start gap-4 w-full cursor-pointer" for="extra-driver">
+<div class="checkmark w-6 h-6 border-2 border-outline rounded flex items-center justify-center mt-1 transition-all">
+<span class="material-symbols-outlined text-white text-sm">check</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant">group</span>
+<h3 class="font-body-lg text-body-lg font-semibold">Conducteur additionnel</h3>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm mb-2">Partagez le volant pour un voyage plus reposant.</p>
+<span class="font-label-lg text-label-lg text-primary font-bold">+40 MAD / jour</span>
+</div>
+</label>
+</div>
+<!-- Livraison Aéroport -->
+<div class="option-card bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-sm flex items-start gap-4 cursor-pointer">
+<input checked="" class="custom-checkbox hidden" id="delivery-airport" type="checkbox"/>
+<label class="flex items-start gap-4 w-full cursor-pointer" for="delivery-airport">
+<div class="checkmark w-6 h-6 border-2 border-outline rounded flex items-center justify-center mt-1 transition-all">
+<span class="material-symbols-outlined text-white text-sm">check</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant">flight_land</span>
+<h3 class="font-body-lg text-body-lg font-semibold">Livraison aéroport</h3>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm mb-2">Aéroport Marrakech Menara. Prise en charge rapide dès votre arrivée.</p>
+<span class="font-label-lg text-label-lg text-primary-container font-bold uppercase tracking-widest">Gratuit</span>
+</div>
+</label>
+</div>
+<!-- Livraison Hôtel -->
+<div class="option-card bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/30 shadow-sm flex items-start gap-4 cursor-pointer">
+<input class="custom-checkbox hidden" id="delivery-hotel" type="checkbox"/>
+<label class="flex items-start gap-4 w-full cursor-pointer" for="delivery-hotel">
+<div class="checkmark w-6 h-6 border-2 border-outline rounded flex items-center justify-center mt-1 transition-all">
+<span class="material-symbols-outlined text-white text-sm">check</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant">hotel</span>
+<h3 class="font-body-lg text-body-lg font-semibold">Livraison à l'hôtel</h3>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm mb-2">Nous déposons le véhicule directement à votre lieu de séjour.</p>
+<span class="font-label-lg text-label-lg text-primary font-bold">+150 MAD</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Right Column: Order Summary (Sticky) -->
+<aside class="lg:col-span-4 lg:sticky lg:top-28">
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-surface-container-highest">
+<div class="h-48 relative overflow-hidden">
+<img alt="Dacia Duster 2024" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLuQcIeojyBiDTPN8wQYGKJtqsNTrBUNJYLIh_2aEPJUfmQMvf47tGdQVexK-lj39ZKIFGksFbTWBBavo8kxdU387kAq9ZhdvJKhQVi4RLXnLkEYlKJrp2j6vucYL2k_OcskKTRl3HaFQ2RNUwYsDp9HW8V3pwMlrHJ5udRH6qIZ2vuVIj8dtzAJDx8JCcWWmdtZSWbUr3BoLgaEvaGBos__7TrleOxWxhVCNHGwCdlQO847pCtqaTRQT6k"/>
+</div>
+<div class="p-6 space-y-6">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">Dacia Duster 2024</h2>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+<span class="font-label-md text-label-md">12 Mai - 19 Mai (7 Jours)</span>
+</div>
+</div>
+<div class="space-y-3 pt-4 border-t border-outline-variant/20">
+<div class="flex justify-between items-center text-on-surface">
+<span class="font-body-md text-body-md">Prix de base (7j)</span>
+<span class="font-label-lg text-label-lg font-semibold">2,450 MAD</span>
+</div>
+<!-- Dynamic Extras List -->
+<div class="space-y-2">
+<div class="flex justify-between items-center text-on-surface-variant text-sm">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-xs">done</span> Assurance tous risques</span>
+<span class="font-semibold">+560 MAD</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant text-sm">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-xs">done</span> Livraison Aéroport</span>
+<span class="font-semibold text-primary">0 MAD</span>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t border-primary/10 flex justify-between items-end">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Total à régler</p>
+<p class="font-headline-md text-headline-md text-primary">3,010 MAD</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm">info</span>
+<p class="font-label-md text-label-md text-on-surface-variant leading-relaxed">Paiement à la prise du véhicule — espèces ou carte bancaire.</p>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-label-lg text-label-lg font-bold shadow-xl shadow-primary/10 hover:shadow-primary/20 hover:scale-[1.01] transition-all flex items-center justify-center gap-2" onclick="window.location.href='#'">
+                            Continuer
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap bg-surface-container-highest dark:bg-tertiary-container">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col gap-4">
+<div class="font-headline-sm text-headline-sm font-bold text-primary">AtlasDrive</div>
+<p class="font-body-md text-body-md text-on-surface-variant">L'excellence de la location automobile à Marrakech. Service premium, flotte moderne et assistance 24/7.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-lg text-label-lg font-bold text-primary">Navigation</h4>
+<ul class="flex flex-col gap-2">
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Accueil</a></li>
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Nos Voitures</a></li>
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Services</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-lg text-label-lg font-bold text-primary">Support</h4>
+<ul class="flex flex-col gap-2">
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Aide</a></li>
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Contact</a></li>
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">FAQ</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-lg text-label-lg font-bold text-primary">Légal</h4>
+<ul class="flex flex-col gap-2">
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Mentions Légales</a></li>
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Politique de Confidentialité</a></li>
+<li><a class="text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Conditions Générales</a></li>
+</ul>
+</div>
+</div>
+<div class="text-center py-8 border-t border-outline-variant/30 font-body-md text-body-md text-on-surface-variant">
+            © 2024 AtlasDrive Marrakech. Tous droits réservés.
+        </div>
+</footer>
+<!-- Floating WhatsApp Button -->
+<a class="fixed bottom-8 right-8 w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center shadow-2xl z-[100] transition-transform hover:scale-110 active:scale-95 group" href="https://wa.me/21200000000" target="_blank">
+<svg class="w-8 h-8 text-white fill-current" viewbox="0 0 448 512">
+<path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.7 17.8 69.7 27.2 106.2 27.2 122.4 0 222-99.6 222-222 0-59.3-23-115.1-65-157.1zM223.9 445.9c-33.1 0-65.7-8.9-94.1-25.7l-6.7-4-69.8 18.3 18.7-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-82.7 184.6-184.5 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.3-16.3-14.6-27.4-32.6-30.5-38.1-3.2-5.6-.4-8.6 2.4-11.3 2.5-2.4 5.5-6.4 8.3-9.6 2.8-3.3 3.7-5.6 5.6-9.3 1.9-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.3 5.7 23.7 9.1 31.7 11.7 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
+</svg>
+<span class="absolute right-20 bg-white px-4 py-2 rounded-lg shadow-xl text-primary font-label-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all pointer-events-none translate-x-4 group-hover:translate-x-0">Besoin d'aide ?</span>
+</a>
+<script>
+        // Simple micro-interactions for the checkboxes
+        document.querySelectorAll('.custom-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const card = this.closest('.option-card');
+                if (this.checked) {
+                    card.classList.add('ring-2', 'ring-primary', 'bg-primary/5');
+                } else {
+                    card.classList.remove('ring-2', 'ring-primary', 'bg-primary/5');
+                }
+            });
+            // Init state
+            if (checkbox.checked) {
+                checkbox.closest('.option-card').classList.add('ring-2', 'ring-primary', 'bg-primary/5');
+            }
+        });
+    </script>
+</body></html>

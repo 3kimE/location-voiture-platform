@@ -1,0 +1,310 @@
+// AtlasDrive — car rental data model (single agency, cash/pay-at-pickup, Morocco)
+// Derived from BLUEPRINT.md. Run: npx prisma generate && npx prisma db push
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- Enums ----------
+
+enum Gearbox {
+  MANUAL
+  AUTOMATIC
+}
+
+enum Fuel {
+  DIESEL
+  PETROL
+  HYBRID
+  ELECTRIC
+}
+
+enum CarStatus {
+  AVAILABLE
+  RENTED
+  MAINTENANCE
+  OUT_OF_SERVICE
+}
+
+enum LocationType {
+  AGENCY
+  AIRPORT
+  HOTEL
+  DELIVERY
+}
+
+enum ExtraPriceType {
+  PER_DAY
+  FLAT
+}
+
+// The full booking lifecycle / state machine.
+enum BookingStatus {
+  PENDING // demande reçue, en attente de confirmation par l'agence
+  CONFIRMED // confirmée
+  IN_PROGRESS // véhicule récupéré (check-out fait)
+  COMPLETED // véhicule rendu (check-in fait)
+  CANCELLED // annulée
+  NO_SHOW // client absent
+  EXPIRED // demande non confirmée à temps
+}
+
+enum InspectionType {
+  CHECKOUT // état des lieux au départ
+  CHECKIN // état des lieux au retour
+}
+
+enum PaymentType {
+  RENTAL // paiement de la location
+  DEPOSIT_IN // caution reçue
+  DEPOSIT_OUT // caution remboursée
+  EXTRA_FEE // frais supplémentaires (retard, carburant, dommage)
+  EXPENSE // dépense agence
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  CHEQUE
+  CARD_PREAUTH // empreinte carte (caution)
+}
+
+enum VehicleDocType {
+  INSURANCE // assurance
+  TECHNICAL_INSPECTION // visite technique
+  VIGNETTE // vignette
+  REGISTRATION // carte grise
+}
+
+enum UserRole {
+  OWNER
+  AGENT
+}
+
+// ---------- Catalog & fleet ----------
+
+model Category {
+  id              String     @id @default(cuid())
+  name            String // Citadine, Berline, SUV, Luxe
+  slug            String     @unique
+  minAge          Int        @default(21)
+  minLicenseYears Int        @default(2)
+  cautionAmount   Int // caution en MAD
+  cars            Car[]
+  rateTiers       RateTier[]
+}
+
+model Car {
+  id           String      @id @default(cuid())
+  categoryId   String
+  category     Category    @relation(fields: [categoryId], references: [id])
+  make         String // Dacia
+  model        String // Duster
+  year         Int
+  slug         String      @unique
+  plate        String      @unique // immatriculation
+  gearbox      Gearbox
+  fuel         Fuel
+  seats        Int         @default(5)
+  doors        Int         @default(5)
+  color        String?
+  airCon       Boolean     @default(true)
+  mileage      Int         @default(0) // km actuel
+  status       CarStatus   @default(AVAILABLE)
+  photos       String[] // URLs
+  features     String[] // Bluetooth, GPS, Caméra de recul...
+  dailyRate    Int? // override optionnel; sinon tarif via RateTier de la catégorie
+  oilChangeKm  Int         @default(10000) // intervalle vidange
+  lastOilKm    Int         @default(0)
+  bookings     Booking[]
+  maintenances Maintenance[]
+  documents    VehicleDocument[]
+  blocks       Block[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model RateTier {
+  id         String   @id @default(cuid())
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+  minDays    Int // 1, 4, 8, 16, 30
+  maxDays    Int? // null = et plus
+  pricePerDay Int // MAD/jour
+}
+
+model Season {
+  id         String   @id @default(cuid())
+  name       String // Basse, Haute, Fêtes
+  startMonth Int // 1-12
+  startDay   Int
+  endMonth   Int
+  endDay     Int
+  multiplier Float    @default(1.0)
+}
+
+model Extra {
+  id            String         @id @default(cuid())
+  name          String // Siège bébé, GPS, Conducteur additionnel...
+  slug          String         @unique
+  priceType     ExtraPriceType @default(PER_DAY)
+  price         Int // MAD
+  active        Boolean        @default(true)
+  bookingExtras BookingExtra[]
+}
+
+model Location {
+  id            String         @id @default(cuid())
+  name          String // Agence Guéliz, Aéroport Menara...
+  type          LocationType
+  fee           Int            @default(0) // frais de livraison MAD
+  active        Boolean        @default(true)
+  pickups       Booking[]      @relation("PickupLocation")
+  returns       Booking[]      @relation("ReturnLocation")
+}
+
+// ---------- Customers & bookings ----------
+
+model Customer {
+  id            String    @id @default(cuid())
+  firstName     String
+  lastName      String
+  phone         String // +212...
+  hasWhatsapp   Boolean   @default(true)
+  email         String?
+  birthDate     DateTime?
+  idNumber      String? // CIN ou passeport
+  licenseNumber String?
+  licenseDate   DateTime? // date d'obtention du permis
+  idScans       String[] // URLs des scans (CIN recto/verso, permis)
+  blacklisted   Boolean   @default(false)
+  blacklistReason String?
+  notes         String?
+  bookings      Booking[]
+  createdAt     DateTime  @default(now())
+}
+
+model Booking {
+  id                 String         @id @default(cuid())
+  ref                String         @unique // AD-2026-0457
+  carId              String
+  car                Car            @relation(fields: [carId], references: [id])
+  customerId         String
+  customer           Customer       @relation(fields: [customerId], references: [id])
+  status             BookingStatus  @default(PENDING)
+  pickupAt           DateTime
+  returnAt           DateTime
+  pickupLocationId   String
+  pickupLocation     Location       @relation("PickupLocation", fields: [pickupLocationId], references: [id])
+  returnLocationId   String
+  returnLocation     Location       @relation("ReturnLocation", fields: [returnLocationId], references: [id])
+  flightNumber       String?
+  days               Int // nombre de jours facturés
+  basePrice          Int // location seule, MAD
+  extrasPrice        Int            @default(0)
+  deliveryFee        Int            @default(0)
+  totalAmount        Int // total à payer sur place
+  cautionAmount      Int // caution attendue
+  comment            String?
+  confirmedAt        DateTime?
+  cancelledAt        DateTime?
+  expiresAt          DateTime? // auto-expiration des demandes non confirmées
+  extras             BookingExtra[]
+  inspections        Inspection[]
+  payments           Payment[]
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  @@index([carId, pickupAt, returnAt])
+  @@index([status])
+}
+
+model BookingExtra {
+  id        String  @id @default(cuid())
+  bookingId String
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  extraId   String
+  extra     Extra   @relation(fields: [extraId], references: [id])
+  quantity  Int     @default(1)
+  unitPrice Int // figé au moment de la réservation
+}
+
+model Inspection {
+  id        String         @id @default(cuid())
+  bookingId String
+  booking   Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  type      InspectionType
+  mileage   Int
+  fuelLevel Int // 0-8 (huitièmes de réservoir)
+  photos    String[]
+  damages   Json? // [{ part, note, estimatedCost }]
+  notes     String?
+  signedAt  DateTime?
+  createdAt DateTime       @default(now())
+}
+
+model Payment {
+  id        String        @id @default(cuid())
+  bookingId String?
+  booking   Booking?      @relation(fields: [bookingId], references: [id])
+  type      PaymentType
+  method    PaymentMethod @default(CASH)
+  amount    Int // MAD; négatif pour remboursement/dépense
+  label     String?
+  staffId   String?
+  staff     User?         @relation(fields: [staffId], references: [id])
+  createdAt DateTime      @default(now())
+
+  @@index([type, createdAt])
+}
+
+// ---------- Maintenance & documents ----------
+
+model Maintenance {
+  id        String   @id @default(cuid())
+  carId     String
+  car       Car      @relation(fields: [carId], references: [id], onDelete: Cascade)
+  type      String // Vidange, Pneus, Révision...
+  cost      Int      @default(0)
+  garage    String?
+  mileage   Int?
+  date      DateTime @default(now())
+  notes     String?
+}
+
+model VehicleDocument {
+  id         String         @id @default(cuid())
+  carId      String
+  car        Car            @relation(fields: [carId], references: [id], onDelete: Cascade)
+  type       VehicleDocType
+  expiryDate DateTime
+  fileUrl    String?
+}
+
+// Blocked periods (maintenance, perso) — bloque la disponibilité hors réservations.
+model Block {
+  id        String   @id @default(cuid())
+  carId     String
+  car       Car      @relation(fields: [carId], references: [id], onDelete: Cascade)
+  startDate DateTime
+  endDate   DateTime
+  reason    String?
+}
+
+// ---------- Staff ----------
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  phone     String    @unique
+  email     String?   @unique
+  role      UserRole  @default(AGENT)
+  active    Boolean   @default(true)
+  payments  Payment[]
+  createdAt DateTime  @default(now())
+}

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AtlasDrive - Gestion de la Caisse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#0b513d",
+                        "secondary-fixed": "#b0f0d6",
+                        "surface-bright": "#f8f9fa",
+                        "inverse-primary": "#68dba9",
+                        "primary-fixed": "#85f8c4",
+                        "tertiary": "#825100",
+                        "outline-variant": "#bccac0",
+                        "on-primary-container": "#f5fff7",
+                        "surface-variant": "#e1e3e4",
+                        "secondary-container": "#adedd3",
+                        "primary": "#006948",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#3d4a42",
+                        "inverse-surface": "#2e3132",
+                        "outline": "#6d7a72",
+                        "error": "#ba1a1a",
+                        "secondary": "#2b6954",
+                        "surface-tint": "#006c4a",
+                        "secondary-fixed-dim": "#95d3ba",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#306d58",
+                        "on-tertiary-container": "#fffbff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed": "#002114",
+                        "surface-container": "#edeeef",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#00855d",
+                        "tertiary-container": "#a36700",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#002117",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary-fixed-dim": "#68dba9",
+                        "on-background": "#191c1d",
+                        "tertiary-fixed": "#ffddb8",
+                        "background": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed-variant": "#005137",
+                        "inverse-on-surface": "#f0f1f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.5rem",
+                        "container-padding": "2rem",
+                        "sidebar-width": "260px",
+                        "stack-md": "1rem",
+                        "gutter": "1.5rem",
+                        "header-height": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-nav-border { border-left: 4px solid #006948; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface-container-lowest border-r border-outline-variant shadow-sm z-50 flex flex-col py-4">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">AtlasDrive</h1>
+<p class="text-label-sm text-on-surface-variant opacity-70">Admin Console</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1 overflow-y-auto no-scrollbar">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Tableau de bord
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+                Planning
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">event_available</span>
+                Réservations
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+                Flotte
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Tarifs
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">group</span>
+                Clients
+            </a>
+<!-- ACTIVE TAB: Caisse -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-secondary-container border-l-4 border-primary font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+                Caisse
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">assessment</span>
+                Rapports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Paramètres
+            </a>
+</nav>
+</aside>
+<!-- Top Bar Navigation -->
+<header class="fixed top-0 right-0 h-header-height z-40 bg-surface border-b border-outline-variant flex items-center justify-between px-gutter w-[calc(100%-260px)] ml-auto">
+<div class="flex items-center bg-surface-container-low rounded-full px-4 py-1.5 w-96">
+<span class="material-symbols-outlined text-on-surface-variant text-body-md">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full ml-2 placeholder:text-on-surface-variant/50" placeholder="Rechercher une transaction, client..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="flex items-center gap-3 cursor-pointer hover:bg-surface-container-high pr-2 pl-1 py-1 rounded-full transition-all">
+<img alt="Ahmed User Avatar" class="w-8 h-8 rounded-full bg-secondary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzwQf1eh4eZLoWSQrBalQIRAQ2RRJwBJWeEuTar7NZq3hAH9LO86Od3OeXV8oLaRm-hmQGu71QTDTAKdjxVSMs3xg6l5fn4-J6tFeBIS5wu4ukZ9vmiT5nDZO00qSer5KA4GXrhxCpf4BWcmD0ibndAKRNq3eDm6QKs31EL2yLdXzBqnsuhXPFF0E2nlH_9RVNEp8CCLmD_uRcRi9a8DIwaOmI4WLAYwmJXiO28xtcRDDRymysfpu__vMpj7VxrlULgKeE3IO1Ix0"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Ahmed - Gérant</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width pt-header-height min-h-screen p-gutter flex flex-col gap-gutter bg-surface">
+<!-- KPIs Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-xl shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Encaissé aujourd'hui</p>
+<h3 class="font-headline-sm text-headline-sm text-primary">8 450 MAD</h3>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-xl shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-700">lock</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Cautions détenues</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">45 000 MAD</h3>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-xl shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-700">keyboard_return</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Cautions à rembourser</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">4 320 MAD</h3>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-xl shadow-sm flex items-center gap-4 border-l-4 border-l-primary">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">account_balance</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Solde caisse</p>
+<h3 class="font-headline-sm text-headline-sm text-on-primary-container">12 730 MAD</h3>
+</div>
+</div>
+</div>
+<!-- Filters and Content Wrapper -->
+<div class="flex flex-col gap-6 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<!-- Header & Filters -->
+<div class="p-6 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Journal des opérations</h2>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-2 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">calendar_today</span>
+<input class="bg-transparent border-none focus:ring-0 p-0 text-body-md text-on-surface w-48" type="text" value="12 Mai 2024 - Aujourd'hui"/>
+</div>
+<select class="bg-surface-container-low border-outline-variant rounded-lg text-body-md focus:ring-primary focus:border-primary px-3 py-2 min-w-[180px]">
+<option>Tous les types</option>
+<option>Paiement location</option>
+<option>Caution reçue</option>
+<option>Caution remboursée</option>
+<option>Dépense</option>
+</select>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-md">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+                        Exporter
+                    </button>
+</div>
+</div>
+<!-- Transactions Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wide">
+<tr>
+<th class="px-6 py-4 border-b border-outline-variant">Date/Heure</th>
+<th class="px-6 py-4 border-b border-outline-variant">Type</th>
+<th class="px-6 py-4 border-b border-outline-variant">Réf. Réservation</th>
+<th class="px-6 py-4 border-b border-outline-variant">Client</th>
+<th class="px-6 py-4 border-b border-outline-variant">Méthode</th>
+<th class="px-6 py-4 border-b border-outline-variant">Montant</th>
+<th class="px-6 py-4 border-b border-outline-variant">Encaissé par</th>
+</tr>
+</thead>
+<tbody class="text-body-md divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4 text-on-surface-variant">Aujourd'hui, 14:20</td>
+<td class="px-6 py-4">
+<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full font-label-sm text-xs font-bold uppercase">Paiement location</span>
+</td>
+<td class="px-6 py-4 font-bold text-primary hover:underline cursor-pointer">#RSV-4829</td>
+<td class="px-6 py-4 text-on-surface">Karim Bennani</td>
+<td class="px-6 py-4 text-on-surface-variant">Carte Bancaire</td>
+<td class="px-6 py-4 font-bold text-green-600">+ 1 250 MAD</td>
+<td class="px-6 py-4 text-on-surface-variant">Ahmed</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4 text-on-surface-variant">Aujourd'hui, 11:45</td>
+<td class="px-6 py-4">
+<span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-label-sm text-xs font-bold uppercase">Caution reçue</span>
+</td>
+<td class="px-6 py-4 font-bold text-primary hover:underline cursor-pointer">#RSV-4830</td>
+<td class="px-6 py-4 text-on-surface">Sarah J.</td>
+<td class="px-6 py-4 text-on-surface-variant">Espèces</td>
+<td class="px-6 py-4 font-bold text-blue-600">+ 5 000 MAD</td>
+<td class="px-6 py-4 text-on-surface-variant">Ahmed</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4 text-on-surface-variant">Aujourd'hui, 10:15</td>
+<td class="px-6 py-4">
+<span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full font-label-sm text-xs font-bold uppercase">Caution remboursée</span>
+</td>
+<td class="px-6 py-4 font-bold text-primary hover:underline cursor-pointer">#RSV-4815</td>
+<td class="px-6 py-4 text-on-surface">Marc Dupont</td>
+<td class="px-6 py-4 text-on-surface-variant">Espèces</td>
+<td class="px-6 py-4 font-bold text-error">- 4 320 MAD</td>
+<td class="px-6 py-4 text-on-surface-variant">Ahmed</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4 text-on-surface-variant">11 Mai, 17:30</td>
+<td class="px-6 py-4">
+<span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full font-label-sm text-xs font-bold uppercase">Frais supplémentaires</span>
+</td>
+<td class="px-6 py-4 font-bold text-primary hover:underline cursor-pointer">#RSV-4820</td>
+<td class="px-6 py-4 text-on-surface">Laila Tazi</td>
+<td class="px-6 py-4 text-on-surface-variant">Carte Bancaire</td>
+<td class="px-6 py-4 font-bold text-green-600">+ 450 MAD</td>
+<td class="px-6 py-4 text-on-surface-variant">System</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4 text-on-surface-variant">11 Mai, 09:00</td>
+<td class="px-6 py-4">
+<span class="bg-red-100 text-red-700 px-3 py-1 rounded-full font-label-sm text-xs font-bold uppercase">Dépense</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">Lavandage Auto</td>
+<td class="px-6 py-4 text-on-surface">CleanCar SARL</td>
+<td class="px-6 py-4 text-on-surface-variant">Espèces</td>
+<td class="px-6 py-4 font-bold text-error">- 150 MAD</td>
+<td class="px-6 py-4 text-on-surface-variant">Ahmed</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Placeholder -->
+<div class="p-6 border-t border-outline-variant flex justify-between items-center bg-surface-container-low/30">
+<p class="text-body-md text-on-surface-variant">Affichage de 1-5 sur 42 opérations</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Closing Summary Overlay (Partially Visible/Floating Bottom-Right) -->
+<div class="fixed bottom-6 right-6 flex flex-col items-end gap-3 pointer-events-none">
+<!-- Summary Card -->
+<div class="bg-surface-container-lowest border-2 border-primary p-6 rounded-2xl shadow-2xl w-80 pointer-events-auto transform translate-y-4 hover:translate-y-0 transition-transform duration-300">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-headline-sm text-[18px] text-on-surface">Résumé de clôture</h4>
+<span class="text-xs bg-primary/10 text-primary font-bold px-2 py-0.5 rounded">En cours</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">payments</span> Espèces
+                        </span>
+<span class="font-bold text-on-surface">5 200 MAD</span>
+</div>
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">credit_card</span> Carte
+                        </span>
+<span class="font-bold text-on-surface">3 250 MAD</span>
+</div>
+<div class="flex justify-between text-body-md border-t border-outline-variant pt-2 mt-2">
+<span class="font-bold text-on-surface">Total à clôturer</span>
+<span class="font-bold text-primary">8 450 MAD</span>
+</div>
+</div>
+<button class="w-full mt-5 bg-secondary text-on-secondary py-2.5 rounded-xl font-label-md flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">lock_clock</span>
+                    Clôture de caisse du jour
+                </button>
+</div>
+<!-- Main FAB -->
+<button class="bg-primary text-on-primary p-4 rounded-full shadow-lg flex items-center gap-2 font-label-md pointer-events-auto hover:bg-primary-container transition-colors active:scale-95 shadow-primary/40">
+<span class="material-symbols-outlined">add</span>
+<span class="mr-2">Nouvelle opération</span>
+</button>
+</div>
+</main>
+<!-- Visual Polish: Soft Background Elements -->
+<div class="fixed top-0 right-0 w-1/3 h-1/3 bg-primary/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+<div class="fixed bottom-0 left-1/4 w-1/4 h-1/4 bg-secondary/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+<script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', () => {
+                console.log('Transaction clicked');
+            });
+        });
+    </script>
+</body></html>

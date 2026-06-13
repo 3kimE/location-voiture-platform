@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AtlasDrive - Tarifs &amp; Saisons</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#6d7a72",
+                    "on-secondary-fixed-variant": "#0b513d",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-secondary-container": "#306d58",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#002114",
+                    "inverse-primary": "#68dba9",
+                    "secondary-fixed": "#b0f0d6",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#85f8c4",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-bright": "#f8f9fa",
+                    "secondary-container": "#adedd3",
+                    "primary": "#006948",
+                    "surface-container": "#edeeef",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-background": "#191c1d",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-low": "#f3f4f5",
+                    "background": "#f8f9fa",
+                    "primary-fixed-dim": "#68dba9",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "primary-container": "#00855d",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#bccac0",
+                    "inverse-surface": "#2e3132",
+                    "on-primary-container": "#f5fff7",
+                    "secondary-fixed-dim": "#95d3ba",
+                    "surface": "#f8f9fa",
+                    "on-primary-fixed-variant": "#005137",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-tertiary-container": "#fffbff",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1d",
+                    "tertiary-container": "#a36700",
+                    "surface-tint": "#006c4a",
+                    "secondary": "#2b6954",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#3d4a42",
+                    "inverse-on-surface": "#f0f1f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sidebar-width": "260px",
+                    "header-height": "64px",
+                    "gutter": "1.5rem",
+                    "container-padding": "2rem",
+                    "stack-sm": "0.5rem",
+                    "stack-md": "1rem"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .sidebar-active {
+            border-left: 4px solid #006948;
+            background-color: rgba(173, 237, 211, 0.2);
+        }
+        /* Custom scrollbar for data intensive tasks */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #bccac0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6d7a72; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-screen w-[sidebar-width] bg-surface border-r border-outline-variant flex flex-col py-6 z-50">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">AtlasDrive</h1>
+<p class="font-label-sm text-label-sm text-outline">Gestion de flotte</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col">
+<!-- Navigation Items from JSON -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Planning</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span>Réservations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span>Flotte</span>
+</a>
+<!-- Active Tab: Tarifs -->
+<a class="flex items-center gap-3 px-4 py-3 text-primary border-l-4 border-primary bg-secondary-container/20 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-bold">Tarifs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Clients</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Caisse</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span>Rapports</span>
+</a>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Paramètres</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- TOP NAVIGATION -->
+<header class="fixed top-0 right-0 h-[header-height] w-[calc(100%-sidebar-width)] bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-gutter z-40">
+<div class="flex items-center bg-surface-container-low px-4 py-1.5 rounded-full border border-outline-variant w-96">
+<span class="material-symbols-outlined text-outline text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-outline font-body-md" placeholder="Rechercher une réservation, un véhicule..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">Ahmed</p>
+<p class="text-[10px] text-outline uppercase tracking-wider font-bold">Gérant</p>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
+<img alt="Ahmed - Gérant" class="w-full h-full object-cover" data-alt="A professional portrait of a North African male business manager named Ahmed, dressed in a sharp charcoal suit with a crisp white shirt. The background is a brightly lit, modern office with soft architectural lines and subtle emerald green decor accents, reflecting a corporate and high-end automotive service atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVfyD-PBJCVokmYAI4jASQc8MU43GhmOmwY1n3q4EHeHe7XZQ8WNje9GnZ7aA2y7l14FjiqOSHvUl9l1rr0VpnJPZvlWeWPrT4wPIYo3ufYMmqAlKDd8HL__BIF4SnWES3M7J63umbsmwGSzHzPcW27bmnXDr96RQocCprVLVM9WmCOwgdfI26tf1bKL0G5HC98Tu0n6NDBj36csPt48LaxZA9zbaIMBLf1RH2LXjI7liCbCRuvpdbCuRF1k28zLydNcuJsnhg0Xg"/>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">expand_more</span>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="ml-[sidebar-width] mt-[header-height] p-container-padding">
+<header class="mb-8 flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-2 text-outline font-label-sm text-label-sm mb-2">
+<span>Admin</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Tarifs &amp; Saisons</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Tarifs &amp; Saisons</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Configurez vos périodes saisonnières et votre grille tarifaire dynamique.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 text-primary border border-primary rounded-lg font-label-md text-label-md hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                    Exporter PDF
+                </button>
+<button class="flex items-center gap-2 px-5 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md shadow-sm hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm">save</span>
+                    Enregistrer les modifications
+                </button>
+</div>
+</header>
+<div class="grid grid-cols-12 gap-6">
+<!-- SECTION 1: SAISONS & MULTIPLICATEURS -->
+<section class="col-span-12 lg:col-span-8 bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden h-fit">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calendar_view_month</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Saisons &amp; Multiplicateurs</h3>
+</div>
+<button class="flex items-center gap-1 text-primary font-label-md text-label-md hover:underline">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                        Ajouter une saison
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead class="bg-surface-container-low text-left">
+<tr>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Saison</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Période</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">Multiplicateur</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Basse saison</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">1 nov – 14 juin</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-bold text-on-surface">x1.0</span>
+<span class="text-[10px] text-outline">(Tarif de base)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Haute saison</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">15 juin – 15 sept</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-bold text-on-surface">x1.4</span>
+<span class="text-[10px] text-tertiary font-bold">+40%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm">Fêtes &amp; fin d'année</span>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface">15 déc – 5 jan</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-bold text-on-surface">x1.6</span>
+<span class="text-[10px] text-error font-bold">+60%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-primary/5 border-t border-outline-variant">
+<p class="text-[12px] text-on-secondary-container italic flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">info</span>
+                        Le multiplicateur s'applique automatiquement au prix de base en fonction de la date de début de location.
+                    </p>
+</div>
+</section>
+<!-- SECTION 3: TARIFICATION DES EXTRAS -->
+<section class="col-span-12 lg:col-span-4 bg-surface border border-outline-variant rounded-xl shadow-sm h-fit">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">add_box</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tarification des Extras</h3>
+</div>
+</div>
+<div class="p-4 space-y-3">
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant hover:border-primary transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">child_care</span>
+<span class="font-body-md text-body-md font-medium">Siège bébé</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-bold text-primary">30</span>
+<span class="text-[11px] text-outline">MAD/j</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant hover:border-primary transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">explore</span>
+<span class="font-body-md text-body-md font-medium">GPS</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-bold text-primary">25</span>
+<span class="text-[11px] text-outline">MAD/j</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant hover:border-primary transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">person_add</span>
+<span class="font-body-md text-body-md font-medium">Conducteur additionnel</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-bold text-primary">40</span>
+<span class="text-[11px] text-outline">MAD/j</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant hover:border-primary transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">verified_user</span>
+<span class="font-body-md text-body-md font-medium">Assurance tous risques</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-bold text-primary">80</span>
+<span class="text-[11px] text-outline">MAD/j</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant hover:border-primary transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">hotel_class</span>
+<span class="font-body-md text-body-md font-medium">Livraison hôtel</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-bold text-primary">150</span>
+<span class="text-[11px] text-outline">forfait</span>
+</div>
+</div>
+</div>
+<div class="px-4 pb-4">
+<button class="w-full py-2 bg-surface-container-high text-on-surface-variant font-label-md text-label-md rounded-lg border border-outline-variant hover:bg-surface-container-highest transition-colors">
+                        Gérer les services
+                    </button>
+</div>
+</section>
+<!-- SECTION 2: GRILLE TARIFAIRE PAR CATÉGORIE -->
+<section class="col-span-12 bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">grid_on</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Grille tarifaire par catégorie (Prix de Base)</h3>
+</div>
+<div class="flex items-center gap-2 bg-outline-variant/10 px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-outline text-sm">currency_exchange</span>
+<span class="text-xs font-bold text-outline">DEVISE : MAD</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead class="bg-surface-container-low text-center">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant text-left bg-surface-container-lowest sticky left-0 z-10">Catégorie</th>
+<th class="px-4 py-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">1 - 3 j</th>
+<th class="px-4 py-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">4 - 7 j</th>
+<th class="px-4 py-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">8 - 15 j</th>
+<th class="px-4 py-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">16 - 29 j</th>
+<th class="px-4 py-4 font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">30 j +</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- CITADINE -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 bg-surface group-hover:bg-transparent sticky left-0 z-10 border-r border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">directions_car</span>
+</div>
+<span class="font-body-md text-body-md font-bold text-on-surface">Citadine</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="350"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="320"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="300"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="280"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="250"/>
+</td>
+</tr>
+<!-- BERLINE -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 bg-surface group-hover:bg-transparent sticky left-0 z-10 border-r border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">airport_shuttle</span>
+</div>
+<span class="font-body-md text-body-md font-bold text-on-surface">Berline</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="550"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="500"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="480"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="450"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="420"/>
+</td>
+</tr>
+<!-- SUV -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 bg-surface group-hover:bg-transparent sticky left-0 z-10 border-r border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">car_repair</span>
+</div>
+<span class="font-body-md text-body-md font-bold text-on-surface">SUV</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="750"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="700"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="650"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="600"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="550"/>
+</td>
+</tr>
+<!-- LUXE -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 bg-surface group-hover:bg-transparent sticky left-0 z-10 border-r border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+<span class="font-body-md text-body-md font-bold text-on-surface">Luxe</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="1800"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="1650"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="1500"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="1400"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-full bg-transparent border-none focus:ring-2 focus:ring-primary rounded text-center font-bold text-on-surface text-sm" type="text" value="1200"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- SECTION 4: CONDITIONS & CAUTIONS -->
+<section class="col-span-12 bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">policy</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Conditions &amp; Cautions par catégorie</h3>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 divide-x divide-outline-variant">
+<!-- Condition Card Citadine -->
+<div class="p-6 space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary">Citadine</span>
+<span class="material-symbols-outlined text-outline text-sm">settings</span>
+</div>
+<div class="space-y-3">
+<div class="flex flex-col">
+<span class="text-[11px] text-outline uppercase font-bold tracking-wider">Montant Caution</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">5000 MAD</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] text-outline uppercase font-bold tracking-wider">Âge min. / Permis</span>
+<span class="font-body-md text-body-md text-on-surface">23 ans / 2 ans</span>
+</div>
+</div>
+</div>
+<!-- Condition Card Berline -->
+<div class="p-6 space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary">Berline</span>
+<span class="material-symbols-outlined text-outline text-sm">settings</span>
+</div>
+<div class="space-y-3">
+<div class="flex flex-col">
+<span class="text-[11px] text-outline uppercase font-bold tracking-wider">Montant Caution</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">8000 MAD</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] text-outline uppercase font-bold tracking-wider">Âge min. / Permis</span>
+<span class="font-body-md text-body-md text-on-surface">25 ans / 3 ans</span>
+</div>
+</div>
+</div>
+<!-- Condition Card SUV -->
+<div class="p-6 space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary">SUV</span>
+<span class="material-symbols-outlined text-outline text-sm">settings</span>
+</div>
+<div class="space-y-3">
+<div class="flex flex-col">
+<span class="text-[11px] text-outline uppercase font-bold tracking-wider">Montant Caution</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">12 000 MAD</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] text-outline uppercase font-bold tracking-wider">Âge min. / Permis</span>
+<span class="font-body-md text-body-md text-on-surface">25 ans / 5 ans</span>
+</div>
+</div>
+</div>
+<!-- Condition Card Luxe -->
+<div class="p-6 space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary">Luxe</span>
+<span class="material-symbols-outlined text-outline text-sm">settings</span>
+</div>
+<div class="space-y-3">
+<div class="flex flex-col">
+<span class="text-[11px] text-outline uppercase font-bold tracking-wider">Montant Caution</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">25 000 MAD</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] text-outline uppercase font-bold tracking-wider">Âge min. / Permis</span>
+<span class="font-body-md text-body-md text-on-surface">28 ans / 7 ans</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FLOATING SAVE BAR (MOBILE/TABLET) -->
+<div class="fixed bottom-6 right-6 md:hidden z-50">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined">save</span>
+</button>
+</div>
+<script>
+        // Micro-interactions for table inputs
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('bg-primary/10');
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('bg-primary/10');
+            });
+        });
+    </script>
+</body></html>

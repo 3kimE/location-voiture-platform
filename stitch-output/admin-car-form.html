@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AtlasDrive — Modifier le véhicule</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "surface-container-low": "#f3f4f5",
+                    "on-background": "#191c1d",
+                    "tertiary-container": "#a36700",
+                    "surface-variant": "#e1e3e4",
+                    "secondary-fixed": "#b0f0d6",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#f5fff7",
+                    "tertiary-fixed": "#ffddb8",
+                    "outline": "#6d7a72",
+                    "primary-fixed-dim": "#68dba9",
+                    "secondary": "#2b6954",
+                    "inverse-surface": "#2e3132",
+                    "error": "#ba1a1a",
+                    "surface-container": "#edeeef",
+                    "on-primary-fixed-variant": "#005137",
+                    "on-surface": "#191c1d",
+                    "secondary-container": "#adedd3",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-surface-variant": "#3d4a42",
+                    "on-secondary-fixed-variant": "#0b513d",
+                    "on-secondary-container": "#306d58",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#95d3ba",
+                    "on-tertiary-container": "#fffbff",
+                    "tertiary": "#825100",
+                    "on-secondary-fixed": "#002117",
+                    "on-primary-fixed": "#002114",
+                    "primary": "#006948",
+                    "surface-tint": "#006c4a",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#85f8c4",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#68dba9",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-bright": "#f8f9fa",
+                    "primary-container": "#00855d",
+                    "background": "#f8f9fa",
+                    "outline-variant": "#bccac0",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface-dim": "#d9dadb",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "0.5rem",
+                    "gutter": "1.5rem",
+                    "sidebar-width": "260px",
+                    "header-height": "64px",
+                    "stack-md": "1rem",
+                    "container-padding": "2rem"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; color: #191c1d; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #bccac0; border-radius: 10px; }
+        .active-tab-indicator::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 3px; background-color: #006948; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-background min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width bg-surface-container-lowest border-r border-outline-variant shadow-sm z-50 flex flex-col py-4">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">AtlasDrive</h1>
+<p class="text-on-surface-variant text-label-sm">Admin Console</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Planning</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-label-md text-label-md">Réservations</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-secondary-container border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span class="font-label-md text-label-md">Flotte</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Tarifs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Clients</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Caisse</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Rapports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Paramètres</span>
+</a>
+</nav>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-header-height w-[calc(100%-260px)] bg-surface border-b border-outline-variant z-40 flex items-center justify-between px-gutter">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-full py-2 pl-10 pr-4 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Rechercher un véhicule, client..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative hover:bg-surface-container-high rounded-full p-2 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-body-md font-bold text-on-surface">Ahmed - Gérant</p>
+<p class="text-label-sm text-on-surface-variant">Admin Principal</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden border-2 border-primary-container">
+<img alt="Ahmed User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKRy0dqsYJwC0OPfcvdPXskfGD68GnlL9uHg2NEpDjeDVfbTtPdcKunqfHKnoXIeRFFVU2Vxyk-UHfFBL8pBVzdll-0zqI8JB5LDoC4oT4Fo83nTYStl0Qeq_PMssA48hWjKFT_diO53YpjiVDcFyTJzGro0QbnsnaNS0YQUOH-OW-ZhTaBfEVbXrg5stcY6dnNUjskFIy4c0ZKrJyf-ILRMnqeW4yo5VzVIc-N6SjvZy5T1RMZ-mt4h1k8o1hQRmdaTzl9Zaa2ms"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-[64px] pb-[80px] min-h-screen px-container-padding">
+<!-- Breadcrumbs & Header -->
+<div class="mt-8 mb-6 flex items-center justify-between">
+<div>
+<nav class="flex items-center gap-2 text-label-sm text-on-surface-variant mb-2">
+<a class="hover:text-primary" href="#">Flotte</a>
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-primary" href="#">Véhicules</a>
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+<span class="text-on-surface font-semibold">Modifier</span>
+</nav>
+<div class="flex items-center gap-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Modifier le véhicule — Dacia Duster 2024</h2>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-label-md flex items-center gap-1">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                        Disponible
+                    </span>
+</div>
+</div>
+</div>
+<!-- Tabs Navigation -->
+<div class="flex border-b border-outline-variant mb-8 gap-8">
+<button class="relative py-4 text-primary font-bold active-tab-indicator flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                Informations
+            </button>
+<button class="py-4 text-on-surface-variant hover:text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                Tarifs
+            </button>
+<button class="py-4 text-on-surface-variant hover:text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+                Maintenance
+            </button>
+<button class="py-4 text-on-surface-variant hover:text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                Documents
+            </button>
+</div>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: Informations & Gallery -->
+<div class="col-span-8 space-y-gutter">
+<!-- Photo Gallery Card -->
+<section class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-headline-sm font-headline-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="image">image</span>
+                            Galerie Photos
+                        </h3>
+<button class="text-primary font-label-md flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm" data-icon="add_circle">add_circle</span>
+                            Ajouter des photos
+                        </button>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="relative group aspect-video rounded-lg overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="A professional front-three-quarter studio photograph of a 2024 Dacia Duster in sleek platinum gray metallic paint. The car is showcased in a high-key, modern showroom environment with soft, diffused lighting that highlights the vehicle's rugged contours and contemporary design. The overall aesthetic is clean and professional, using a sophisticated palette of emerald and charcoal tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBIJYqY6SAmb3dI9ov_lgoFu_Bm7Ect0pGgXqeSZ00NvaMl1ZQ-QZIBE2OMtbNkIk_cQazhVUxlBv6jxGrP5D_JrbK_l9zVhCRig3_z75b0kWePSJeXQgpwaJo51ncvvDJZcv9joTXhDlyJmbeTlir6cpir-NmPIlB76JrlNKXNtTaoxDlh9hVK1CeBZ0xyX6t9Hy013Sq5EMp5xnZgGbLO_nSwDjPYOihbsZskHqtBrJfZbH_3Mg0KPicWon_IoVFi68GCNQkjFw"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="bg-white text-primary p-2 rounded-full material-symbols-outlined shadow-lg" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<span class="absolute top-2 left-2 px-2 py-1 bg-primary text-white text-[10px] font-bold rounded">PRINCIPALE</span>
+</div>
+<div class="relative group aspect-video rounded-lg overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="An interior shot of the 2024 Dacia Duster's modern cabin, focusing on the high-tech dashboard and emerald-accented infotainment system. The photography uses bright, natural daylight streaming through the windows to create a high-key, professional look. The steering wheel and seat stitching details are sharp, reflecting a premium administrative design language with a focus on functional luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeraF2qcLs5bgQBGPU_1gu61KKWw3AUszpCTZ3F3QUJXKlTJtIF1eFgV31VK5n9nmkTBgdf_KRqKqodqyNCBE8apdjfP2xevBRB4ukdqMItz1_zdaWfhySwENOCv6eFjiLGPSFhYMs7lY5i9rt_az6vB9QyMjYyWHkJBUDw4s-98gMobfFwdRGGSrxcjRDLhLuyCdZzWSVausJ7RQ0dCpDhgi6A1YsCl8fuuM3oy3-B1qWeuIFlm_Q0efN6jkskdP4GNXRpkJvchc"/>
+</div>
+<div class="relative group aspect-video rounded-lg overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A dynamic rear-angle outdoor shot of a Dacia Duster parked against a minimalist architectural background in Morocco. The lighting is crisp early morning sun, casting gentle shadows and emphasizing the car's metallic gray finish. The composition is clean and modern, following the corporate aesthetic of a high-end SaaS platform for fleet management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjYyI56zVppu4M95pRahLNo4EZuCpZu4I9DDNY2M9xWynmLWzb9Gc1XhtVn1U0T-2_x6GeJ4GyHi-aW-iymp9QiOGseVYd3pgLrDUpAOfBexgMVociLOukQ2Bsj2ydVSbeTkZBL_7GnLbuM661LcVwbEW0FBX4K847_Pg18p_3K8fwhwmo6k-jhcjMQ1zPmfPXbJnG-OcL_ZP5NhnhC5qbi3F3tF7urOL3kA0eDbeRKYb_tnLlxkCg_fasLKzvby9ue2H18MxaB24"/>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-lg flex flex-col items-center justify-center text-on-surface-variant hover:border-primary hover:text-primary transition-all cursor-pointer">
+<span class="material-symbols-outlined text-3xl" data-icon="upload_file">upload_file</span>
+<span class="text-label-sm mt-1">Glisser &amp; Déposer</span>
+</div>
+</div>
+</section>
+<!-- Technical Details Card -->
+<section class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm">
+<h3 class="text-headline-sm font-headline-sm mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="settings_input_component">settings_input_component</span>
+                        Fiche Technique
+                    </h3>
+<div class="grid grid-cols-2 gap-x-gutter gap-y-4">
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">Marque</label>
+<input class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="Dacia"/>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">Modèle</label>
+<input class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="Duster"/>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">Année</label>
+<input class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="2024"/>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">Immatriculation</label>
+<input class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none font-mono" type="text" value="12345-A-72"/>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">Catégorie</label>
+<select class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>Citadine</option>
+<option selected="">SUV</option>
+<option>Berline</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">Boîte</label>
+<select class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option selected="">Manuelle</option>
+<option>Automatique</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">Carburant</label>
+<select class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option selected="">Diesel</option>
+<option>Essence</option>
+<option>Hybride</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">Places</label>
+<input class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 text-body-md" type="number" value="5"/>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">Portes</label>
+<input class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 text-body-md" type="number" value="5"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">Couleur</label>
+<input class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 text-body-md" type="text" value="Gris Platine"/>
+</div>
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">KM actuel</label>
+<div class="relative">
+<input class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 pr-12 text-body-md font-mono" type="text" value="45 230"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-label-sm text-on-surface-variant">km</span>
+</div>
+</div>
+</div>
+<hr class="my-6 border-outline-variant"/>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="space-y-4">
+<h4 class="text-label-md font-bold text-on-surface">Options &amp; Équipements</h4>
+<div class="space-y-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Climatisation</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Bluetooth</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">GPS intégré</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Caméra de recul</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">Régulateur de vitesse</span>
+</label>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="text-label-md font-bold text-on-surface">Paramètres d'agence</h4>
+<div class="space-y-4">
+<div class="space-y-1">
+<label class="text-label-sm text-on-surface-variant">Statut du véhicule</label>
+<select class="w-full bg-surface border-outline-variant rounded-lg py-2 px-3 text-body-md text-primary font-bold">
+<option selected="">Disponible</option>
+<option>En Location</option>
+<option>En Maintenance</option>
+<option>Réservé</option>
+</select>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg">
+<span class="text-body-md">Véhicule Actif</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Maintenance & Alertes -->
+<div class="col-span-4 space-y-gutter">
+<!-- Maintenance Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-6 bg-surface-container-low/50 border-b border-outline-variant flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="build_circle">build_circle</span>
+                            Maintenance
+                        </h3>
+<span class="px-2 py-1 bg-on-tertiary-fixed-variant/10 text-on-tertiary-fixed-variant rounded text-[10px] font-bold">ALERTE PROCHE</span>
+</div>
+<div class="p-6 space-y-6">
+<div class="space-y-3">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface-variant">Règle: Vidange tous les 10 000 km</span>
+<span class="font-bold text-primary">Prochaine: 50 000 km</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 85%;"></div>
+</div>
+<p class="text-label-sm text-right text-on-surface-variant italic">Il reste <span class="text-error font-bold">5 230 km</span> avant la vidange</p>
+</div>
+<div>
+<h4 class="text-label-md font-bold mb-3">Historique récent</h4>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-body-md">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-sm border-b border-outline-variant">
+<tr>
+<th class="py-2 px-2">Date</th>
+<th class="py-2 px-2">Type</th>
+<th class="py-2 px-2">Coût</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-2">12/03/24</td>
+<td class="py-2 px-2 font-medium">Vidange</td>
+<td class="py-2 px-2">850 MAD</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2 px-2">15/01/24</td>
+<td class="py-2 px-2 font-medium">Freins</td>
+<td class="py-2 px-2">1 200 MAD</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<button class="w-full py-2 border-2 border-primary text-primary font-bold rounded-lg hover:bg-primary/5 transition-colors">
+                            Voir tout l'historique
+                        </button>
+</div>
+</section>
+<!-- Administrative Alerts Card -->
+<section class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm space-y-4">
+<h3 class="text-headline-sm font-headline-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="warning">warning</span>
+                        Alertes Administratives
+                    </h3>
+<div class="space-y-4">
+<div class="p-3 border border-outline-variant rounded-lg flex items-center justify-between bg-error-container/20 border-error/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="verified_user">verified_user</span>
+<div>
+<p class="text-label-md font-bold">Assurance</p>
+<p class="text-label-sm text-on-surface-variant">Expire le 15/08/2024</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary" data-icon="edit_calendar">edit_calendar</span>
+</div>
+<div class="p-3 border border-outline-variant rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="precision_manufacturing">precision_manufacturing</span>
+<div>
+<p class="text-label-md font-bold text-on-surface">Visite Technique</p>
+<p class="text-label-sm text-on-surface-variant">Expire le 22/10/2024</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary" data-icon="edit_calendar">edit_calendar</span>
+</div>
+<div class="p-3 border border-outline-variant rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="confirmation_number">confirmation_number</span>
+<div>
+<p class="text-label-md font-bold text-on-surface">Vignette</p>
+<p class="text-label-sm text-on-surface-variant">Expire le 01/01/2025</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary" data-icon="edit_calendar">edit_calendar</span>
+</div>
+</div>
+</section>
+<!-- Help/Tip Section -->
+<div class="bg-tertiary-container/10 p-4 rounded-xl border border-tertiary/20 flex gap-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="lightbulb">lightbulb</span>
+<p class="text-body-md text-on-tertiary-fixed-variant">
+                        Pensez à mettre à jour le kilométrage après chaque location pour un suivi précis de la maintenance.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Action Bar -->
+<footer class="fixed bottom-0 right-0 w-[calc(100%-260px)] h-20 bg-surface-container-lowest border-t border-outline-variant px-gutter flex items-center justify-between z-50">
+<p class="text-label-sm text-on-surface-variant">Dernière modification : Aujourd'hui à 14:22 par Ahmed</p>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 border border-outline text-on-surface-variant font-bold rounded-lg hover:bg-surface-container-low transition-all active:scale-95 duration-100">
+                Annuler
+            </button>
+<button class="px-6 py-2 bg-primary text-white font-bold rounded-lg shadow-md hover:bg-primary-container transition-all active:scale-95 duration-100 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="save">save</span>
+                Enregistrer les modifications
+            </button>
+</div>
+</footer>
+<script>
+        // Simple micro-interactions
+        document.querySelectorAll('input, select').forEach(element => {
+            element.addEventListener('focus', function() {
+                this.parentElement.querySelector('label')?.classList.add('text-primary');
+            });
+            element.addEventListener('blur', function() {
+                this.parentElement.querySelector('label')?.classList.remove('text-primary');
+            });
+        });
+
+        // Toggle Switch Effect
+        document.querySelectorAll('.peer').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                console.log('Status changed:', this.checked);
+            });
+        });
+    </script>
+</body></html>
