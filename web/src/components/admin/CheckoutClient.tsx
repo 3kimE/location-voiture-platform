@@ -22,7 +22,7 @@ export function CheckoutClient({ refId }: { refId: string }) {
   const [paymentMethod, setPaymentMethod] = useState("Espèces");
   const [paid, setPaid] = useState(false);
 
-  if (!b) return <p className="text-gray-500">{t("bookingDetail.notFound")}</p>;
+  if (!b) return <p className="text-slate-400">{t("bookingDetail.notFound")}</p>;
 
   const ready = docsOk && km && cautionTaken && paid;
   const bRef = b.ref;
@@ -34,13 +34,13 @@ export function CheckoutClient({ refId }: { refId: string }) {
 
   return (
     <div className="max-w-3xl">
-      <Link href={`/admin/reservations/${b.ref}`} className="text-sm text-brand-700 hover:underline">← {b.ref}</Link>
+      <Link href={`/admin/reservations/${b.ref}`} className="text-sm text-brand-300 hover:underline">← {b.ref}</Link>
       <h1 className="mt-2 font-display text-2xl font-bold">{t("checkout.title")}</h1>
-      <p className="mt-1 text-sm text-gray-500">{b.car} · {b.customer} · {fmtDate(b.pickupAt)}</p>
+      <p className="mt-1 text-sm text-slate-400">{b.car} · {b.customer} · {fmtDate(b.pickupAt)}</p>
 
       <Step n={1} title={t("checkout.docs")}>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={docsOk} onChange={(e) => setDocsOk(e.target.checked)} className="h-5 w-5 rounded border-gray-300 text-brand-700" />
+          <input type="checkbox" checked={docsOk} onChange={(e) => setDocsOk(e.target.checked)} className="h-5 w-5 rounded border-white/15 text-brand-300" />
           {t("checkout.docsVerified")}
         </label>
       </Step>
@@ -48,13 +48,13 @@ export function CheckoutClient({ refId }: { refId: string }) {
       <Step n={2} title={t("checkout.vehicleState")}>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase text-gray-500">{t("checkout.fuel")}</span>
+            <span className="mb-1 block text-xs font-semibold uppercase text-slate-400">{t("checkout.fuel")}</span>
             <select value={fuel} onChange={(e) => setFuel(e.target.value)} className="input-light">
               {FUEL_LEVELS.map((f) => <option key={f}>{f}</option>)}
             </select>
           </label>
           <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase text-gray-500">{t("checkout.mileage")}</span>
+            <span className="mb-1 block text-xs font-semibold uppercase text-slate-400">{t("checkout.mileage")}</span>
             <input value={km} onChange={(e) => setKm(e.target.value)} type="number" className="input-light" placeholder="45230" />
           </label>
         </div>
@@ -67,7 +67,7 @@ export function CheckoutClient({ refId }: { refId: string }) {
             <option>Espèces</option><option>Chèque</option><option>Empreinte CB</option>
           </select>
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={cautionTaken} onChange={(e) => setCautionTaken(e.target.checked)} className="h-5 w-5 rounded border-gray-300 text-brand-700" />
+            <input type="checkbox" checked={cautionTaken} onChange={(e) => setCautionTaken(e.target.checked)} className="h-5 w-5 rounded border-white/15 text-brand-300" />
             {t("checkout.cautionReceived")}
           </label>
         </div>
@@ -80,13 +80,13 @@ export function CheckoutClient({ refId }: { refId: string }) {
             <option>Espèces</option><option>Carte</option>
           </select>
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={paid} onChange={(e) => setPaid(e.target.checked)} className="h-5 w-5 rounded border-gray-300 text-brand-700" />
+            <input type="checkbox" checked={paid} onChange={(e) => setPaid(e.target.checked)} className="h-5 w-5 rounded border-white/15 text-brand-300" />
             {t("checkout.cashed")}
           </label>
         </div>
       </Step>
 
-      <div className="mt-6 rounded-xl border border-dashed border-gray-300 p-4 text-center text-sm text-gray-400">
+      <div className="mt-6 rounded-xl border border-dashed border-white/15 p-4 text-center text-sm text-slate-500">
         ✍️ {t("checkout.signature")}
       </div>
 
@@ -99,9 +99,9 @@ export function CheckoutClient({ refId }: { refId: string }) {
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+    <section className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-sm">
       <h2 className="mb-3 flex items-center gap-2 font-semibold">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-800">{n}</span>
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500/20 text-xs font-bold text-brand-300">{n}</span>
         {title}
       </h2>
       {children}

@@ -6,7 +6,7 @@ import { statusColor, type AdminBookingStatus } from "@/lib/demo-admin";
 export function PageTitle({ title, action }: { title: string; action?: React.ReactNode }) {
   return (
     <div className="mb-6 flex items-center justify-between">
-      <h1 className="font-display text-2xl font-bold">{title}</h1>
+      <h1 className="font-display text-2xl font-bold text-white">{title}</h1>
       {action}
     </div>
   );
@@ -22,12 +22,12 @@ export function StatusBadge({ status }: { status: AdminBookingStatus }) {
 }
 
 export function Kpi({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "amber" | "emerald" | "default" }) {
-  const ring = tone === "amber" ? "border-amber-200" : tone === "emerald" ? "border-emerald-200" : "border-gray-100";
+  const ring = tone === "amber" ? "border-amber-400/30" : tone === "emerald" ? "border-emerald-400/30" : "border-white/10";
   return (
-    <div className={`rounded-2xl border bg-white p-5 shadow-sm ${ring}`}>
-      <div className="text-xs font-medium uppercase tracking-wide text-gray-400">{label}</div>
-      <div className="mt-1 font-display text-2xl font-bold">{value}</div>
-      {sub && <div className="mt-1 text-xs text-gray-400">{sub}</div>}
+    <div className={`rounded-2xl border bg-white/[0.04] p-5 ${ring}`}>
+      <div className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</div>
+      <div className="mt-1 font-display text-2xl font-bold text-white">{value}</div>
+      {sub && <div className="mt-1 text-xs text-slate-500">{sub}</div>}
     </div>
   );
 }

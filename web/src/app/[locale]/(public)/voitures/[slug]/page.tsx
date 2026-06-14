@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { getDemoCar, demoCaution, demoCars } from "@/lib/demo";
+import { getDemoCar, demoCaution, demoCars, galleryFor, carVideos } from "@/lib/demo";
 import { CarBookingPanel } from "@/components/CarBookingPanel";
+import { CarGallery } from "@/components/CarGallery";
 import { CarCard } from "@/components/CarCard";
 import { TiltCard } from "@/components/TiltCard";
 import { Reveal } from "@/components/Reveal";
@@ -37,10 +38,7 @@ export default async function CarDetailPage({
 
       <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
         <div>
-          <div className="overflow-hidden rounded-2xl bg-white/10">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={car.photo} alt={car.name} className="aspect-[16/10] w-full object-cover" />
-          </div>
+          <CarGallery photos={galleryFor(car.slug)} video={carVideos[car.slug]} alt={car.name} />
 
           <h1 className="mt-6 font-display text-3xl font-bold">{car.name}</h1>
 

@@ -29,7 +29,9 @@ create table if not exists cars (
   seats        int  not null default 5,
   air_con      boolean not null default true,
   price_per_day int not null,
-  photo        text,
+  photo        text,                 -- cover image
+  photos       jsonb not null default '[]',  -- gallery image URLs
+  video        text,                 -- optional promo video (mp4 or YouTube)
   status       text not null default 'AVAILABLE', -- AVAILABLE|RENTED|MAINTENANCE|OUT_OF_SERVICE
   mileage      int default 0,
   next_oil_km  int default 5000,

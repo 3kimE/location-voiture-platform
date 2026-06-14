@@ -18,8 +18,8 @@ export function BookingDetailClient({ refId }: { refId: string }) {
   if (!b) {
     return (
       <div>
-        <Link href="/admin/reservations" className="text-sm text-brand-700 hover:underline">← {t("nav.bookings")}</Link>
-        <p className="mt-6 text-gray-500">{t("bookingDetail.notFound")}</p>
+        <Link href="/admin/reservations" className="text-sm text-brand-300 hover:underline">← {t("nav.bookings")}</Link>
+        <p className="mt-6 text-slate-400">{t("bookingDetail.notFound")}</p>
       </div>
     );
   }
@@ -29,7 +29,7 @@ export function BookingDetailClient({ refId }: { refId: string }) {
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <Link href="/admin/reservations" className="text-sm text-brand-700 hover:underline">← {t("nav.bookings")}</Link>
+        <Link href="/admin/reservations" className="text-sm text-brand-300 hover:underline">← {t("nav.bookings")}</Link>
         <StatusBadge status={b.status} />
       </div>
 
@@ -59,10 +59,10 @@ export function BookingDetailClient({ refId }: { refId: string }) {
         {FLOW.map((s, i) => (
           <li key={s} className="flex flex-1 items-center gap-2">
             <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
-              i < idx ? "bg-brand-100 text-brand-800" : i === idx ? "bg-brand-700 text-white" : "bg-gray-100 text-gray-400"
+              i < idx ? "bg-brand-500/20 text-brand-300" : i === idx ? "bg-brand-700 text-white" : "bg-white/10 text-slate-500"
             }`}>{i < idx ? "✓" : i + 1}</span>
-            <span className={`hidden text-xs sm:inline ${i === idx ? "font-semibold" : "text-gray-400"}`}>{t(`status.${s}`)}</span>
-            {i < FLOW.length - 1 && <span className="mx-1 hidden h-px flex-1 bg-gray-200 sm:block" />}
+            <span className={`hidden text-xs sm:inline ${i === idx ? "font-semibold" : "text-slate-500"}`}>{t(`status.${s}`)}</span>
+            {i < FLOW.length - 1 && <span className="mx-1 hidden h-px flex-1 bg-white/10 sm:block" />}
           </li>
         ))}
       </ol>
@@ -70,17 +70,17 @@ export function BookingDetailClient({ refId }: { refId: string }) {
       <div className="grid gap-6 lg:grid-cols-3">
         <Card title={t("bookingDetail.client")}>
           <p className="font-medium">{b.customer}</p>
-          <p className="text-sm text-gray-500">{b.phone}</p>
+          <p className="text-sm text-slate-400">{b.phone}</p>
           <a href={whatsappLink(`Bonjour, ${b.ref}`)} target="_blank" rel="noopener noreferrer"
              className="mt-2 inline-block rounded-lg bg-[#25D366] px-3 py-1 text-xs font-semibold text-white">WhatsApp</a>
         </Card>
         <Card title={t("bookingDetail.vehicle")}>
           <p className="font-medium">{b.car}</p>
-          <p className="text-sm text-gray-500">{b.plate}</p>
+          <p className="text-sm text-slate-400">{b.plate}</p>
         </Card>
         <Card title={t("bookingDetail.datesPlace")}>
           <p className="text-sm">{fmtDate(b.pickupAt)} → {fmtDate(b.returnAt)}</p>
-          <p className="text-sm text-gray-500">{b.pickupLocation}</p>
+          <p className="text-sm text-slate-400">{b.pickupLocation}</p>
         </Card>
 
         <Card title={t("bookingDetail.pricing")}>
@@ -88,7 +88,7 @@ export function BookingDetailClient({ refId }: { refId: string }) {
           <div className="flex justify-between text-sm"><span>{t("bookingDetail.caution")}</span><span>{b.caution.toLocaleString("fr-FR")} MAD</span></div>
         </Card>
         <Card title={t("bookingDetail.payment")}>
-          <p className={`text-sm font-semibold ${b.paid ? "text-emerald-600" : "text-gray-400"}`}>
+          <p className={`text-sm font-semibold ${b.paid ? "text-emerald-600" : "text-slate-500"}`}>
             {b.paid ? t("bookingDetail.cashed") : t("bookingDetail.toCashOnSite")}
           </p>
           {!b.paid && (
@@ -104,8 +104,8 @@ export function BookingDetailClient({ refId }: { refId: string }) {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">{title}</h2>
+    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-sm">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</h2>
       {children}
     </div>
   );
@@ -116,6 +116,6 @@ function Action({ children, onClick, primary, danger }: { children: React.ReactN
     ? "bg-brand-700 text-white hover:bg-brand-800"
     : danger
       ? "border border-red-200 text-red-600 hover:bg-red-50"
-      : "border border-gray-200 text-gray-600 hover:bg-gray-50";
+      : "border border-white/15 text-slate-300 hover:bg-white/5";
   return <button onClick={onClick} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${cls}`}>{children}</button>;
 }

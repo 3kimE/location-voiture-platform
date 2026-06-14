@@ -40,9 +40,9 @@ export default async function AdminFleetPage({ params }: { params: Promise<{ loc
         <Chip label={`${summary.maintenance} ${t("fleet.maintenance")}`} cls="bg-amber-100 text-amber-800" />
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.04] shadow-sm">
         <table className="w-full min-w-[820px] text-sm">
-          <thead className="bg-gray-50 text-start text-xs uppercase text-gray-400">
+          <thead className="bg-white/5 text-start text-xs uppercase text-slate-500">
             <tr>
               <th className="px-4 py-3">{t("common.vehicle")}</th>
               <th className="px-4">{t("fleet.plate")}</th>
@@ -59,23 +59,23 @@ export default async function AdminFleetPage({ params }: { params: Promise<{ loc
               const insDays = daysUntil(c.insuranceExpiry);
               const oilSoon = c.nextOilKm <= 1000;
               return (
-                <tr key={c.plate} className="border-t border-gray-50 hover:bg-gray-50/60">
+                <tr key={c.plate} className="border-t border-white/10 hover:bg-white/5">
                   <td className="px-4 py-3 font-medium">
-                    <Link href={`/admin/flotte/${encodeURIComponent(c.plate)}`} className="text-brand-700 hover:underline">{c.name}</Link>
+                    <Link href={`/admin/flotte/${encodeURIComponent(c.plate)}`} className="text-brand-300 hover:underline">{c.name}</Link>
                   </td>
-                  <td className="px-4 text-gray-500">{c.plate}</td>
+                  <td className="px-4 text-slate-400">{c.plate}</td>
                   <td className="px-4">{c.category}</td>
                   <td className="px-4">
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${carStatus[c.status].cls}`}>{carStatus[c.status].label}</span>
                   </td>
                   <td className="px-4">{c.mileage.toLocaleString("fr-FR")}</td>
                   <td className="px-4">
-                    <span className={oilSoon ? "font-semibold text-amber-600" : "text-gray-500"}>
+                    <span className={oilSoon ? "font-semibold text-amber-600" : "text-slate-400"}>
                       {c.nextOilKm <= 0 ? t("fleet.toDo") : `${c.nextOilKm} km`}
                     </span>
                   </td>
                   <td className="px-4">
-                    <span className={insDays < 30 ? "font-semibold text-red-600" : "text-gray-500"}>
+                    <span className={insDays < 30 ? "font-semibold text-red-600" : "text-slate-400"}>
                       {insDays < 30 ? t("fleet.expiresIn", { d: insDays }) : new Date(c.insuranceExpiry).toLocaleDateString("fr-FR")}
                     </span>
                   </td>
@@ -90,6 +90,6 @@ export default async function AdminFleetPage({ params }: { params: Promise<{ loc
   );
 }
 
-function Chip({ label, cls = "bg-gray-100 text-gray-700" }: { label: string; cls?: string }) {
+function Chip({ label, cls = "bg-white/10 text-slate-300" }: { label: string; cls?: string }) {
   return <span className={`rounded-full px-3 py-1 font-semibold ${cls}`}>{label}</span>;
 }

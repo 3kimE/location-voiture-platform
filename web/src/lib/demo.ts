@@ -17,6 +17,31 @@ export function getDemoCar(slug: string): CarCardData | undefined {
   return demoCars.find((c) => c.slug === slug);
 }
 
+/**
+ * Extra gallery shots appended after each car's cover photo (placeholders —
+ * swap for real per-car photos, or load from Supabase `cars.photos` in Phase 2).
+ */
+const DETAIL_SHOTS = [
+  "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1000&q=80", // interior
+  "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=1000&q=80", // dashboard
+  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1000&q=80", // exterior detail
+];
+
+/** Full image gallery for a car: its cover first, then the detail shots. */
+export function galleryFor(slug: string): string[] {
+  const car = getDemoCar(slug);
+  return car ? [car.photo, ...DETAIL_SHOTS] : DETAIL_SHOTS;
+}
+
+/**
+ * Optional promo video per car (mp4 URL or YouTube link). Shows as a playable
+ * slide in the gallery. The sample below is a placeholder — replace with a real
+ * car video, or load from Supabase `cars.video`.
+ */
+export const carVideos: Record<string, string> = {
+  "dacia-duster": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+};
+
 /** Per-category caution (MAD), mirrors prisma/seed.ts. */
 export const demoCaution: Record<string, number> = {
   Citadine: 3000,

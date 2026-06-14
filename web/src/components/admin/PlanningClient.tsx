@@ -15,8 +15,8 @@ const barColor: Record<AdminBookingStatus, string> = {
   PENDING: "bg-amber-400",
   CONFIRMED: "bg-emerald-500",
   IN_PROGRESS: "bg-blue-500",
-  COMPLETED: "bg-gray-300",
-  CANCELLED: "bg-red-300",
+  COMPLETED: "bg-slate-500",
+  CANCELLED: "bg-red-400",
   NO_SHOW: "bg-red-400",
 };
 
@@ -42,29 +42,29 @@ export function PlanningClient() {
         title={t("planning.title")}
         action={
           <div className="flex items-center gap-2">
-            <button onClick={() => setOffset((o) => o - 1)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm hover:bg-gray-50">←</button>
-            <button onClick={() => setOffset(0)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm hover:bg-gray-50">{t("planning.today")}</button>
-            <button onClick={() => setOffset((o) => o + 1)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm hover:bg-gray-50">→</button>
+            <button onClick={() => setOffset((o) => o - 1)} className="rounded-lg border border-white/15 px-3 py-1.5 text-sm hover:bg-white/5">←</button>
+            <button onClick={() => setOffset(0)} className="rounded-lg border border-white/15 px-3 py-1.5 text-sm hover:bg-white/5">{t("planning.today")}</button>
+            <button onClick={() => setOffset((o) => o + 1)} className="rounded-lg border border-white/15 px-3 py-1.5 text-sm hover:bg-white/5">→</button>
           </div>
         }
       />
 
-      <div className="mb-3 flex flex-wrap gap-4 text-xs text-gray-500">
+      <div className="mb-3 flex flex-wrap gap-4 text-xs text-slate-400">
         <Legend color="bg-amber-400" label={t("status.PENDING")} />
         <Legend color="bg-emerald-500" label={t("status.CONFIRMED")} />
         <Legend color="bg-blue-500" label={t("status.IN_PROGRESS")} />
-        <Legend color="bg-gray-300" label={t("status.COMPLETED")} />
+        <Legend color="bg-slate-500" label={t("status.COMPLETED")} />
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.04] shadow-sm">
         <div className="min-w-[900px]">
           {/* Header */}
           <div className="grid" style={{ gridTemplateColumns: `180px repeat(${DAYS}, 1fr)` }}>
-            <div className="border-b border-r border-gray-100 bg-gray-50 px-3 py-2 text-xs font-semibold text-gray-400">{t("planning.vehicle")}</div>
+            <div className="border-b border-r border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-500">{t("planning.vehicle")}</div>
             {days.map((d, i) => {
               const isToday = startOfDay(new Date()).getTime() === d.getTime();
               return (
-                <div key={i} className={`border-b border-gray-100 py-2 text-center text-[11px] ${isToday ? "bg-brand-50 font-bold text-brand-700" : "text-gray-400"}`}>
+                <div key={i} className={`border-b border-white/10 py-2 text-center text-[11px] ${isToday ? "bg-brand-500/10 font-bold text-brand-300" : "text-slate-500"}`}>
                   <div>{d.toLocaleDateString("fr-FR", { weekday: "short" })}</div>
                   <div>{d.getDate()}</div>
                 </div>
@@ -82,12 +82,12 @@ export function PlanningClient() {
                 new Date(b.returnAt).getTime() > windowStart,
             );
             return (
-              <div key={car.plate} className="relative grid items-center border-b border-gray-50" style={{ gridTemplateColumns: `180px repeat(${DAYS}, 1fr)`, minHeight: 48 }}>
-                <div className="border-r border-gray-100 px-3 py-2">
+              <div key={car.plate} className="relative grid items-center border-b border-white/10" style={{ gridTemplateColumns: `180px repeat(${DAYS}, 1fr)`, minHeight: 48 }}>
+                <div className="border-r border-white/10 px-3 py-2">
                   <div className="text-sm font-medium">{car.name}</div>
-                  <div className="text-[11px] text-gray-400">{car.plate}</div>
+                  <div className="text-[11px] text-slate-500">{car.plate}</div>
                 </div>
-                {days.map((_, i) => <div key={i} className="h-full border-r border-gray-50/70" />)}
+                {days.map((_, i) => <div key={i} className="h-full border-r border-white/5" />)}
 
                 {/* Booking bars overlaid */}
                 {bars.map((b) => {

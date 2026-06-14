@@ -28,10 +28,10 @@ export function ReportsClient() {
         <Kpi label={t("reports.cancelRate")} value={`${total ? Math.round((cancelled / total) * 100) : 0}%`} />
       </div>
 
-      <div className="mt-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+      <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-sm">
         <h2 className="mb-4 font-semibold">{t("reports.topVehicles")}</h2>
         {topCars.length === 0 ? (
-          <p className="py-6 text-center text-sm text-gray-400">{t("reports.noRevenue")}</p>
+          <p className="py-6 text-center text-sm text-slate-500">{t("reports.noRevenue")}</p>
         ) : (
           <ul className="space-y-3">
             {topCars.map(([car, val]) => (
@@ -40,7 +40,7 @@ export function ReportsClient() {
                   <span>{car}</span>
                   <span className="font-semibold">{val.toLocaleString("fr-FR")} MAD</span>
                 </div>
-                <div className="h-2 rounded-full bg-gray-100">
+                <div className="h-2 rounded-full bg-white/10">
                   <div className="h-2 rounded-full bg-brand-600" style={{ width: `${(val / max) * 100}%` }} />
                 </div>
               </li>

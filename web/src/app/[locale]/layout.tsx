@@ -42,8 +42,8 @@ export default async function LocaleLayout({
   const dir = localeDirection[locale as Locale];
 
   return (
-    <html lang={locale} dir={dir} className={`${display.variable} ${body.variable}`}>
-      <body>
+    <html lang={locale} dir={dir} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>
     </html>

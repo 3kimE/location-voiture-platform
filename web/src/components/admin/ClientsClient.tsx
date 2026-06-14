@@ -23,9 +23,9 @@ export function ClientsClient() {
   return (
     <div>
       <PageTitle title={t("clients.title")} />
-      <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.04] shadow-sm">
         <table className="w-full min-w-[640px] text-sm">
-          <thead className="bg-gray-50 text-start text-xs uppercase text-gray-400">
+          <thead className="bg-white/5 text-start text-xs uppercase text-slate-500">
             <tr>
               <th className="px-4 py-3">{t("common.client")}</th>
               <th className="px-4">{t("clients.phone")}</th>
@@ -37,16 +37,16 @@ export function ClientsClient() {
           </thead>
           <tbody>
             {clients.map((c) => (
-              <tr key={c.phone} className="border-t border-gray-50 hover:bg-gray-50/60">
+              <tr key={c.phone} className="border-t border-white/10 hover:bg-white/5">
                 <td className="px-4 py-3 font-medium">{c.name}</td>
-                <td className="px-4 text-gray-500">{c.phone}</td>
+                <td className="px-4 text-slate-400">{c.phone}</td>
                 <td className="px-4">{c.count}</td>
                 <td className="px-4 font-medium">{c.spent.toLocaleString("fr-FR")} MAD</td>
                 <td className="px-4">
                   {c.count >= 2 ? (
                     <span className="rounded-full bg-sand-100 px-2.5 py-0.5 text-xs font-semibold text-sand-600">{t("clients.loyal")}</span>
                   ) : (
-                    <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs text-gray-500">{t("clients.new")}</span>
+                    <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-slate-400">{t("clients.new")}</span>
                   )}
                 </td>
                 <td className="px-4">
@@ -55,7 +55,7 @@ export function ClientsClient() {
                 </td>
               </tr>
             ))}
-            {clients.length === 0 && <tr><td colSpan={6} className="px-4 py-10 text-center text-gray-400">{t("clients.none")}</td></tr>}
+            {clients.length === 0 && <tr><td colSpan={6} className="px-4 py-10 text-center text-slate-500">{t("clients.none")}</td></tr>}
           </tbody>
         </table>
       </div>

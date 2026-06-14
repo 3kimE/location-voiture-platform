@@ -34,18 +34,18 @@ export function DashboardClient() {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="lg:col-span-2 rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-sm">
           <h2 className="mb-3 font-semibold">{t("dashboard.pendingTitle")}</h2>
           {pending.length === 0 ? (
-            <p className="py-8 text-center text-sm text-gray-400">{t("dashboard.noPending")}</p>
+            <p className="py-8 text-center text-sm text-slate-500">{t("dashboard.noPending")}</p>
           ) : (
             <table className="w-full text-sm">
-              <thead className="text-start text-xs uppercase text-gray-400">
+              <thead className="text-start text-xs uppercase text-slate-500">
                 <tr><th className="py-2">{t("common.ref")}</th><th>{t("common.client")}</th><th>{t("common.vehicle")}</th><th>{t("dashboard.pickup")}</th><th></th></tr>
               </thead>
               <tbody>
                 {pending.map((b) => (
-                  <tr key={b.ref} className="border-t border-gray-50">
+                  <tr key={b.ref} className="border-t border-white/10">
                     <td className="py-2 font-medium">{b.ref}</td>
                     <td>{b.customer}</td>
                     <td>{b.car}</td>
@@ -65,18 +65,18 @@ export function DashboardClient() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-sm">
           <h2 className="mb-3 font-semibold">{t("dashboard.utilization")}</h2>
           <div className="flex items-center justify-center py-4">
             <div className="relative flex h-32 w-32 items-center justify-center rounded-full"
-                 style={{ background: `conic-gradient(#047857 ${(rented / fleetSize) * 360}deg, #e5e7eb 0)` }}>
-              <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-white">
-                <span className="font-display text-xl font-bold">{Math.round((rented / fleetSize) * 100)}%</span>
-                <span className="text-[10px] text-gray-400">{t("dashboard.rented")}</span>
+                 style={{ background: `conic-gradient(#10b981 ${(rented / fleetSize) * 360}deg, rgba(255,255,255,0.1) 0)` }}>
+              <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-slate-900">
+                <span className="font-display text-xl font-bold text-white">{Math.round((rented / fleetSize) * 100)}%</span>
+                <span className="text-[10px] text-slate-500">{t("dashboard.rented")}</span>
               </div>
             </div>
           </div>
-          <Link href="/admin/planning" className="block text-center text-sm font-semibold text-brand-700 hover:underline">
+          <Link href="/admin/planning" className="block text-center text-sm font-semibold text-brand-300 hover:underline">
             {t("dashboard.viewPlanning")}
           </Link>
         </div>
@@ -92,17 +92,17 @@ export function DashboardClient() {
 
 function TodayList({ title, rows, empty }: { title: string; rows: ReturnType<typeof useBookings>; empty: string }) {
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-sm">
       <h2 className="mb-3 font-semibold">{title}</h2>
       {rows.length === 0 ? (
-        <p className="py-6 text-center text-sm text-gray-400">{empty}</p>
+        <p className="py-6 text-center text-sm text-slate-500">{empty}</p>
       ) : (
         <ul className="space-y-2">
           {rows.map((b) => (
-            <li key={b.ref} className="flex items-center justify-between rounded-lg bg-gray-50 px-3 py-2 text-sm">
+            <li key={b.ref} className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 text-sm">
               <div>
                 <div className="font-medium">{b.car}</div>
-                <div className="text-xs text-gray-400">{b.customer} · {b.pickupLocation}</div>
+                <div className="text-xs text-slate-500">{b.customer} · {b.pickupLocation}</div>
               </div>
               <StatusBadge status={b.status} />
             </li>

@@ -41,7 +41,7 @@ export function BookingsClient() {
             key={key}
             onClick={() => setTab(key)}
             className={`rounded-full px-3 py-1.5 text-sm font-medium transition ${
-              tab === key ? "bg-brand-700 text-white" : "bg-white text-gray-600 hover:bg-gray-100"
+              tab === key ? "bg-brand-700 text-white" : "bg-white/[0.04] text-slate-300 hover:bg-white/10"
             }`}
           >
             {tabLabel(key)} <span className="opacity-60">({count(key)})</span>
@@ -53,12 +53,12 @@ export function BookingsClient() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder={t("bookings.searchPlaceholder")}
-        className="mb-4 h-10 w-full max-w-sm rounded-lg border border-gray-200 px-3 text-sm focus:border-brand-500 focus:outline-none"
+        className="mb-4 h-10 w-full max-w-sm rounded-lg border border-white/15 px-3 text-sm focus:border-brand-500 focus:outline-none"
       />
 
-      <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.04] shadow-sm">
         <table className="w-full min-w-[820px] text-sm">
-          <thead className="bg-gray-50 text-start text-xs uppercase text-gray-400">
+          <thead className="bg-white/5 text-start text-xs uppercase text-slate-500">
             <tr>
               <th className="px-4 py-3">{t("common.ref")}</th>
               <th className="px-4">{t("common.client")}</th>
@@ -72,19 +72,19 @@ export function BookingsClient() {
           </thead>
           <tbody>
             {filtered.map((b) => (
-              <tr key={b.ref} className={`border-t border-gray-50 hover:bg-gray-50/60 ${b.status === "PENDING" ? "bg-amber-50/40" : ""}`}>
+              <tr key={b.ref} className={`border-t border-white/10 hover:bg-white/5 ${b.status === "PENDING" ? "bg-amber-50/40" : ""}`}>
                 <td className="px-4 py-3 font-medium">
-                  <Link href={`/admin/reservations/${b.ref}`} className="text-brand-700 hover:underline">{b.ref}</Link>
+                  <Link href={`/admin/reservations/${b.ref}`} className="text-brand-300 hover:underline">{b.ref}</Link>
                 </td>
                 <td className="px-4">
                   <div>{b.customer}</div>
-                  <div className="text-xs text-gray-400">{b.phone}</div>
+                  <div className="text-xs text-slate-500">{b.phone}</div>
                 </td>
                 <td className="px-4">{b.car}</td>
                 <td className="px-4 text-xs">{fmtDate(b.pickupAt)} → {fmtDate(b.returnAt)}</td>
                 <td className="px-4 font-medium">{b.total.toLocaleString("fr-FR")} MAD</td>
                 <td className="px-4">
-                  <span className={`text-xs font-semibold ${b.paid ? "text-emerald-600" : "text-gray-400"}`}>
+                  <span className={`text-xs font-semibold ${b.paid ? "text-emerald-600" : "text-slate-500"}`}>
                     {b.paid ? t("common.paid") : t("common.toPay")}
                   </span>
                 </td>
@@ -95,7 +95,7 @@ export function BookingsClient() {
               </tr>
             ))}
             {filtered.length === 0 && (
-              <tr><td colSpan={8} className="px-4 py-10 text-center text-gray-400">{t("bookings.none")}</td></tr>
+              <tr><td colSpan={8} className="px-4 py-10 text-center text-slate-500">{t("bookings.none")}</td></tr>
             )}
           </tbody>
         </table>
@@ -112,7 +112,7 @@ function QuickActions({ ref_, status }: { ref_: string; status: AdminBookingStat
     IN_PROGRESS: { label: t("bookings.checkin"), to: "COMPLETED" },
   };
   const action = next[status];
-  if (!action) return <span className="text-xs text-gray-300">—</span>;
+  if (!action) return <span className="text-xs text-slate-600">—</span>;
   return (
     <button
       onClick={() => updateBookingStatus(ref_, action.to)}

@@ -20,7 +20,7 @@ export function CheckinClient({ refId }: { refId: string }) {
   const [lateHours, setLateHours] = useState(0);
   const [damageCost, setDamageCost] = useState(0);
 
-  if (!b) return <p className="text-gray-500">{t("bookingDetail.notFound")}</p>;
+  if (!b) return <p className="text-slate-400">{t("bookingDetail.notFound")}</p>;
 
   const missingEighths = 8 - parseInt(fuel);
   const fuelFee = Math.max(0, missingEighths) * FUEL_UNIT_FEE;
@@ -36,35 +36,35 @@ export function CheckinClient({ refId }: { refId: string }) {
 
   return (
     <div className="max-w-3xl">
-      <Link href={`/admin/reservations/${b.ref}`} className="text-sm text-brand-700 hover:underline">← {b.ref}</Link>
+      <Link href={`/admin/reservations/${b.ref}`} className="text-sm text-brand-300 hover:underline">← {b.ref}</Link>
       <h1 className="mt-2 font-display text-2xl font-bold">{t("checkin.title")}</h1>
-      <p className="mt-1 text-sm text-gray-500">{b.car} · {b.customer} · {fmtDate(b.returnAt)}</p>
+      <p className="mt-1 text-sm text-slate-400">{b.car} · {b.customer} · {fmtDate(b.returnAt)}</p>
 
-      <section className="mt-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+      <section className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-sm">
         <h2 className="mb-3 font-semibold">{t("checkin.reading")}</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase text-gray-500">{t("checkin.fuel")}</span>
+            <span className="mb-1 block text-xs font-semibold uppercase text-slate-400">{t("checkin.fuel")}</span>
             <select value={fuel} onChange={(e) => setFuel(e.target.value)} className="input-light">
               {FUEL_LEVELS.map((f) => <option key={f}>{f}</option>)}
             </select>
           </label>
           <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase text-gray-500">{t("checkin.mileage")}</span>
+            <span className="mb-1 block text-xs font-semibold uppercase text-slate-400">{t("checkin.mileage")}</span>
             <input value={km} onChange={(e) => setKm(e.target.value)} type="number" className="input-light" placeholder="46110" />
           </label>
           <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase text-gray-500">{t("checkin.lateHours")}</span>
+            <span className="mb-1 block text-xs font-semibold uppercase text-slate-400">{t("checkin.lateHours")}</span>
             <input value={lateHours} onChange={(e) => setLateHours(Number(e.target.value))} type="number" min={0} className="input-light" />
           </label>
         </div>
         <label className="mt-4 block">
-          <span className="mb-1 block text-xs font-semibold uppercase text-gray-500">{t("checkin.damageCost")}</span>
+          <span className="mb-1 block text-xs font-semibold uppercase text-slate-400">{t("checkin.damageCost")}</span>
           <input value={damageCost} onChange={(e) => setDamageCost(Number(e.target.value))} type="number" min={0} className="input-light max-w-[200px]" />
         </label>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+      <section className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-sm">
         <h2 className="mb-3 font-semibold">{t("checkin.extraFees")}</h2>
         <ul className="space-y-1.5 text-sm">
           <Row label={`${t("checkin.fuelMissing")} (${Math.max(0, missingEighths)}/8)`} value={fuelFee} />
@@ -76,10 +76,10 @@ export function CheckinClient({ refId }: { refId: string }) {
         </div>
       </section>
 
-      <section className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+      <section className="mt-5 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-5">
         <div className="flex justify-between text-sm"><span>{t("checkin.cautionReceived")}</span><span>{b.caution.toLocaleString("fr-FR")} MAD</span></div>
         <div className="flex justify-between text-sm"><span>{t("checkin.feesHeld")}</span><span>−{totalFees.toLocaleString("fr-FR")} MAD</span></div>
-        <div className="mt-2 flex justify-between border-t border-emerald-200 pt-2 font-display text-lg font-bold text-emerald-800">
+        <div className="mt-2 flex justify-between border-t border-emerald-400/30 pt-2 font-display text-lg font-bold text-emerald-300">
           <span>{t("checkin.toRefund")}</span><span>{refund.toLocaleString("fr-FR")} MAD</span>
         </div>
       </section>
@@ -94,7 +94,7 @@ export function CheckinClient({ refId }: { refId: string }) {
 function Row({ label, value }: { label: string; value: number }) {
   return (
     <li className="flex justify-between">
-      <span className="text-gray-600">{label}</span>
+      <span className="text-slate-300">{label}</span>
       <span className="font-medium">{value.toLocaleString("fr-FR")} MAD</span>
     </li>
   );
